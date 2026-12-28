@@ -1,0 +1,58 @@
+# প্রত্নালাপ (Pratnalap)
+
+> বাংলা ভাষায় ইতিহাস, প্রত্নতত্ত্ব, বিজ্ঞান, মহাকাশ অভিযান, যুদ্ধের নেপথ্য এবং অজানা বাংলাদেশের প্রামাণ্য গল্প ও বিশ্লেষণমূলক সম্পাদকীয় প্ল্যাটফর্ম।
+
+## Core Pages
+- [হোমপাতা](https://pratnalap.blogspot.com/): সাম্প্রতিক ও নির্বাচিত ঐতিহাসিক নিবন্ধ
+- [আমাদের সম্পর্কে](https://pratnalap.blogspot.com/p/about.html): সম্পাদকীয় দর্শন ও প্রামাণ্যতা নীতি
+- [সংশোধনী নীতিমালা](https://pratnalap.blogspot.com/p/correction-policy.html): তথ্য যাচাই ও স্বচ্ছ সংশোধনী পদ্ধতি
+- [টাইমলাইন](https://pratnalap.blogspot.com/p/timeline.html): কালানুক্রমিক ইতিহাস
+- [মানচিত্র](https://pratnalap.blogspot.com/p/atlas.html): স্থানভিত্তিক ঐতিহাসিক মানচিত্র
+- [তথ্যসূত্র](https://pratnalap.blogspot.com/p/sources.html): প্রাথমিক ও মাধ্যমিক রেফারেন্স সূচি
+- [শব্দকোষ](https://pratnalap.blogspot.com/p/glossary.html): ঐতিহাসিক ও বৈজ্ঞানিক পরিভাষা
+
+## Categories
+- [বিজ্ঞানের ইতিহাস](https://pratnalap.blogspot.com/search/label/%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%87%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8): 11টি নিবন্ধ
+- [ভুলে যাওয়া নারীরা](https://pratnalap.blogspot.com/search/label/%E0%A6%AD%E0%A7%81%E0%A6%B2%E0%A7%87%20%E0%A6%AF%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%B0%E0%A6%BE): 5টি নিবন্ধ
+- [অজানা বাংলাদেশ](https://pratnalap.blogspot.com/search/label/%E0%A6%85%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6): 4টি নিবন্ধ
+- [ইতিহাসের অজানা অধ্যায়](https://pratnalap.blogspot.com/search/label/%E0%A6%87%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%85%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC): 3টি নিবন্ধ
+- [বিখ্যাত মানুষের অজানা দিক](https://pratnalap.blogspot.com/search/label/%E0%A6%AC%E0%A6%BF%E0%A6%96%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A4%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%81%E0%A6%B7%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%A6%E0%A6%BF%E0%A6%95): 3টি নিবন্ধ
+- [মহাকাশ ও স্পেস রেস](https://pratnalap.blogspot.com/search/label/%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B6%20%E0%A6%93%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A7%87%E0%A6%B8%20%E0%A6%B0%E0%A7%87%E0%A6%B8): 2টি নিবন্ধ
+- [যুদ্ধের নেপথ্য](https://pratnalap.blogspot.com/search/label/%E0%A6%AF%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B0%20%E0%A6%A8%E0%A7%87%E0%A6%AA%E0%A6%A5%E0%A7%8D%E0%A6%AF): 1টি নিবন্ধ
+- [জিম লাভেল](https://pratnalap.blogspot.com/search/label/%E0%A6%9C%E0%A6%BF%E0%A6%AE%20%E0%A6%B2%E0%A6%BE%E0%A6%AD%E0%A7%87%E0%A6%B2): 1টি নিবন্ধ
+- [ফ্র্যাংক বোরম্যান](https://pratnalap.blogspot.com/search/label/%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95%20%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8): 1টি নিবন্ধ
+- [রহস্য ও অমীমাংসিত ঘটনা](https://pratnalap.blogspot.com/search/label/%E0%A6%B0%E0%A6%B9%E0%A6%B8%E0%A7%8D%E0%A6%AF%20%E0%A6%93%20%E0%A6%85%E0%A6%AE%E0%A7%80%E0%A6%AE%E0%A6%BE%E0%A6%82%E0%A6%B8%E0%A6%BF%E0%A6%A4%20%E0%A6%98%E0%A6%9F%E0%A6%A8%E0%A6%BE): 1টি নিবন্ধ
+- [এক দেশ এক গল্প](https://pratnalap.blogspot.com/search/label/%E0%A6%8F%E0%A6%95%20%E0%A6%A6%E0%A7%87%E0%A6%B6%20%E0%A6%8F%E0%A6%95%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA): 1টি নিবন্ধ
+
+## Recent Articles
+- [ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?](https://pratnalap.blogspot.com/2026/12/john-von-neumann-architecture-edvac-credit.html): বামে জন ভন নিউম্যান, ডানে ENIAC-এর টিউব বদলানোর কাজ। ছবি: Los Alamos National Laboratory ও U.S. Army, Wikimedia Commons 
+- [মেসিনা ভূমিকম্প ১৯০৮: ভোরের কম্পন, কোথাও ১৩ মিটার পর্যন্ত সুনামি](https://pratnalap.blogspot.com/2026/12/messina-earthquake-tsunami-1908-death-toll.html): ভূমিকম্পের পর মেসিনায় বেঁচে যাওয়া মানুষ, পেছনে ভাঙা ভবন। ছবি: মার্কিন নৌবাহিনীর ঐতিহাসিক সংগ্রহ (NH 1177), পাবলিক ডোমে
+- [লুমিয়ের ভাইদের প্রথম সিনেমা প্রদর্শনী: ট্রেন-পালানোর গল্প সত্যি?](https://pratnalap.blogspot.com/2026/12/lumiere-brothers-first-cinema-screening-1895-train-myth.html): লুমিয়ের সিনেমাটোগ্রাফের বিজ্ঞাপন-পোস্টার, ১৮৯৫ সাল। পোস্টারে ভিড় জমেছে দরজার মুখে — অথচ প্রথম টিকিট-কাটা শোতে দর্শক ছি
+- [কেপলারের গ্রহের সূত্র: বৃত্ত ভেঙে উপবৃত্ত আঁকলেন কীভাবে?](https://pratnalap.blogspot.com/2026/12/johannes-kepler-planetary-laws-ellipse.html): বামে ইয়োহানেস কেপলারের প্রতিকৃতি, ডানে Astronomia Nova (১৬০৯) বইয়ে মঙ্গলের আপাত গতিপথের নকশা। ছবি: Wikimedia Commons, 
+- [ডারউইনের বিগল যাত্রা: ২২ বছরের ছেলেটা জাহাজে উঠতে পারছিল না কেন?](https://pratnalap.blogspot.com/2026/12/darwin-hms-beagle-voyage-1831.html): তিয়েরা দেল ফুয়েগোর বিগল প্রণালীর পনসনবি সাউন্ডে এইচএমএস বিগল, ১৮৩৪ সালের মার্চের দৃশ্য। শিল্পী কনরাড মার্টেনস যাত্রার 
+- [লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?](https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html): গবেষণাগারে লুই পাস্তুর। ফিনিশ চিত্রকর আলবার্ট এডেলফেল্টের আঁকা, ১৮৮৫ সাল — ঠিক যে বছর জলাতঙ্কের টিকা প্রথম সফলভাবে মানুষ
+- [সোভিয়েত ইউনিয়নের পতন: শেষ দিন আসলে কোনটা, ৮ না ২৬ ডিসেম্বর?](https://pratnalap.blogspot.com/2026/12/soviet-union-dissolution-which-day-1991.html): ভিসকুলিতে সইয়ের মুহূর্ত, ৮ ডিসেম্বর ১৯৯১। বসা অবস্থায় বাঁ দিক থেকে দ্বিতীয় লেওনিদ ক্রাভচুক, তৃতীয় স্তানিস্লাভ শুশকেভ
+- [২০০৪ সালের সুনামিতে বাংলাদেশ কেন তুলনামূলক বেঁচে গেল?](https://pratnalap.blogspot.com/2026/12/2004-tsunami-bangladesh-why-spared.html): ইন্দোনেশিয়ার আচেহ সুনামি জাদুঘরের ভেতরের প্রদর্শনী। ছবি: Rachmat04, Wikimedia Commons, CC BY-SA 3.0। মহীসোপান কি সত্যিই
+- [মারি কুরি রেডিয়াম আবিষ্কার: ঘোষণার দিন হাতে ছিল না কেন?](https://pratnalap.blogspot.com/2026/12/marie-curie-radium-discovery-1898.html): গবেষণাগারে পিয়ের কুরি (মাঝখানে) ও মারি কুরি (ডানদিকে)। ছবি: মারি কুরির Pierre Curie (১৯২৩) বইয়ের চিত্র থেকে, পাবলিক ডো
+- [জেমস ওয়েব টেলিস্কোপের ৫ বছর: প্রথম ছবি থেকে আজ](https://pratnalap.blogspot.com/2026/12/james-webb-telescope-5-years-first-images.html): ওয়েবের প্রথম গভীর ক্ষেত্র: SMACS 0723 ছায়াপথগুচ্ছ, ৪৬০ কোটি বছর আগের অবস্থায়। ছবি: NASA, ESA, CSA ও STScI, পাবলিক ডোম
+- [শার্লমেনের সম্রাট অভিষেক: বড়দিনের প্রার্থনায় হঠাৎ মুকুট, নাকি সাজানো নাটক?](https://pratnalap.blogspot.com/2026/12/charlemagne-crowned-emperor-christmas-800.html): রোমে শার্লমেনের মুকুট পরার দৃশ্য, রাফায়েলের কর্মশালার আঁকা ফ্রেস্কো, ভ্যাটিকান। ঘটনার বহু শতাব্দী পরে আঁকা এই ছবি দৃশ্য
+- [১৯১৪-এর ক্রিসমাস ট্রুস: ফুটবল ম্যাচের গল্পটা কতটা সত্যি?](https://pratnalap.blogspot.com/2026/12/christmas-truce-1914-football-match-myth.html): ১৯১৪ সালের বড়দিনে নো ম্যানস ল্যান্ডে ব্রিটিশ ও জার্মান সৈন্যদের দেখা। ব্রিটিশ সৈন্যরা নর্দাম্বারল্যান্ড হুসার্সের, ব্রি
+- [কাজী নজরুল ইসলামের জীবনী: দুখু মিয়া থেকে জাতীয় কবি](https://pratnalap.blogspot.com/2026/12/kazi-nazrul-islam-jiboni.html): ১৯২৬ সালে চট্টগ্রামে বাঁশি হাতে কাজী নজরুল ইসলাম। ছবি: অজ্ঞাত আলোকচিত্রী, পাবলিক ডোমেইন, Wikimedia Commons। মক্তবের মুয়
+- [হেনরিয়েটা ল্যাকস ও HeLa কোষ: অজান্তে নেওয়া টিস্যুর গল্প](https://pratnalap.blogspot.com/2026/12/henrietta-lacks-hela-cells-immortal.html): হেনরিয়েটা ল্যাকস (ডানে) এবং মাইক্রোস্কোপে তাঁর টিউমার থেকে তৈরি HeLa কোষধারা (পেছনে)। প্রতিকৃতি: ল্যাকস পরিবার, কপিরাইট
+- [নজরুলের নীরব বছর: ৪৩ বছর বয়সে কেন থেমে গেল বিদ্রোহী কণ্ঠ?](https://pratnalap.blogspot.com/2026/12/nazruler-nirob-bochor-bakshakti-harano.html): সেতার হাতে কাজী নজরুল ইসলাম। ছবি: অজ্ঞাত আলোকচিত্রী, পাবলিক ডোমেইন, Wikimedia Commons। ১৯৪২ সালের এক রাতে রেডিওর মাইক্রো
+- [সোমপুর মহাবিহার: ১৭৭ কক্ষের পাহাড়পুরে কারা থাকতেন?](https://pratnalap.blogspot.com/2026/12/somapura-mahavihara-paharpur-177-cells.html): সোমপুর মহাবিহারের কেন্দ্রীয় মন্দির, পাহাড়পুর, নওগাঁ। ছবি: Rangan Datta Wiki, CC BY-SA 4.0 (Wikimedia Commons)। সমতল মা
+- [আন্দেসের ৭২ দিন: ফ্লাইট ৫৭১-এর ১৬ জন কীভাবে ফিরলেন](https://pratnalap.blogspot.com/2026/12/andes-flight-571-72-days-survivors.html): আন্দেসে ফ্লাইট ৫৭১-এর স্মৃতিস্তম্ভ, ২০০৬ সালের ফেব্রুয়ারিতে তোলা। পেছনের পাহাড় পেরিয়েই পাররাদো ও কানেসা সাহায্যের খোঁ
+- [ট্রানজিস্টর আবিষ্কার: সোনার ফয়েলে বদলে গেল বিশ্ব](https://pratnalap.blogspot.com/2026/12/transistor-bell-labs-1947-invention.html): বেল ল্যাবসে বাঁ থেকে জন বার্ডিন, মাঝে বসে উইলিয়াম শকলে, ডানে ওয়াল্টার ব্র্যাটেইন, ১৯৪৮ সালের প্রচার ছবি। ছবি: AT&T, পা
+- [অ্যাপোলো ৮ ও আর্থরাইজ ছবি: চাঁদে গিয়ে পৃথিবী আবিষ্কার](https://pratnalap.blogspot.com/2026/12/apollo-8-earthrise-photo-history.html): আর্থরাইজ: ২৪ ডিসেম্বর ১৯৬৮, চাঁদের কক্ষপথ থেকে বিল অ্যান্ডার্সের তোলা পৃথিবী। ছবি: NASA, AS08-14-2383। তাঁরা গিয়েছিলেন 
+- [ষাট গম্বুজ মসজিদ: নামে ষাট, গম্বুজের হিসাব মেলে না কেন?](https://pratnalap.blogspot.com/2026/12/shat-gombuj-mosque-bagerhat-sixty-dom.html): ষাট গম্বুজ মসজিদের সম্মুখভাগ, বাগেরহাট। ছবি: MdAHabib, CC BY-SA 4.0 (Wikimedia Commons)। নামে ষাট, হিসাবে একাশি — সুন্দর
+- [শ্রীনিবাস রামানুজন: ডিগ্রি ছাড়া কেরানির চিঠি কেমব্রিজে](https://pratnalap.blogspot.com/2026/12/srinivasa-ramanujan-hardy-letter-1729.html): শ্রীনিবাস রামানুজন, ১৯১৩ সালের পাসপোর্ট ছবি। ছবি: অজ্ঞাত আলোকচিত্রী, Trinity College Library, Cambridge (Add. MS a.94), 
+- [শালবন বিহার: রাজার বাড়ি ভেবে খোঁড়া মাটির নিচে বৌদ্ধ নগরী](https://pratnalap.blogspot.com/2026/12/shalban-vihara-mainamati-buddhist-monastery.html): শালবন বিহারের কেন্দ্রীয় মন্দিরের ধ্বংসাবশেষ, ময়নামতি, কুমিল্লা। ছবি: Toufique E Joarder, CC BY 2.0 (Wikimedia Commons)
+- [সিন্ধু সভ্যতার লিপি: চার হাজার বছরেও পড়া যায়নি কেন](https://pratnalap.blogspot.com/2026/12/indus-script-why-undeciphered.html): এক শিংওয়ালা প্রাণীর সিল ও তার আধুনিক ছাপ। ওপরের চিহ্নগুলোই সিন্ধু সভ্যতার লিপি। ছবি: The Metropolitan Museum of Art, CC
+- [সিসিলিয়া পেইন-গাপোশকিন: তারার ভেতরে হাইড্রোজেনের গল্প](https://pratnalap.blogspot.com/2026/12/cecilia-payne-gaposchkin-stars-hydrogen.html): সিসিলিয়া পেইন-গাপোশকিন, হার্ভার্ড কলেজ অবজারভেটরিতে। ছবি: Smithsonian Institution / Science Service, পাবলিক ডোমেইন (Wik
+- [রোজেটা পাথর: হায়ারোগ্লিফ পড়া গেল কীভাবে?](https://pratnalap.blogspot.com/2026/12/rosetta-stone-hieroglyphs-deciphered-how.html): রোজেটা পাথর, খ্রিষ্টপূর্ব ১৯৬ সালের এক রাজকীয় ফরমানের ভাঙা অংশ। ওপরে হায়ারোগ্লিফ, মাঝে ডেমোটিক, নিচে গ্রিক। বেঁচে থাকা
+- [কাঁকন বিবি বীর প্রতীক: ভিক্ষুকের ছদ্মবেশে শত্রুশিবিরে](https://pratnalap.blogspot.com/2026/12/kakon-bibi-bir-protik.html): কাঁকন বিবি। ছবি: Financial Express-এ প্রকাশিত (কপিরাইটেড ছবি, সূত্রের কৃতিত্বসহ ব্যবহৃত)। তিন মাসের মেয়েকে রেখে যুদ্ধে 
+- [ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি](https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html): ক্যাথরিন জনসন, নাসা ল্যাংলি রিসার্চ সেন্টারে তাঁর ডেস্কে, ১৯৬৬ সাল। ছবি: NASA, পাবলিক ডোমেইন (Wikimedia Commons)। একটি য
+- [জোনাস সল্ক পোলিও টিকার পেটেন্ট করেননি কেন?](https://pratnalap.blogspot.com/2026/12/jonas-salk-polio-vaccine-patent-why-not.html): জোনাস এডওয়ার্ড সল্ক (১৯১৪–১৯৯৫)। তাঁর দলের তৈরি নিষ্ক্রিয় পোলিওভাইরাসের টিকাই ১৯৫৫ সালে প্রথম ব্যাপকভাবে ব্যবহৃত কার্য
+- [আইনস্টাইন আপেক্ষিকতার জন্য নোবেল পাননি কেন?](https://pratnalap.blogspot.com/2026/12/einstein-nobel-relativity-why-not.html): ১৯২১ সালে ভিয়েনায় বক্তৃতার সময় আলবার্ট আইনস্টাইন। ঠিক এই বছরটির পদার্থবিজ্ঞানের নোবেলই পরে তাঁর নামে ঘোষণা হয়, তবে আ
+- [আইসল্যান্ডের বই-বন্যা: যে দেশে বড়দিনের উপহার মানেই বই](https://pratnalap.blogspot.com/2026/12/iceland-book-flood.html): রেইকিয়াভিকের একটি বইয়ের দোকানের ভেতর। বই-বন্যার মৌসুমে এমন দোকানগুলোতেই জমে ওঠে উপহার কেনার ভিড়। ছবি: Helgi Halldórss
+- [লিজে মাইটনার: বরফে হাঁটতে হাঁটতে পরমাণু ভাঙার রহস্য](https://pratnalap.blogspot.com/2026/12/lise-meitner.html): ১৯১২ সালে বার্লিনে হান ও মাইটনার। তখন তাঁরা কাইজার ভিলহেল্ম ইনস্টিটিউটে একসঙ্গে তেজস্ক্রিয়তা নিয়ে কাজ করছিলেন। ছবি: উই
