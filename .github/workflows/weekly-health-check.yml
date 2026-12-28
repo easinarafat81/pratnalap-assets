@@ -1,0 +1,26 @@
+name: Weekly Core Web Vitals & Broken Link Health Check
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+jobs:
+  health-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run PSI v5 + Link Integrity Audit & Send Telegram Report
+        env:
+          BLOG_ORIGIN: ${{ vars.BLOG_ORIGIN || 'https://pratnalap.blogspot.com' }}
+          PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node automation/scripts/health-check.mjs
