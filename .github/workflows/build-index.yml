@@ -1,0 +1,42 @@
+name: Build Pratnalap Index, Search, LLMs.txt & Ping IndexNow
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout assets repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build central index, compact search index, llms.txt & notify Bing IndexNow
+        env:
+          BLOG_ORIGIN: ${{ vars.BLOG_ORIGIN || 'https://pratnalap.blogspot.com' }}
+          BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_API_KEY: ${{ secrets.BLOGGER_API_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_HOST: ${{ vars.INDEXNOW_HOST }}
+        run: node automation/scripts/build-pratnalap-index.mjs
+
+      - name: Commit updated JSON & llms.txt if changed
+        run: |
+          git config user.name "pratnalap-bot"
+          git config user.email "bot@pratnalap.local"
+          git add data/pratnalap-index.json data/search-index.json data/llms.txt || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(index): auto-sync pratnalap index, search & llms.txt"
+            git push
+          else
+            echo "No index changes detected."
+          fi
