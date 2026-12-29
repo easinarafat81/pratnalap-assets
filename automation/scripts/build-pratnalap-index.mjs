@@ -554,6 +554,33 @@ function buildAutoPaths(posts) {
     });
 }
 
+function buildAutoIssues(posts) {
+  const specs = [
+    { num: 1, id: 'issue-01-bangladesh', title: 'অজানা বাংলাদেশ ও বিস্মৃত ঐতিহ্য', subtitle: 'বাংলার প্রত্নতত্ত্ব, ইতিহাস ও অচেনা অধ্যায়ের প্রামাণ্য ডসিয়ার', cat: 'অজানা বাংলাদেশ' },
+    { num: 2, id: 'issue-02-science', title: 'বিজ্ঞানের নেপথ্য বিপ্লব', subtitle: 'যে আবিষ্কার ও চিন্তাবিদরা আজকের বিশ্ব গড়েছেন', cat: 'বিজ্ঞানের ইতিহাস' },
+    { num: 3, id: 'issue-03-women', title: 'ভুলে যাওয়া নারীদের গল্প', subtitle: 'ইতিহাস বদলে দেওয়া অথচ উপেক্ষিত অসাধারণ নারীরা', cat: 'ভুলে যাওয়া নারীরা' },
+    { num: 4, id: 'issue-04-space', title: 'মহাকাশ ও স্পেস রেসের অজানা অধ্যায়', subtitle: 'পৃথিবীর সীমানা ছাড়িয়ে মানুষের সাহসী অভিযাত্রা', cat: 'মহাকাশ ও স্পেস রেস' },
+    { num: 5, id: 'issue-05-war', title: 'যুদ্ধের নেপথ্য সিদ্ধান্ত', subtitle: 'রক্তক্ষয়ী ময়দানের আড়ালে মানুষ ও কূটনীতির কাহিনি', cat: 'যুদ্ধের নেপথ্য' },
+    { num: 6, id: 'issue-06-mystery', title: 'অমীমাংসিত রহস্যের ফাইল', subtitle: 'যে ঘটনাগুলোর পূর্ণ উত্তর আজও খুঁজে চলেছে বিজ্ঞান ও ইতিহাস', cat: 'রহস্য ও অমীমাংসিত ঘটনা' }
+  ];
+  return specs.map(sp => {
+    const list = posts.filter(p => (p.labels || []).includes(sp.cat));
+    if (list.length < 2) return null;
+    const ordered = list.slice().sort((a, b) => (b.wordCount || 0) - (a.wordCount || 0));
+    const totalWords = ordered.slice(0, 6).reduce((s, p) => s + (p.wordCount || 1500), 0);
+    return {
+      num: sp.num,
+      id: sp.id,
+      title: sp.title,
+      subtitle: sp.subtitle,
+      category: sp.cat,
+      totalMins: Math.max(10, Math.round(totalWords / 180)),
+      coverImg: ordered[0]?.img || '',
+      items: ordered.slice(0, 6).map(p => ({ title: p.title, url: p.url, eventStart: p.eventStart, wordCount: p.wordCount }))
+    };
+  }).filter(Boolean);
+}
+
 function buildAutoComparePairs(posts) {
   const pairs = [];
   const find = (re) => posts.find(p => re.test(p.title));
@@ -740,6 +767,7 @@ async function main() {
   glossary.sort((a, b) => a.term.localeCompare(b.term, 'bn'));
 
   const autoCompare = buildAutoComparePairs(posts);
+  const autoIssues = buildAutoIssues(posts);
   const editorialAudit = buildEditorialAudit(records);
 
   const centralIndex = {
@@ -748,6 +776,7 @@ async function main() {
     posts,
     quotes,
     glossary,
+    issues: autoIssues,
     collections: [],
     paths: buildAutoPaths(posts),
     teacherPacks: [],

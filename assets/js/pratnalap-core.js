@@ -604,7 +604,7 @@ approxLocation: !!p.approxLocation };
 }) : [];
 m.sources = Array.isArray(m.sources) ? m.sources.filter(function(s){ return s && s.title; })
 .map(function(s){ return { title: String(s.title),
-type: ["primary", "secondary", "archive"].indexOf(s.type) > -1 ? s.type : "secondary",
+type: ["primary", "official", "archive", "secondary", "web"].indexOf(s.type) > -1 ? s.type : "secondary",
 url: s.url && safeUrl(s.url) !== "#" ? safeUrl(s.url) : "" }; }) : [];
 m.claims = Array.isArray(m.claims) ? m.claims.filter(function(c){ return c && c.claim; })
 .map(function(c){ return { claim: String(c.claim), verdict: String(c.verdict || ""),
@@ -1200,9 +1200,18 @@ var ordered = byC[c].slice().sort(function(a, b){ return (a.eventStart || 99999)
 return { id: "cat-" + c, title: c, intro: "‘" + c + "’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।", items: ordered };
 });
 })();
+var issuesList = (index && Array.isArray(index.issues) && index.issues.length) ? index.issues : buildClientIssues(posts);
+var issuesHtml = issuesList.length ? ("<section class='dp-issues-sec' aria-label='প্রত্নালাপ সংখ্যা সমূহ'><div class='dp-hub-head'><h2 class='dp-hub-title'>প্রত্নালাপ সংখ্যা (নির্বাচিত ম্যাগাজিন ডসিয়ার)</h2></div><div class='dp-issues-grid'>" +
+issuesList.map(function(iss){
+var its = (iss.items || []).slice(0, 4);
+return "<article class='dp-hp-card'><div class='dp-hp-card-head'><span class='dp-issue-num'>সংখ্যা " + toBn(iss.num < 10 ? "0" + iss.num : iss.num) + "</span><span class='dp-hp-badge'>" + toBn(iss.totalMins || 25) + " মিনিট</span></div>" +
+"<h3 class='dp-hp-card-title'>" + esc(iss.title) + "</h3>" +
+(iss.subtitle ? "<p class='dp-hp-meta'>" + esc(iss.subtitle) + "</p>" : "") +
+"<ul class='dp-hp-links'>" + its.map(function(it){ return "<li><a href='" + esc(safeUrl(it.url)) + "'>" + esc(it.title) + "</a></li>"; }).join("") + "</ul></article>";
+}).join("") + "</div></section>") : "";
 var prog = {};
 try { prog = JSON.parse(localStorage.getItem("dpPathProgress_v1") || "{}"); } catch(e){}
-mount.innerHTML = "<div class='dp-hp-toolbar'><span class='dp-hp-meta'>যেকোনো গল্পে ক্লিক করলে আপনার পাঠক্রমের অগ্রগতি এই ব্রাউজারে স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।</span><span class='dp-hp-stats'>" + toBn(sets.length) + "টি পাঠক্রম</span></div><div class='dp-hp-grid' data-hp-out></div>";
+mount.innerHTML = issuesHtml + "<div class='dp-hp-toolbar'><span class='dp-hp-meta'>যেকোনো গল্পে ক্লিক করলে আপনার পাঠক্রমের অগ্রগতি এই ব্রাউজারে স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।</span><span class='dp-hp-stats'>" + toBn(sets.length) + "টি পাঠক্রম</span></div><div class='dp-hp-grid' data-hp-out></div>";
 var outEl = mount.querySelector("[data-hp-out]");
 outEl.innerHTML = sets.length ? sets.map(function(s){
 var key = s.id || s.title;
@@ -1411,7 +1420,7 @@ root.innerHTML = "<div class='dp-qz-setup'>" +
 "<label class='dp-qz-field'><span>প্রশ্নসংখ্যা</span><select data-qz-cnt><option value='5'" + (st.count === 5 ? " selected" : "") + ">৫টি</option><option value='10'" + (st.count === 10 ? " selected" : "") + ">১০টি</option><option value='15'" + (st.count === 15 ? " selected" : "") + ">১৫টি</option><option value='32'" + (st.count === 32 ? " selected" : "") + ">সবগুলো</option></select></label>" +
 "<label class='dp-qz-field'><span>ধরন</span><select data-qz-mode><option value='practice'" + (st.mode === "practice" ? " selected" : "") + ">অনুশীলন (সময়সীমা নেই)</option><option value='timed'" + (st.mode === "timed" ? " selected" : "") + ">সময়বদ্ধ (প্রতি প্রশ্ন ৩০ সেকেন্ড)</option></select></label>" +
 "</div>" +
-"<div class='dp-qz-actions'><button type='button' class='dp-page-btn' data-qz-start " + (!filt.length ? "disabled" : "") + ">কুইজ শুরু করুন (" + toBn(Math.min(st.count, filt.length)) + "টি প্রশ্ন) →</button></div>" +
+"<div class='dp-qz-actions'><button type='button' class='dp-hub-btn dp-hub-btn-primary' data-qz-start " + (!filt.length ? "disabled" : "") + ">কুইজ শুরু করুন (" + toBn(Math.min(st.count, filt.length)) + "টি প্রশ্ন) →</button></div>" +
 "</div>";
 }
 function renderQuestion(){
@@ -1428,7 +1437,7 @@ root.innerHTML = "<div class='dp-qz-card'>" +
 return "<button type='button' class='dp-qz-opt' data-qz-opt='" + i + "'><span class='dp-qz-opt-key'>" + toBn(i + 1) + "</span><span>" + esc(o) + "</span></button>";
 }).join("") + "</div>" +
 "<div class='dp-qz-feedback d-none' data-qz-fb aria-live='polite'></div>" +
-"<div class='dp-qz-foot'><button type='button' class='dp-hp-chip' data-qz-quit>← শুরুতে ফিরুন</button><button type='button' class='dp-page-btn d-none' data-qz-next>" + (st.idx + 1 < st.deck.length ? "পরবর্তী প্রশ্ন →" : "ফলাফল দেখুন →") + "</button></div>" +
+"<div class='dp-qz-foot'><button type='button' class='dp-hp-chip' data-qz-quit>← শুরুতে ফিরুন</button><button type='button' class='dp-hub-btn dp-hub-btn-primary d-none' data-qz-next>" + (st.idx + 1 < st.deck.length ? "পরবর্তী প্রশ্ন →" : "ফলাফল দেখুন →") + "</button></div>" +
 "</div>";
 if (st.mode === "timed") {
 st.timerId = setInterval(function(){
@@ -1474,7 +1483,7 @@ root.innerHTML = "<div class='dp-qz-result'>" +
 "<h2 class='dp-qz-score'>" + toBn(st.score) + " / " + toBn(tot) + " (" + toBn(pct) + "%)</h2>" +
 "<p class='dp-hp-meta'>" + esc(verdict) + "</p>" +
 "<div class='dp-qz-actions'>" +
-"<button type='button' class='dp-page-btn' data-qz-again>নতুন কুইজ খেলুন</button>" +
+"<button type='button' class='dp-hub-btn dp-hub-btn-primary' data-qz-again>নতুন কুইজ খেলুন</button>" +
 (st.wrong.length ? "<button type='button' class='dp-hp-chip' data-qz-retry-wrong>ভুল প্রশ্নগুলো (" + toBn(st.wrong.length) + ") আবার দিন</button>" : "") +
 "<button type='button' class='dp-hp-chip' data-qz-copy>ফলাফল কপি করুন</button>" +
 "</div>" +
@@ -1601,7 +1610,7 @@ m.innerHTML = "<div class='dp-qcard-backdrop' data-qc-close></div><div class='dp
 "<div class='dp-qcard-controls'><div class='dp-hp-chips' role='group' aria-label='থিম'><button type='button' class='dp-hp-chip' data-qc-theme='navy' aria-pressed='true'>হেরিটেজ নেভি</button><button type='button' class='dp-hp-chip' data-qc-theme='parchment' aria-pressed='false'>সেপিয়া পাণ্ডুলিপি</button><button type='button' class='dp-hp-chip' data-qc-theme='obsidian' aria-pressed='false'>ডার্ক আর্কাইভ</button></div>" +
 "<div class='dp-hp-chips' role='group' aria-label='আকার'><button type='button' class='dp-hp-chip' data-qc-fmt='portrait' aria-pressed='true'>৪:৫ (ফেসবুক/ইনস্টা)</button><button type='button' class='dp-hp-chip' data-qc-fmt='wide' aria-pressed='false'>১৬:৯ (ব্যানার)</button></div></div>" +
 "<div class='dp-qcard-preview'><canvas id='dp-qcard-canvas'></canvas></div>" +
-"<div class='dp-qcard-foot'><button type='button' class='dp-page-btn' data-qc-dl>PNG ডাউনলোড করুন</button><button type='button' class='dp-hp-chip' data-qc-share>শেয়ার করুন</button></div></div>";
+"<div class='dp-qcard-foot'><button type='button' class='dp-hub-btn dp-hub-btn-primary' data-qc-dl>PNG ডাউনলোড করুন</button><button type='button' class='dp-hp-chip' data-qc-share>শেয়ার করুন</button></div></div>";
 document.body.appendChild(m);
 var st = { theme: "navy", fmt: "portrait" };
 var themes = {
@@ -1749,9 +1758,102 @@ catch(e){ toast("সংরক্ষণ করা যায়নি — ব্�
 function labelHref(fullLabel){
 return "/search/label/" + encodeURIComponent(fullLabel);
 }
+var DP_ADDA_CHARS = [
+{ name: "নিরব", role: "আড্ডার আয়োজক", color: "#17324D", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtRKDF4IbB5zE9GVUHCSKo7TBFkeloUn6nGbsf9Li1BLBLMRFlJisvncDeLjRrvKFyMhEoGTJzo_PIOzySoVIdHB22sIc7s6h_o0NISoZTmBXEF3pAs0gpnv3T869PEaS0cXu83UCn17qF2StNLz_Fi3I2izoIt1WVT1sYAZZWvK4sqJu9ZAAUrcWul4M/w160-rw/portrait-nirob.png" },
+{ name: "শাহিন", role: "সন্দেহপ্রবণ যাচাইকারী", color: "#9E472A", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilXrUvzCuB52AStMzdjPlEAjwAWTyGfYgdvOJkR-gx091r6S1lr-Lsf2lS69XBL7zaQNcN0YcszDlW9Tj7qXk4zNObxECL8tSoDq4Rwkiu4knzYzihjZoRo3lMWozLvwWmb4HEEfJI_L3rkA_XDlgE-hvJDrCZFgIx-QqArNDVUpWB3KeHN8pmog5rhoY/w160-rw/portrait-shahin.png" },
+{ name: "মোহন", role: "গল্পকার", color: "#7C4A15", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpzIbJWpXQTU3Z1rdq6wJaX-Hjpba1d5wL-VoFCXCQ-bMQtd8FTkwIIu8zb9V5Z4tB2UwKDPOEVzkaHGToO0eOSuyRTwCiSJLPhOVC0fIiNopgWzt_8PfMIf8xfa2GMBLg1S_6jSOCLXKNjpALzYhG1KpffUB75_V1JS9plrC__saulIb1K79HygmFyuw/w160-rw/portrait-mohon.png" },
+{ name: "ইলিয়াস", role: "বইপড়ুয়া", color: "#166534", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwqz2UpLKqns2gcPBUrm8J1u0qMk3otaWm6uCpwRpmFsUk7DoO9aZePXgevzwJFkfpvx0cTj9p47RI0dOK4cu8Xo_jI52towsdP91P2LZBpbsjySuwioqd3SFB2Cco_7NryzOf1RVYQbY5r87fd-lRmKMgg9rJo55JbXWAYQOXaQ03LbbBBremtl2Y7eo/w160-rw/portrait-ilias.png" },
+{ name: "জহির", role: "হালকা মেজাজের", color: "#9A5B13", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjq36bvsKh09yleylIhOI0v5aGd9d9EMjzfSnJoiASmR3_8Wa7dGBoFBa4xxRUKIGCtVFzawm66nEezf1qI7ARVx0P0cGE8kO2AgXCBm3YMM68D_pHxGn8OWyW8fmlxax-abIhC688s0cCRfXmfbmcu_4wJr36JOXJTxI4_nyFFnFIeY1RiJ7gLXmB9yWQ/w160-rw/portrait-johir.png" },
+{ name: "হাসান", role: "নীরব চিন্তক", color: "#4A5568", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAo7DsUX7iBW2_C2NaC_yBfDu-f5nZZeMhsfUzP1eJ2t06gAvJY7J-orH4-gHqs4DfVM7R9jVUPoVcTINb7HdrmvcHH0c2PwKW55wluvtYETMusg5WSKdKHpjMWQ30lwFuqaGhOOhFW0Dc6cH2LyiDB-GYY2JSEhpz4UAHd0Lw5PvuY0qGdcrJEFJ-gUk/w160-rw/portrait-hasan.png" },
+{ name: "জিসান", role: "মাঠের মানুষের গল্পকার", color: "#0F766E", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEialYOWsrtcrwGJi6S8RcpsxujpI2XxdJEekDzZBdsRP2pt1M22HxMr-vSU8os0EKBXTjoKm0GULmDA5PvKXuy0grt_1z91fYI5qIepcTDhv2ZHlH2-G5GplDQSfMf1tf-wF32-eYTjug4rSoZI3JfjSYSuJygE1Et8xJ_bc29U2tVLanSwfhMu4g-5s6g/w160-rw/portrait-jisan.png" }
+];
+DP.addaChars = DP_ADDA_CHARS;
+function buildClientIssues(posts){
+var specs = [
+{ num: 1, title: "অজানা বাংলাদেশ ও বিস্মৃত ঐতিহ্য", subtitle: "বাংলার প্রত্নতত্ত্ব, ইতিহাস ও অচেনা অধ্যায়ের প্রামাণ্য ডসিয়ার", cat: "অজানা বাংলাদেশ" },
+{ num: 2, title: "বিজ্ঞানের নেপথ্য বিপ্লব", subtitle: "যে আবিষ্কার ও চিন্তাবিদরা আজকের বিশ্ব গড়েছেন", cat: "বিজ্ঞানের ইতিহাস" },
+{ num: 3, title: "ভুলে যাওয়া নারীদের গল্প", subtitle: "ইতিহাস বদলে দেওয়া অথচ উপেক্ষিত অসাধারণ নারীরা", cat: "ভুলে যাওয়া নারীরা" },
+{ num: 4, title: "মহাকাশ ও স্পেস রেসের অজানা অধ্যায়", subtitle: "পৃথিবীর সীমানা ছাড়িয়ে মানুষের সাহসী অভিযাত্রা", cat: "মহাকাশ ও স্পেস রেস" },
+{ num: 5, title: "যুদ্ধের নেপথ্য সিদ্ধান্ত", subtitle: "রক্তক্ষয়ী ময়দানের আড়ালে মানুষ ও কূটনীতির কাহিনি", cat: "যুদ্ধের নেপথ্য" },
+{ num: 6, title: "অমীমাংসিত রহস্যের ফাইল", subtitle: "যে ঘটনাগুলোর পূর্ণ উত্তর আজও খুঁজে চলেছে বিজ্ঞান ও ইতিহাস", cat: "রহস্য ও অমীমাংসিত ঘটনা" }
+];
+return specs.map(function(sp){
+var list = (posts || []).filter(function(p){ return (p.labels || []).indexOf(sp.cat) > -1; });
+if (list.length < 2) return null;
+var words = 0; list.forEach(function(p){ words += (p.wordCount || 1800); });
+return { num: sp.num, title: sp.title, subtitle: sp.subtitle, category: sp.cat, totalMins: Math.max(10, Math.round(words / 180)), items: list.slice(0, 6).map(function(p){ return { title: p.title, url: p.url, eventStart: p.eventStart }; }) };
+}).filter(Boolean);
+}
+function renderIssueSpotlight(index){
+var mount = document.getElementById("dp-issue-spotlight");
+if (!mount || mount.getAttribute("data-issue-ready")) return;
+var posts = (index && Array.isArray(index.posts)) ? index.posts : [];
+var issues = (index && Array.isArray(index.issues) && index.issues.length) ? index.issues : buildClientIssues(posts);
+if (!issues.length) return;
+var wk = Math.floor(Date.now() / (7 * 86400000));
+var iss = issues[wk % issues.length];
+mount.setAttribute("data-issue-ready", "1");
+mount.innerHTML = "<div><p class='dp-issue-kicker'><span class='dp-issue-num'>সংখ্যা " + toBn(iss.num < 10 ? "0" + iss.num : iss.num) + "</span><span>· চলতি প্রত্নালাপ সংখ্যা · ~" + toBn(iss.totalMins || 25) + " মিনিট</span></p>" +
+"<h2 class='dp-issue-title'>" + esc(iss.title) + "</h2>" +
+(iss.subtitle ? "<p class='dp-issue-desc'>" + esc(iss.subtitle) + "</p>" : "") +
+"<ul class='dp-issue-list'>" + (iss.items || []).slice(0, 3).map(function(it){ return "<li><a href='" + esc(safeUrl(it.url)) + "'><span>" + esc(it.title) + "</span><span aria-hidden='true'>&#8594;</span></a></li>"; }).join("") + "</ul></div>" +
+"<div class='dp-issue-foot'><span class='dp-hp-meta'>" + toBn((iss.items || []).length) + "টি বাছাইকৃত গল্প</span><a class='dp-otd-cta' href='/p/paths.html'>সব সংখ্যা দেখুন &#8594;</a></div>";
+mount.hidden = false;
+}
+function initMoodStoryPicker(index, fallbackPosts){
+var bar = document.getElementById("dp-mood-picker"), shelf = document.getElementById("dp-mood-shelf");
+if (!bar || !shelf || bar._moodBound) return;
+var pool = (index && Array.isArray(index.posts) && index.posts.length) ? index.posts : (Array.isArray(fallbackPosts) ? fallbackPosts : []);
+if (!pool.length) return;
+bar._moodBound = true;
+var LABELS = { quick: "⚡ ৫ মিনিটের চমক", deep: "☕ গভীর দীর্ঘপাঠ (১৫+ মিনিট)", mystery: "🔍 অমীমাংসিত রহস্য", bangladesh: "🏛️ অজানা বাংলাদেশ" };
+bar.addEventListener("click", function(ev){
+var btn = ev.target.closest("[data-dp-mood]"); if (!btn) return;
+var mood = btn.getAttribute("data-dp-mood");
+if (mood === "random") {
+var readMap = {};
+store.getHistory().forEach(function(h){ if (h && h.norm) readMap[h.norm] = true; });
+var fresh = pool.filter(function(p){ return p && p.url && !readMap[normUrl(p.url)]; });
+var pickPool = fresh.length ? fresh : pool;
+var chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
+if (chosen && chosen.url) window.location.href = safeUrl(chosen.url);
+return;
+}
+var wasOn = btn.getAttribute("aria-pressed") === "true";
+bar.querySelectorAll("[data-dp-mood]").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+if (wasOn) { shelf.hidden = true; return; }
+btn.setAttribute("aria-pressed", "true");
+var list = [];
+if (mood === "quick") {
+list = pool.slice().sort(function(a, b){ return (a.wordCount || 1500) - (b.wordCount || 1500); }).slice(0, 3);
+} else if (mood === "deep") {
+list = pool.slice().sort(function(a, b){ return (b.wordCount || 0) - (a.wordCount || 0); }).slice(0, 3);
+} else if (mood === "mystery") {
+list = pool.filter(function(p){ return (p.labels || []).indexOf("রহস্য ও অমীমাংসিত ঘটনা") > -1; }).slice(0, 3);
+} else if (mood === "bangladesh") {
+list = pool.filter(function(p){ return (p.labels || []).indexOf("অজানা বাংলাদেশ") > -1; }).slice(0, 3);
+}
+if (!list.length) list = pool.slice(0, 3);
+shelf.innerHTML = "<div class='dp-mood-shelf-head'><h3 class='dp-mood-shelf-title'>" + esc(LABELS[mood] || "নির্বাচিত গল্প") + "</h3><button type='button' class='dp-hp-chip' data-dp-mood-close>বন্ধ করুন ✕</button></div>" +
+"<div class='dp-mood-grid'>" + list.map(function(p){
+var mins = Math.max(2, Math.ceil((p.wordCount || 1400) / 180));
+var cat = (p.labels && p.labels[0]) || "প্রত্নালাপ";
+return "<a class='dp-mood-card' href='" + esc(safeUrl(p.url)) + "'><span class='dp-mood-card-meta'>" + esc(cat) + " · ~" + toBn(mins) + " মিনিট</span><h4 class='dp-mood-card-title'>" + esc(p.title) + "</h4>" + (p.summary ? "<p class='dp-mood-card-sum'>" + esc(p.summary) + "</p>" : "") + "</a>";
+}).join("") + "</div>";
+shelf.hidden = false;
+});
+shelf.addEventListener("click", function(ev){
+if (ev.target.closest("[data-dp-mood-close]")) {
+shelf.hidden = true;
+bar.querySelectorAll("[data-dp-mood]").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+}
+});
+}
 function initHomeOffline(cfg, index){
 if (!document.body.classList.contains("is-home")) return;
 var posts = (index && index.posts) || [];
+renderIssueSpotlight(index);
+initMoodStoryPicker(index, posts);
 var minPosts = cfgInt(cfg, "hub_min_posts", 3, 1, 50);
 var erasMount = document.getElementById("dp-hub-eras-home");
 if (erasMount && isOn(cfg, "home_eras_enable")) {
@@ -1883,7 +1985,7 @@ return "<br/><a href='" + esc(safeUrl(p.url)) + "'>" + esc(p.title) + "</a>"; })
 }
 function renderMetaChips(cfg, labels, meta){
 var box = document.getElementById("dp-meta-chips");
-if (!box || !isOn(cfg, "meta_chips_enable")) return;
+if (!box || isOff(cfg, "meta_chips_enable")) return;
 var s = splitLabels(labels);
 var people = s.people.length ? s.people : ((meta && meta.people) || []);
 var places = s.places.length ? s.places
@@ -1898,17 +2000,68 @@ return "<a class='dp-meta-chip' href='" + esc(safeUrl(labelHref(c.k + c.n))) + "
 }).join("");
 box.hidden = false;
 }
-function renderEvidenceBox(cfg, meta){
+function renderEvidenceBox(cfg, meta, labels){
 var box = document.getElementById("dp-evidence-box");
-if (!box || !isOn(cfg, "evidence_box_enable") || !meta || !meta.sources.length) return;
-var by = { primary: 0, secondary: 0, archive: 0 };
-meta.sources.forEach(function(s){ if (by.hasOwnProperty(s.type)) by[s.type]++; });
-box.querySelector("[data-dp-ev-text]").textContent =
-"প্রাথমিক সূত্র " + toBn(by.primary) + "টি · মাধ্যমিক " + toBn(by.secondary) +
-"টি · আর্কাইভ " + toBn(by.archive) + "টি" +
-(meta.evidenceLevel ? " · প্রমাণের স্তর: " + meta.evidenceLevel : "") +
-(meta.claims && meta.claims.length ? " · বিতর্কিত দাবি আছে" : "");
+if (!box || isOff(cfg, "evidence_box_enable") || !meta || !meta.sources.length) return;
+var by = { primary: 0, official: 0, archive: 0, secondary: 0, web: 0 };
+meta.sources.forEach(function(s){ if (by.hasOwnProperty(s.type)) by[s.type]++; else by.secondary++; });
+var isMystery = (labels || []).some(function(l){ return /রহস্য|অমীমাংসিত/.test(l); });
+var hasDebate = (meta.claims || []).some(function(c){ return /মতভেদ|বিতর্ক|তর্ক|অনুমান/.test((c.claim || "") + " " + (c.verdict || "")); });
+var tier = isMystery ? "mystery" : (hasDebate ? "debated" : "verified");
+var meterEl = box.querySelector("[data-dp-ev-meter]");
+if (meterEl) {
+meterEl.innerHTML = "<div class='dp-ev-scale' role='list'>" +
+"<div class='dp-ev-step" + (tier === "verified" ? " is-active" : "") + "' data-ev-tier='verified' role='listitem'>● প্রামাণ্য নথি ও ঐকমত্য</div>" +
+"<div class='dp-ev-step" + (tier === "debated" ? " is-active" : "") + "' data-ev-tier='debated' role='listitem'>◐ তথ্যগত মতভেদ / বিতর্কিত</div>" +
+"<div class='dp-ev-step" + (tier === "mystery" ? " is-active" : "") + "' data-ev-tier='mystery' role='listitem'>○ অমীমাংসিত রহস্য</div>" +
+"</div>";
+}
+var pills = [];
+if (by.primary + by.official > 0) pills.push("প্রাথমিক / দাপ্তরিক: " + toBn(by.primary + by.official));
+if (by.archive > 0) pills.push("আর্কাইভ নথি: " + toBn(by.archive));
+if (by.secondary + by.web > 0) pills.push("মাধ্যমিক ও গবেষণা: " + toBn(by.secondary + by.web));
+var txtEl = box.querySelector("[data-dp-ev-text]");
+if (txtEl) {
+txtEl.innerHTML = "মোট <strong>" + toBn(meta.sources.length) + "টি</strong> যাচাইকৃত সূত্র ব্যবহৃত হয়েছে।" +
+(pills.length ? "<div class='dp-ev-pills'>" + pills.map(function(p){ return "<span class='dp-ev-pill'>" + esc(p) + "</span>"; }).join("") + "</div>" : "");
+}
 box.hidden = false;
+}
+function initPostMiniAtlas(cfg, index, meta){
+var mount = document.getElementById("dp-mini-atlas-mount");
+if (!mount || isOff(cfg, "map_enable") || !meta) return;
+var here = normUrl(window.location.href);
+var idxPost = (index && Array.isArray(index.posts)) ? index.posts.filter(function(p){ return normUrl(p.url) === here; })[0] : null;
+var rawPlaces = (idxPost && Array.isArray(idxPost.places) && idxPost.places.length) ? idxPost.places : (meta.places || []);
+var mapped = rawPlaces.filter(function(pl){ return pl && pl.lat != null && pl.lng != null && isFinite(pl.lat) && isFinite(pl.lng); });
+if (!mapped.length) return;
+function toSvgXY(lat, lng){ return [((lng + 180) / 360) * 360, ((90 - lat) / 180) * 180]; }
+var dots = mapped.map(function(pl){
+var xy = toSvgXY(pl.lat, pl.lng);
+return "<circle cx='" + xy[0].toFixed(1) + "' cy='" + xy[1].toFixed(1) + "' r='8' fill='var(--dp-accent)' opacity='.22'/>" +
+"<circle cx='" + xy[0].toFixed(1) + "' cy='" + xy[1].toFixed(1) + "' r='4' fill='var(--dp-accent)' stroke='#fff' stroke-width='1.4'/>";
+}).join("");
+var gridLines = "<path d='M0 90H360 M180 0V180 M0 45H360 M0 135H360 M90 0V180 M270 0V180' stroke='var(--dp-border)' stroke-width='.6' stroke-dasharray='3 3' fill='none'/>";
+var continents = "<path d='M42 42 L88 32 L116 54 L96 86 L74 80 L50 62 Z M102 96 L128 106 L122 152 L106 158 L96 122 Z M164 34 L208 30 L214 60 L170 62 Z M166 68 L208 72 L202 128 L184 142 L168 104 Z M212 36 L306 42 L316 82 L274 96 L246 88 L220 74 Z M282 114 L322 118 L318 146 L286 142 Z' fill='var(--dp-border-strong)' opacity='.34'/>";
+var placeRows = mapped.slice(0, 4).map(function(pl){
+var latStr = toBn(Math.abs(pl.lat).toFixed(2)) + "° " + (pl.lat >= 0 ? "উ." : "দ.");
+var lngStr = toBn(Math.abs(pl.lng).toFixed(2)) + "° " + (pl.lng >= 0 ? "পূ." : "প.");
+return "<div class='dp-mini-place-row'><strong>" + esc(pl.name) + (pl.modernName ? " (" + esc(pl.modernName) + ")" : "") + "</strong><span>স্থানাঙ্ক: " + latStr + ", " + lngStr + "</span></div>";
+}).join("");
+mount.innerHTML = "<section class='dp-mini-atlas' aria-label='এই গল্পের ভৌগোলিক অবস্থান'>" +
+"<div class='dp-mini-atlas-head'><h3>এই গল্পের ভৌগোলিক প্রেক্ষাপট</h3><span class='dp-hp-badge'>" + toBn(mapped.length) + "টি স্থান চিহ্নিত</span></div>" +
+"<div class='dp-mini-atlas-grid'><svg class='dp-mini-atlas-svg' viewBox='0 0 360 180' role='img' aria-label='গল্পের ভৌগোলিক অবস্থান'>" + gridLines + continents + dots + "</svg><div class='dp-mini-atlas-places'>" + placeRows + "</div></div>" +
+"<div class='dp-mini-atlas-foot'><button type='button' class='dp-hub-btn' data-dp-open-mini-map>ইন্টারেক্টিভ ম্যাপ খুলুন</button><a class='dp-hub-btn dp-hub-btn-primary' href='/p/atlas.html'>পূর্ণ ঐতিহাসিক মানচিত্র &#8594;</a></div>" +
+"<div class='dp-mini-atlas-live' hidden='hidden' data-dp-mini-live></div></section>";
+var btn = mount.querySelector("[data-dp-open-mini-map]"), liveEl = mount.querySelector("[data-dp-mini-live]");
+if (btn && liveEl) {
+btn.addEventListener("click", function(){
+liveEl.hidden = false;
+btn.disabled = true; btn.textContent = "ম্যাপ লোড হয়েছে";
+var pins = mapped.map(function(pl){ return { name: pl.name, modernName: pl.modernName || "", lat: pl.lat, lng: pl.lng, post: { title: document.title, url: location.href } }; });
+loadLeafletLazy(cfg, liveEl, pins, {});
+});
+}
 }
 function initArticleOffline(cfg, index){
 if (!document.body.classList.contains("is-single")) return;
@@ -1917,23 +2070,43 @@ DP._dpMeta = meta;
 var rawEl = document.getElementById("dp-raw-post-labels");
 var labels = rawEl ? rawEl.textContent.split(",").map(function(s){ return s.trim(); }).filter(Boolean) : [];
 renderMetaChips(cfg, labels, meta);
-renderEvidenceBox(cfg, meta);
+renderEvidenceBox(cfg, meta, labels);
+initPostMiniAtlas(cfg, index, meta);
 var report = document.querySelector(".dp-trust-bar a[href*='/p/contact.html?report=']");
 if (report && cfg.corrections_url && safeUrl(cfg.corrections_url) !== "#") {
 report.href = safeUrl(cfg.corrections_url);
 }
 var tc = document.getElementById("dp-time-context");
-if (tc && isOn(cfg, "time_context_enable") && meta && meta.eventStart != null && index) {
-var years = cfgInt(cfg, "time_context_years", 50, 1, 500);
+if (tc && !isOff(cfg, "time_context_enable") && meta && meta.eventStart != null && index) {
+var years = cfgInt(cfg, "time_context_years", 60, 10, 500);
 var here = normUrl(window.location.href);
+var bdRe = /ঢাকা|বাংলা|কলকাতা|সিলেট|চট্টগ্রাম|কুষ্টিয়া|পাহাড়পুর|মহাস্থান|সোনারগাঁ|পানাম|ময়নামতি|বাগেরহাট|নরসিংদী|রৌমারী|ধনবাড়ী|চুরুলিয়া/;
 var near = (index.posts || []).filter(function(p){
-return p.eventStart != null && Math.abs(p.eventStart - meta.eventStart) <= years &&
-normUrl(p.url) !== here;
-}).slice(0, 3);
-if (hubGate(tc, cfg, "time_context_enable", 2, near.length)) {
-tc.querySelector("[data-dp-hub-grid]").innerHTML = near.map(function(p){
-return postCardHtml(p, "<p class='dp-era-year'>" + esc(toBn(p.eventStart)) + "</p>");
-}).join("");
+return p.eventStart != null && Math.abs(p.eventStart - meta.eventStart) <= years && normUrl(p.url) !== here;
+}).sort(function(a, b){ return Math.abs(a.eventStart - meta.eventStart) - Math.abs(b.eventStart - meta.eventStart); });
+if (near.length >= 2) {
+var bdList = [], worldList = [];
+near.forEach(function(p){
+var isBd = (p.labels || []).indexOf("অজানা বাংলাদেশ") > -1 || (p.places || []).some(function(pl){ return bdRe.test(pl.name || ""); }) || bdRe.test(p.title || "");
+if (isBd && bdList.length < 3) bdList.push(p);
+else if (!isBd && worldList.length < 3) worldList.push(p);
+});
+function fmtDelta(y){
+var d = y - meta.eventStart;
+if (d === 0) return fmtBnYear(y) + " · একই বছরে";
+return fmtBnYear(y) + " · " + toBn(Math.abs(d)) + (d > 0 ? " বছর পরে" : " বছর আগে");
+}
+function renderCol(title, arr){
+if (!arr.length) return "";
+return "<div class='dp-era-ctx-col'><h3>" + esc(title) + "</h3><ul class='dp-era-ctx-list'>" + arr.map(function(p){
+return "<li class='dp-era-ctx-item'><a href='" + esc(safeUrl(p.url)) + "'><span>" + esc(p.title) + "</span><span class='dp-era-delta'>" + esc(fmtDelta(p.eventStart)) + "</span></a></li>";
+}).join("") + "</ul></div>";
+}
+var colsHtml = renderCol("বাংলায় তখন", bdList) + renderCol("বিশ্বে তখন", worldList);
+if (colsHtml) {
+tc.querySelector("[data-dp-hub-grid]").innerHTML = "<div class='dp-era-ctx-cols'>" + colsHtml + "</div>";
+tc.hidden = false;
+}
 }
 }
 if (isOn(cfg, "toc_progress_enable")) {
@@ -2478,12 +2651,24 @@ if (metaObj.evidenceLevel === "primary") evLevel = "প্রাথমিক স
 else if (metaObj.evidenceLevel === "secondary") evLevel = "দ্বিতীয়ক প্রামাণ্য সূত্র";
 } catch(e){ DP.debug(e); }
 }
-if (srcCount > 0 && !document.querySelector(".dp-factcheck-badge")) {
+if (srcCount > 0 && !document.querySelector(".dp-pm-verify, .dp-factcheck-badge")) {
+var inlineSlot = document.getElementById("dp-factcheck-inline-slot");
 var fcBadge = document.createElement(srcBox ? "a" : "span");
-fcBadge.className = "dp-factcheck-badge";
+fcBadge.className = inlineSlot ? "dp-pm-verify" : "dp-factcheck-badge";
 if (srcBox) { if (!srcBox.id) srcBox.id = "dp-sources-anchor"; fcBadge.href = "#" + srcBox.id; }
-fcBadge.textContent = "✓ " + toBn(srcCount) + "টি প্রামাণ্য সূত্রযুক্ত" + (evLevel ? (" · " + evLevel) : " · যাচাইকৃত");
-body.parentNode.insertBefore(fcBadge, body);
+fcBadge.textContent = "✓ " + toBn(srcCount) + "টি প্রামাণ্য সূত্র" + (evLevel ? (" · " + evLevel) : "");
+if (inlineSlot) inlineSlot.appendChild(fcBadge);
+else body.parentNode.insertBefore(fcBadge, body);
+}
+var firstFig = body.querySelector("figure.dp-figure, .separator, .tr-caption-container");
+var firstHeroImg = firstFig ? firstFig.querySelector("img") : null;
+if (firstFig && firstHeroImg) {
+var checkPortrait = function(){
+if (firstHeroImg.naturalWidth && firstHeroImg.naturalHeight && (firstHeroImg.naturalHeight / firstHeroImg.naturalWidth) >= 0.82) {
+firstFig.classList.add("is-portrait-hero");
+}
+};
+if (firstHeroImg.complete) checkPortrait(); else firstHeroImg.addEventListener("load", checkPortrait, { once: true });
 }
 if (!isOff(cfg, "keyfacts_enable") && metaObj && Array.isArray(metaObj.keyFacts) && metaObj.keyFacts.length && !body.querySelector(".dp-keyfacts")) {
 var kfBox = document.createElement("aside");
@@ -2997,7 +3182,7 @@ return "<div class='col'><article class='h-100'><div class='post-card h-100 over
 }
 DP.layouts = { editorial_lead_temp: editorial_lead_temp, related_temp: related_temp, dp_layout_1: dp_layout_1, dp_layout_2: dp_layout_2, dp_layout_3: dp_layout_3, dp_layout_4: dp_layout_4, dp_layout_5: dp_layout_5, dp_layout_6: dp_layout_6 };
 DP.shownUrls = new Set();
-function pickDeduped(pool, needed, offset){
+function pickDeduped(pool, needed, offset, allowRepeat){
 var list = Array.isArray(pool) ? pool.slice() : [];
 if (!list.length) return [];
 if (offset > 0 && list.length > offset) list = list.slice(offset).concat(list.slice(0, offset));
@@ -3008,7 +3193,7 @@ localSet[p.norm] = true;
 if (!DP.shownUrls.has(p.norm)) unseen.push(p); else seenFallback.push(p);
 });
 var chosen = unseen.slice(0, needed);
-if (chosen.length < needed) chosen = chosen.concat(seenFallback.slice(0, needed - chosen.length));
+if (allowRepeat && chosen.length < needed) chosen = chosen.concat(seenFallback.slice(0, needed - chosen.length));
 chosen.forEach(function(p){ DP.shownUrls.add(p.norm); });
 return chosen;
 }
@@ -4794,6 +4979,23 @@ fetchFeed("", 50).then(function(res){ if (res && res.posts) DP.cleanExcerpts(sco
 };
 DP.safe('cleanSsrExcerpts', function(){ DP.cleanExcerpts(document); });
 if (isHome) DP.safe('renderContinueReading', DP.renderContinueReading);
+var coverMount = document.getElementById("dp-cover-mount");
+if (coverMount) {
+coverMount.querySelectorAll("[data-cover-url]").forEach(function(el){
+var nu = normUrl(el.getAttribute("data-cover-url"));
+if (nu) DP.shownUrls.add(nu);
+});
+var md = document.getElementById("dp-masthead-date");
+if (md) {
+try { md.textContent = new Intl.DateTimeFormat("bn-BD", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date()); } catch(e){}
+}
+var addaAv = document.getElementById("dp-cover-adda-avatars");
+if (addaAv && Array.isArray(DP.addaChars)) {
+addaAv.innerHTML = DP.addaChars.map(function(ch){
+return "<img src='" + esc(ch.img) + "' alt='" + esc(ch.name) + "' width='30' height='30' loading='eager' decoding='async'/>";
+}).join("");
+}
+}
 var sliderMount = document.getElementById("dp-slider-mount");
 if (sliderMount) {
 if (isOff(cfg, "slider_enable")) { sliderMount.classList.add("is-empty"); sliderMount.innerHTML = ""; }
@@ -4827,11 +5029,10 @@ if (nu) { DP.shownUrls.add(nu); heroFeaturedSet.add(nu); }
 });
 if (isHome && blogGrid) {
 var ssrItems = Array.prototype.slice.call(blogGrid.querySelectorAll(":scope > .item-post"));
-var keptSsr = 0;
 ssrItems.forEach(function(art){
 var card = art.querySelector("[data-post-url]"), nu = normUrl(card && card.getAttribute("data-post-url"));
-if (nu && (existingBlogNorms[nu] || (heroFeaturedSet.has(nu) && ssrItems.length > 5))) { existingBlogNorms[nu] = true; art.remove(); return; }
-if (nu) { DP.shownUrls.add(nu); existingBlogNorms[nu] = true; keptSsr++; }
+if (nu && (existingBlogNorms[nu] || heroFeaturedSet.has(nu))) { existingBlogNorms[nu] = true; art.remove(); return; }
+if (nu) { existingBlogNorms[nu] = true; }
 });
 } else {
 document.querySelectorAll("#blog-content [data-post-url]").forEach(function(el){
@@ -4872,17 +5073,23 @@ DP._homeFeedReq.then(function(res){ if (res && res._dpFailed) { DP._homeFeedReq 
 var posts = res.posts || [];
 if (isHome && DP.hydrateCatStripImages) DP.hydrateCatStripImages(posts);
 if (isHome && typeof DP.renderOnThisDay === "function") DP.safe("onThisDayFeed", function(){ DP.renderOnThisDay(cfg, { posts: posts }); });
+if (isHome) DP.safe("moodFallback", function(){ initMoodStoryPicker(null, posts); renderIssueSpotlight({ posts: posts }); });
+if (customNodes.length) {
+customNodes.forEach(function(n){ hydrateCustomNode(n, posts); });
+}
 if (isHome && blogGrid && posts.length && !isOff(cfg, "default_post_section")) {
+Array.prototype.slice.call(blogGrid.querySelectorAll(":scope > .item-post")).forEach(function(art){
+var c = art.querySelector("[data-post-url]"), nu = normUrl(c && c.getAttribute("data-post-url"));
+if (nu && DP.shownUrls.has(nu)) { art.remove(); delete existingBlogNorms[nu]; }
+else if (nu) { DP.shownUrls.add(nu); }
+});
 var curCards = blogGrid.querySelectorAll(":scope > .item-post").length;
 if (curCards < targetPostCount) {
-var nonHeroCount = posts.filter(function(p){ return p && p.norm && !existingBlogNorms[p.norm] && !heroFeaturedSet.has(p.norm); }).length;
-var skipHero = nonHeroCount >= (targetPostCount - curCards);
 var frag = document.createDocumentFragment();
 var added = 0;
 for (var i = 0; i < posts.length && (curCards + added) < targetPostCount; i++) {
 var p = posts[i];
-if (!p || !p.norm || existingBlogNorms[p.norm]) continue;
-if (skipHero && heroFeaturedSet.has(p.norm)) continue;
+if (!p || !p.norm || existingBlogNorms[p.norm] || DP.shownUrls.has(p.norm)) continue;
 existingBlogNorms[p.norm] = true;
 DP.shownUrls.add(p.norm);
 var art = document.createElement("article");
@@ -4895,17 +5102,6 @@ if (added > 0) { blogGrid.appendChild(frag); DP.syncBookmarks(); }
 }
 }
 DP.cleanExcerpts(document, posts);
-if ("IntersectionObserver" in window && customNodes.length) {
-var io = new IntersectionObserver(function(entries){
-entries.forEach(function(en){
-if (en.isIntersecting) { io.unobserve(en.target); hydrateCustomNode(en.target, posts); }
-});
-}, { rootMargin: "450px 0px" });
-customNodes.forEach(function(n){ io.observe(n); });
-window.addEventListener("beforeprint", function(){ customNodes.forEach(function(n){ hydrateCustomNode(n, posts); }); }, { once: true });
-} else {
-customNodes.forEach(function(n){ hydrateCustomNode(n, posts); });
-}
 });
 };
 if (document.prerendering) { document.addEventListener("prerenderingchange", function(){ deferIdle(bootHomeFeed); }, { once: true }); }
@@ -4925,8 +5121,8 @@ var io = new IntersectionObserver(function(entries){
 entries.forEach(function(en){
 if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
 });
-}, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
-els.forEach(function(el){ if (el.getBoundingClientRect().top < (window.innerHeight || 800) * 0.94) { el.classList.add("dp-reveal", "is-in"); } else { el.classList.add("dp-reveal"); io.observe(el); } }); setTimeout(function(){ els.forEach(function(el){ el.classList.add("is-in"); }); }, 1400);
+}, { rootMargin: "160px 0px", threshold: 0 });
+els.forEach(function(el){ if (el.getBoundingClientRect().top < (window.innerHeight || 800) * 1.08) { el.classList.add("dp-reveal", "is-in"); } else { el.classList.add("dp-reveal"); io.observe(el); } }); setTimeout(function(){ els.forEach(function(el){ el.classList.add("is-in"); }); }, 650);
 }
 DP.bindReveals = bindReveals;
 bindReveals();
