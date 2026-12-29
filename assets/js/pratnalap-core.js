@@ -3733,6 +3733,77 @@ if (!inView) { stopTimer(); syncPauseClass(); } else restart();
 }
 if (slides.length > 1) restart();
 }
+function initTranslate(){
+var cfg = getCfg(), wrap = document.getElementById("dp-lang-wrap"), btn = document.getElementById("dp-lang-btn"), menu = document.getElementById("dp-lang-menu");
+var lw = cfg.logo_width; if (lw && /^\d+px$/.test(lw)) { document.documentElement.style.setProperty("--dp-header-logo-width", lw); }
+if (!wrap || !btn || !menu) return;
+if (isOff(cfg, "translate_enable")) { wrap.style.display = "none"; return; }
+var gtLoaded = false, gtLoading = false, pending = "";
+function setCookie(val, expire){
+var d = location.hostname;
+var sec = (location.protocol === "https:") ? "; Secure" : "";
+var tail = expire ? ("; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax" + sec) : ("; max-age=31536000; path=/; SameSite=Lax" + sec);
+document.cookie = "googtrans=" + val + tail;
+if (d) {
+document.cookie = "googtrans=" + val + "; domain=" + d + tail;
+if (d.indexOf(".") > -1) {
+document.cookie = "googtrans=" + val + "; domain=." + d + tail;
+var parts = d.split(".");
+if (parts.length > 2) document.cookie = "googtrans=" + val + "; domain=." + parts.slice(-2).join(".") + tail;
+}
+}
+}
+function applyCombo(code, tries){
+var c = document.querySelector(".goog-te-combo");
+if (c) { c.value = code; c.dispatchEvent(new Event("change")); return; }
+if (tries > 0) setTimeout(function(){ applyCombo(code, tries - 1); }, 300);
+}
+function syncUI(code){
+var sp = btn.querySelector(".dp-lang-text"); if (sp) sp.textContent = code === "en" ? "EN" : code.toUpperCase();
+menu.querySelectorAll("[data-lang-code]").forEach(function(o){ o.setAttribute("aria-selected", o.getAttribute("data-lang-code") === code ? "true" : "false"); });
+}
+function loadGT(){
+if (gtLoaded || gtLoading) return; gtLoading = true;
+var s = document.createElement("script"); s.async = true;
+s.src = "https://translate.google.com/translate_a/element.js?cb=__dpGTInit";
+s.onerror = function(){ gtLoading = false; };
+document.head.appendChild(s);
+}
+window.__dpGTInit = function(){
+gtLoaded = true; gtLoading = false;
+try {
+if (window.google && google.translate && google.translate.TranslateElement) {
+new google.translate.TranslateElement({ pageLanguage: "bn", includedLanguages: "en,bn,hi,ar,ur,es,fr,de,id,ja", autoDisplay: false }, "dp-gt-hidden-el");
+if (pending && pending !== "bn") setTimeout(function(){ applyCombo(pending, 10); }, 250);
+}
+} catch(e){ if (window.DP && DP.debug) DP.debug(e); }
+};
+var saved = "bn";
+try { var o = JSON.parse(localStorage.getItem("dpSelectedLang") || "null"); if (o && o.code) saved = o.code; } catch(e){ if (window.DP && DP.debug) DP.debug(e); }
+syncUI(saved);
+if (saved !== "bn") { setCookie("/bn/" + saved, false); pending = saved; loadGT(); }
+btn.addEventListener("click", function(ev){ ev.stopPropagation(); var open = wrap.classList.toggle("is-open"); btn.setAttribute("aria-expanded", open ? "true" : "false"); });
+menu.querySelectorAll("[data-lang-code]").forEach(function(opt){
+opt.addEventListener("click", function(){
+var code = opt.getAttribute("data-lang-code");
+wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false");
+if (code === "bn") {
+setCookie("", true);
+try { localStorage.removeItem("dpSelectedLang"); } catch(e){ if (window.DP && DP.debug) DP.debug(e); }
+syncUI("bn");
+if (document.documentElement.classList.contains("translated-ltr") || document.documentElement.classList.contains("translated-rtl")) {
+window.location.reload();
+}
+return;
+}
+try { localStorage.setItem("dpSelectedLang", JSON.stringify({ code: code })); } catch(e){ if (window.DP && DP.debug) DP.debug(e); }
+setCookie("/bn/" + code, false); syncUI(code); pending = code;
+if (gtLoaded) applyCombo(code, 8); else loadGT();
+});
+});
+document.addEventListener("click", function(ev){ if (wrap.classList.contains("is-open") && !wrap.contains(ev.target)) { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); } });
+document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && wrap.classList.contains("is-open")) { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
+}
 function bindNewsletterForm(form, input, btn, st, cfg){
 if (!form || form._dpBound) return;
 form._dpBound = true;
@@ -4499,7 +4570,7 @@ if (h && h !== "#" && normUrl(h) === curPath) { a.classList.add("is-active"); a.
 DP.safe('initSearchModal', initSearchModal);
 if (document.querySelector(".contact-form-blogger")) DP.safe('initContactForms', initContactForms);
 var deferIdle = window.requestIdleCallback ? function(fn){ return window.requestIdleCallback(fn, { timeout: 400 }); } : function(fn){ return setTimeout(fn, 120); };
-deferIdle(function(){ DP.safe('initFooter', initFooter); DP.safe('initAllNewsletters', initAllNewsletters); DP.safe('initPwaBanner', initPwaBanner); DP.safe('buildHomeCatStrip', buildHomeCatStrip); DP.safe('initLabelHero', initLabelHero); DP.safe('initLabelSeo', initLabelSeo); DP.safe('initTableLabels', initTableLabels); if (!document.querySelector(".contact-form-blogger[data-dp-cf-bound]") && document.querySelector(".contact-form-blogger")) DP.safe('initContactForms', initContactForms); DP.safe('initPrefetch', initPrefetch); });
+deferIdle(function(){ DP.safe('initFooter', initFooter); DP.safe('initTranslate', initTranslate); DP.safe('initAllNewsletters', initAllNewsletters); DP.safe('initPwaBanner', initPwaBanner); DP.safe('buildHomeCatStrip', buildHomeCatStrip); DP.safe('initLabelHero', initLabelHero); DP.safe('initLabelSeo', initLabelSeo); DP.safe('initTableLabels', initTableLabels); if (!document.querySelector(".contact-form-blogger[data-dp-cf-bound]") && document.querySelector(".contact-form-blogger")) DP.safe('initContactForms', initContactForms); DP.safe('initPrefetch', initPrefetch); });
 DP.safe('cookieConsent', function(){
 var cBox = document.getElementById("cookie-consent"), cOpts = document.getElementById("cookie-options"), cSave = document.getElementById("cookie-save-btn");
 function setCookieVisible(show){
