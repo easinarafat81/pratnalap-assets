@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Pratnalap Automation — Central Index, Full-Archive Search Index, llms.txt & Bing IndexNow
- * Pre-extracts timeline, eras, figures, places, sources, quotes, glossary, and reading paths
- * so all custom hub pages render in <15ms from a single cached CDN JSON with zero client DOMParser.
+ * Pratnalap Automation — Central Index (All Posts), Smart Search Index,
+ * llms.txt, Automated Editorial Quality Linter & Bing IndexNow
+ * Pre-extracts timeline, eras, figures, places, sources, quotes, glossary,
+ * reading paths, comparison pairs, and on-this-day dates so all hub pages
+ * render in <15ms from a single cached CDN JSON with zero client DOMParser.
  * Zero external npm dependencies (Node.js 20+ native fetch).
  */
 import fs from 'node:fs';
@@ -13,6 +15,8 @@ const BLOG_ID = (process.env.BLOG_ID || '').trim();
 const BLOGGER_API_KEY = (process.env.BLOGGER_API_KEY || '').trim();
 const INDEXNOW_KEY = (process.env.INDEXNOW_KEY || '').trim();
 const INDEXNOW_HOST = (process.env.INDEXNOW_HOST || '').trim();
+const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+const TG_CHAT = (process.env.TELEGRAM_CHAT_ID || '').trim();
 const OUT_DIR = path.resolve(process.cwd(), 'data');
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -49,15 +53,35 @@ function stripHtml(html) {
   ).replace(/\s+/g, ' ').trim();
 }
 
+function bnDigitsToEn(s) {
+  const map = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+  return String(s || '').replace(/[০-৯]/g, d => map[d] || d);
+}
+
 function extractDpMeta(html) {
   const m = String(html || '').match(/<script[^>]*class=["'][^"']*dp-meta[^"']*["'][^>]*>([\s\S]*?)<\/script>/i);
   if (!m) return {};
   try { return JSON.parse(m[1].trim()) || {}; } catch { return {}; }
 }
 
+const ERA_SPELLING_MAP = {
+  'উনবিংশ শতক': 'ঊনবিংশ শতক',
+  'উনিশ শতক': 'ঊনবিংশ শতক',
+  'বিশ শতক': 'বিংশ শতক',
+  'একুশ শতক': 'একবিংশ শতক'
+};
+
+function normalizeEraName(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  return ERA_SPELLING_MAP[s] || s;
+}
+
 function deriveEra(explicitEra, groupEra, eventStart) {
-  if (explicitEra && String(explicitEra).trim()) return String(explicitEra).trim();
-  if (groupEra && String(groupEra).trim()) return String(groupEra).trim();
+  const e1 = normalizeEraName(explicitEra);
+  if (e1) return e1;
+  const e2 = normalizeEraName(groupEra);
+  if (e2) return e2;
   if (eventStart == null || !Number.isFinite(Number(eventStart))) return null;
   const y = Number(eventStart);
   if (y < 500) return 'প্রাচীন যুগ';
@@ -68,11 +92,45 @@ function deriveEra(explicitEra, groupEra, eventStart) {
   return 'একবিংশ শতক';
 }
 
+const BN_MONTH_MAP = {
+  'জানুয়ারি': '01', 'জানুয়ারি': '01',
+  'ফেব্রুয়ারি': '02', 'ফেব্রুয়ারি': '02',
+  'মার্চ': '03',
+  'এপ্রিল': '04',
+  'মে': '05',
+  'জুন': '06',
+  'জুলাই': '07',
+  'আগস্ট': '08',
+  'সেপ্টেম্বর': '09',
+  'অক্টোবর': '10',
+  'নভেম্বর': '11',
+  'ডিসেম্বর': '12'
+};
+const BN_MONTH_RE = new RegExp(`([০-৯\\d]{1,2})\\s+(${Object.keys(BN_MONTH_MAP).join('|')})`);
+
+function extractMonthDay(explicitMd, title, plain) {
+  if (explicitMd && /^\d{2}-\d{2}$/.test(String(explicitMd).trim())) {
+    return String(explicitMd).trim();
+  }
+  const probe = `${title || ''} ${(plain || '').slice(0, 650)}`;
+  const m = probe.match(BN_MONTH_RE);
+  if (!m) return null;
+  const dayNum = parseInt(bnDigitsToEn(m[1]), 10);
+  const mon = BN_MONTH_MAP[m[2]];
+  if (!mon || !Number.isFinite(dayNum) || dayNum < 1 || dayNum > 31) return null;
+  return `${mon}-${String(dayNum).padStart(2, '0')}`;
+}
+
+function cleanPersonName(raw) {
+  const s = typeof raw === 'string' ? raw : (raw && typeof raw.name === 'string' ? raw.name : '');
+  return decodeEntities(s).replace(/^[:;,\-\u2013\u2014\s]+/, '').replace(/\s+/g, ' ').trim();
+}
+
 function normalizePeople(metaPeople, groupPeople) {
   const seen = new Set();
   const out = [];
   const pushName = (raw) => {
-    const name = typeof raw === 'string' ? raw.trim() : (raw && typeof raw.name === 'string' ? raw.name.trim() : '');
+    const name = cleanPersonName(raw);
     if (!name || name === '[object Object]' || seen.has(name)) return;
     seen.add(name);
     out.push(name);
@@ -83,32 +141,104 @@ function normalizePeople(metaPeople, groupPeople) {
 }
 
 const KNOWN_PLACE_COORDS = {
-  'ঢাকা':[23.8103,90.4125],'পাহাড়পুর':[25.0311,88.9769],'সোমপুর মহাবিহার':[25.0311,88.9769],
-  'ষাট গম্বুজ মসজিদ':[22.6744,89.7417],'বাগেরহাট':[22.6516,89.7859],'ময়নামতি':[23.4285,91.1369],
-  'শালবন বিহার':[23.4265,91.1365],'মহেঞ্জোদারো':[27.3243,68.1357],'চুরুলিয়া':[23.7819,87.0985],
-  'টেংরাটিলা':[25.0558,91.5761],'দোয়ারাবাজার':[25.0500,91.5667],'বঙ্গোপসাগর':[15.0000,88.0000],
-  'রোম':[41.9028,12.4964],'প্যারিস':[48.8566,2.3522],'কেমব্রিজ':[52.2053,0.1218],
-  'হার্ভার্ড':[42.3770,-71.1167],'বুদাপেস্ট':[47.4979,19.0402],'আইসল্যান্ড':[64.9631,-19.0208],
-  'ক্রেমলিন':[55.7520,37.6175],'মেসিনা':[38.1938,15.5540],'রেজ্জো ক্যালাব্রিয়া':[38.1113,15.6473],
-  'রশিদ':[31.4044,30.4164],'আন্দেস':[-13.1631,-72.5450],'জনস হপকিন্স হাসপাতাল':[39.2969,-76.5924],
-  'পিটসবার্গ':[40.4406,-79.9959],'মারে হিল':[40.6845,-74.4013],'লঞ্চ কমপ্লেক্স ৩৯এ':[28.6084,-80.6043],
-  'ল্যাংলি রিসার্চ সেন্টার':[37.0868,-76.3812],'পশ্চিম ফ্রন্ট':[50.0000,2.7500],
-  'লালবাগ':[23.7189,90.3881],'পানাম নগর':[23.6552,90.6012],'মহাস্থানগড়':[24.9612,89.3426],
-  'উয়ারী-বটেশ্বর':[24.0942,90.8225],'হিরোশিমা':[34.3853,132.4553],'আংকর ওয়াট':[13.4125,103.8670],
-  'মাচু পিচু':[-13.1631,-72.5450],'পম্পেই':[40.7462,14.4989]
+  // Bangladesh & South Asia
+  'ঢাকা': [23.8103, 90.4125],
+  'আরমানিটোলা': [23.7136, 90.4024],
+  'রমনা রেসকোর্স': [23.7330, 90.3983],
+  'লালবাগ': [23.7189, 90.3881],
+  'সোনারগাঁও': [23.6500, 90.6000],
+  'পানাম নগর': [23.6552, 90.6012],
+  'নরসিংদী': [23.9229, 90.7177],
+  'উয়ারী-বটেশ্বর': [24.0942, 90.8225],
+  'পাহাড়পুর': [25.0311, 88.9769],
+  'সোমপুর মহাবিহার': [25.0311, 88.9769],
+  'মহাস্থানগড়': [24.9612, 89.3426],
+  'ষাট গম্বুজ মসজিদ': [22.6744, 89.7417],
+  'বাগেরহাট': [22.6516, 89.7859],
+  'ময়নামতি': [23.4285, 91.1369],
+  'শালবন বিহার': [23.4265, 91.1365],
+  'টেংরাটিলা': [25.0558, 91.5761],
+  'দোয়ারাবাজার': [25.0500, 91.5667],
+  'সিলেট': [24.8949, 91.8687],
+  'চট্টগ্রাম': [22.3569, 91.7832],
+  'কালুরঘাট': [22.3965, 91.8891],
+  'কুষ্টিয়া': [23.9013, 89.1205],
+  'জগতি স্টেশন': [23.9050, 89.0919],
+  'ধনবাড়ী': [24.6797, 89.9497],
+  'রৌমারী': [25.5656, 89.8475],
+  'বাংলা প্রদেশ': [23.8103, 90.4125],
+  'বাংলা প্রেসিডেন্সি': [22.5726, 88.3639],
+  'বঙ্গোপসাগর': [15.0000, 88.0000],
+  'কলকাতা': [22.5726, 88.3639],
+  'চুরুলিয়া': [23.7819, 87.0985],
+  'ভারত': [20.5937, 78.9629],
+  'আন্দামান': [11.7401, 92.6586],
+  'সেলুলার জেল': [11.6742, 92.7481],
+  'আরাকান': [20.1462, 92.8984],
+  'মহেঞ্জোদারো': [27.3243, 68.1357],
+  // Asia & Middle East & Africa
+  'হিরোশিমা': [34.3853, 132.4553],
+  'আংকর ওয়াট': [13.4125, 103.8670],
+  'আঙ্কর ভাট': [13.4125, 103.8670],
+  'রশিদ': [31.4044, 30.4164],
+  'টুঙ্গুসকা': [60.8858, 101.8940],
+  // Europe
+  'রোম': [41.9028, 12.4964],
+  'ভ্যাটিকান': [41.9029, 12.4534],
+  'পম্পেই': [40.7462, 14.4989],
+  'মেসিনা': [38.1938, 15.5540],
+  'রেজ্জো ক্যালাব্রিয়া': [38.1113, 15.6473],
+  'সিসিলি': [37.5999, 14.0154],
+  'অ্যান্টিকিথেরা': [35.8620, 23.3075],
+  'প্যারিস': [48.8566, 2.3522],
+  'পশ্চিম ফ্রন্ট': [50.0000, 2.7500],
+  'কেমব্রিজ': [52.2053, 0.1218],
+  'অক্সফোর্ড': [51.7520, -1.2577],
+  'উলসথর্প': [52.8090, -0.6296],
+  'বুদাপেস্ট': [47.4979, 19.0402],
+  'আইসল্যান্ড': [64.9631, -19.0208],
+  'ক্রেমলিন': [55.7520, 37.6175],
+  'হুয়েলভা': [37.2614, -6.9447],
+  'আজোরস': [37.7412, -25.6756],
+  // Americas
+  'হার্ভার্ড': [42.3770, -71.1167],
+  'অরেঞ্জ': [40.7706, -74.2326],      // Orange, NJ (U.S. Radium Corp - Radium Girls)
+  'অটোয়া': [41.3456, -88.8426],      // Ottawa, IL (Radium Dial Co - Radium Girls)
+  'মারে হিল': [40.6845, -74.4013],
+  'পিটসবার্গ': [40.4406, -79.9959],
+  'জনস হপকিন্স হাসপাতাল': [39.2969, -76.5924],
+  'ল্যাংলি রিসার্চ সেন্টার': [37.0868, -76.3812],
+  'লঞ্চ কমপ্লেক্স ৩৯এ': [28.6084, -80.6043],
+  'লস আলামোস': [35.8800, -106.3031],
+  'আন্দেস': [-13.1631, -72.5450],
+  'মাচু পিচু': [-13.1631, -72.5450],
+  'সান্তোস': [-23.9608, -46.3336]
 };
+
+// Extraterrestrial places intentionally excluded from Earth Atlas pins
+const NON_EARTH_PLACES = new Set(['ভন কারমান গর্ত']);
+
 function normalizePlaces(metaPlaces, groupPlaces) {
   const byName = new Map();
   const add = (item) => {
     if (!item) return;
-    const obj = typeof item === 'string' ? { name: item.trim() } : {
-      name: String(item.name || '').trim(),
+    const rawName = typeof item === 'string' ? item : String(item.name || '');
+    const cleanName = decodeEntities(rawName).replace(/^[:;\-\s]+/, '').trim();
+    if (!cleanName) return;
+    const obj = typeof item === 'string' ? { name: cleanName, modernName: '', lat: null, lng: null, approxLocation: false } : {
+      name: cleanName,
       modernName: item.modernName ? String(item.modernName).trim() : '',
       lat: item.lat != null && Number.isFinite(Number(item.lat)) ? Number(item.lat) : null,
       lng: item.lng != null && Number.isFinite(Number(item.lng)) ? Number(item.lng) : null,
       approxLocation: !!item.approxLocation
     };
-    if (!obj.name) return; if (obj.lat == null && KNOWN_PLACE_COORDS[obj.name]) { obj.lat = KNOWN_PLACE_COORDS[obj.name][0]; obj.lng = KNOWN_PLACE_COORDS[obj.name][1]; }
+    if (obj.lat == null && KNOWN_PLACE_COORDS[obj.name]) {
+      obj.lat = KNOWN_PLACE_COORDS[obj.name][0];
+      obj.lng = KNOWN_PLACE_COORDS[obj.name][1];
+    }
+    if (NON_EARTH_PLACES.has(obj.name)) {
+      obj.extraterrestrial = true;
+    }
     const prev = byName.get(obj.name);
     if (!prev) byName.set(obj.name, obj);
     else {
@@ -119,6 +249,30 @@ function normalizePlaces(metaPlaces, groupPlaces) {
   if (Array.isArray(metaPlaces)) metaPlaces.forEach(add);
   if (Array.isArray(groupPlaces)) groupPlaces.forEach(add);
   return [...byName.values()];
+}
+
+function extractBalancedBlocks(html, classRe) {
+  const str = String(html || '');
+  const out = [];
+  const openRe = new RegExp(`<div\\b[^>]*class=["'][^"']*${classRe}[^"']*["'][^>]*>`, 'gi');
+  let m;
+  while ((m = openRe.exec(str)) !== null) {
+    let depth = 1;
+    let pos = m.index + m[0].length;
+    const tagRe = /<\/?div\b[^>]*>/gi;
+    tagRe.lastIndex = pos;
+    let tm;
+    while ((tm = tagRe.exec(str)) !== null) {
+      if (tm[0].startsWith('</')) depth--;
+      else depth++;
+      if (depth === 0) {
+        out.push(str.slice(m.index, tm.index + tm[0].length));
+        openRe.lastIndex = tm.index + tm[0].length;
+        break;
+      }
+    }
+  }
+  return out;
 }
 
 function extractSourcesFromHtml(html, metaSources) {
@@ -138,13 +292,29 @@ function extractSourcesFromHtml(html, metaSources) {
       else if (s && (s.title || s.name)) add(s.title || s.name, s.url || '', s.type || 'secondary');
     }
   }
-  const srcBlocks = String(html || '').match(/<div[^>]*class=["'][^"']*dp-sources(?:-v2)?[^"']*["'][^>]*>[\s\S]*?<\/div>/gi) || [];
+  const srcBlocks = extractBalancedBlocks(html, 'dp-sources(?:-v2)?');
   for (const blk of srcBlocks) {
     const lis = blk.match(/<li[^>]*>[\s\S]*?<\/li>/gi) || [];
     for (const li of lis) {
       const aMatch = li.match(/<a[^>]+href=["'](https?:\/\/[^"']+)["'][^>]*>/i);
       add(stripHtml(li), aMatch ? aMatch[1] : '', 'secondary');
     }
+  }
+  return out;
+}
+
+function extractKeyFactsFromHtml(html, metaKeyFacts) {
+  const out = [];
+  const seen = new Set();
+  const push = (t) => {
+    const c = String(t || '').replace(/\s+/g, ' ').trim();
+    if (c.length >= 12 && !seen.has(c)) { seen.add(c); out.push(c.slice(0, 220)); }
+  };
+  if (Array.isArray(metaKeyFacts)) metaKeyFacts.forEach(push);
+  const kfBlocks = String(html || '').match(/<(?:aside|div)[^>]*class=["'][^"']*dp-keyfacts[^"']*["'][^>]*>[\s\S]*?<\/(?:aside|div)>/gi) || [];
+  for (const b of kfBlocks) {
+    const lis = b.match(/<li[^>]*>[\s\S]*?<\/li>/gi) || [];
+    lis.forEach(li => push(stripHtml(li)));
   }
   return out;
 }
@@ -193,16 +363,34 @@ function extractGlossaryFromHtml(html, post) {
   return terms;
 }
 
+const KNOWN_UNPREFIXED_PEOPLE = new Set(['ফ্র্যাংক বোরম্যান', 'জিম লাভেল']);
+const PFX_ERA = 'যুগ:';
+const PFX_PERSON = 'ব্যক্তি:';
+const PFX_PLACE = 'স্থান:';
+const PFX_SERIES = 'সিরিজ:';
+
 function splitLabels(labels) {
   const out = { category: [], era: [], people: [], places: [], series: [] };
   for (const raw of (labels || [])) {
-    const t = String(raw || '').trim();
+    const t = decodeEntities(String(raw || '')).trim();
     if (!t || t.startsWith('#')) continue;
-    if (t.startsWith('যুগ:')) out.era.push(t.slice(4).trim());
-    else if (t.startsWith('ব্যক্তি:')) out.people.push(t.slice(7).trim());
-    else if (t.startsWith('স্থান:')) out.places.push(t.slice(6).trim());
-    else if (t.startsWith('সিরিজ:')) out.series.push(t.slice(6).trim());
-    else if (t.indexOf(':') < 0) out.category.push(t);
+    if (t.startsWith(PFX_ERA)) {
+      const v = normalizeEraName(t.slice(PFX_ERA.length).trim());
+      if (v) out.era.push(v);
+    } else if (t.startsWith(PFX_PERSON)) {
+      const v = cleanPersonName(t.slice(PFX_PERSON.length));
+      if (v) out.people.push(v);
+    } else if (t.startsWith(PFX_PLACE)) {
+      const v = t.slice(PFX_PLACE.length).replace(/^[:;\-\s]+/, '').trim();
+      if (v) out.places.push(v);
+    } else if (t.startsWith(PFX_SERIES)) {
+      const v = t.slice(PFX_SERIES.length).replace(/^[:;\-\s]+/, '').trim();
+      if (v) out.series.push(v);
+    } else if (KNOWN_UNPREFIXED_PEOPLE.has(t)) {
+      out.people.push(t);
+    } else if (t.indexOf(':') < 0) {
+      out.category.push(t);
+    }
   }
   return out;
 }
@@ -217,6 +405,7 @@ function buildPostRecord(title, url, html, rawLabels, thumb, publishedIso, updat
   const groups = splitLabels(rawLabels);
   const meta = extractDpMeta(html);
   const plain = stripHtml(html);
+  const wordCount = plain ? plain.split(/\s+/).filter(Boolean).length : 0;
   let eventStart = meta.eventStart ?? null;
   if (eventStart == null) {
     for (const l of (rawLabels || [])) {
@@ -224,8 +413,14 @@ function buildPostRecord(title, url, html, rawLabels, thumb, publishedIso, updat
       if (ym) { eventStart = parseInt(ym[1], 10); break; }
     }
   }
+  const cleanTitle = decodeEntities(String(title || '')).trim();
+  const sources = extractSourcesFromHtml(html, meta.sources);
+  const keyFacts = extractKeyFactsFromHtml(html, meta.keyFacts);
+  const hasFaq = /dp-faq|<details/i.test(String(html || ''));
+  const hasMeta = /class=["'][^"']*dp-meta/i.test(String(html || ''));
+
   const post = {
-    title: String(title || '').trim(),
+    title: cleanTitle,
     url,
     labels: groups.category,
     era: deriveEra(meta.era, groups.era[0], eventStart),
@@ -234,46 +429,64 @@ function buildPostRecord(title, url, html, rawLabels, thumb, publishedIso, updat
     series: meta.series || groups.series[0] || null,
     eventStart: eventStart != null && Number.isFinite(Number(eventStart)) ? Number(eventStart) : null,
     eventEnd: meta.eventEnd != null && Number.isFinite(Number(meta.eventEnd)) ? Number(meta.eventEnd) : null,
-    eventMonthDay: meta.eventMonthDay || null,
+    eventMonthDay: extractMonthDay(meta.eventMonthDay, cleanTitle, plain),
     approx: !!meta.approx,
     evidenceLevel: meta.evidenceLevel || null,
-    keyFacts: Array.isArray(meta.keyFacts) ? meta.keyFacts : [],
-    sources: extractSourcesFromHtml(html, meta.sources),
+    keyFacts,
+    sources,
     claims: Array.isArray(meta.claims) ? meta.claims : [],
     img: firstImage(html, thumb || ''),
     summary: plain.slice(0, 180),
+    wordCount,
     publishedIso: publishedIso || '',
     updatedIso: updatedIso || ''
   };
   return {
     post,
+    rawLabels: rawLabels || [],
+    hasFaq,
+    hasMeta,
     quotes: extractQuotesFromHtml(html, post),
     glossary: extractGlossaryFromHtml(html, post)
   };
 }
 
+/**
+ * Blogger's full feed (/feeds/posts/default) caps each HTTP response at ~1 MB,
+ * returning fewer entries than max-results (e.g., 32, 19, 19, 6 across 76 posts).
+ * NEVER stop just because entries.length < maxResults — paginate until
+ * records.length >= openSearch$totalResults or an empty page is returned!
+ */
 async function fetchAllPostsViaFeed() {
   const records = [];
+  const seenUrls = new Set();
   let start = 1;
-  while (start <= 2000) {
+  let total = 0;
+  for (let page = 0; page < 60; page++) {
     const url = `${BLOG_ORIGIN}/feeds/posts/default?alt=json&max-results=150&start-index=${start}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Feed HTTP ${res.status} at start-index=${start}`);
     const data = await res.json();
     const entries = data?.feed?.entry || [];
+    total = parseInt(data?.feed?.openSearch$totalResults?.$t || String(total || 0), 10);
     if (!entries.length) break;
+    let added = 0;
     for (const en of entries) {
       const alt = (en.link || []).find(l => l.rel === 'alternate')?.href || '';
+      const key = alt || en.id?.$t || `${start}-${added}`;
+      if (seenUrls.has(key)) continue;
+      seenUrls.add(key);
       const html = en.content?.$t || en.summary?.$t || '';
       const rawLabels = (en.category || []).map(c => c.term).filter(Boolean);
       records.push(buildPostRecord(
         en.title?.$t || '', alt, html, rawLabels,
         en.media$thumbnail?.url || '', en.published?.$t || '', en.updated?.$t || ''
       ));
+      added++;
     }
-    const total = parseInt(data?.feed?.openSearch$totalResults?.$t || '0', 10);
     start += entries.length;
-    if (entries.length < 150 || (total && records.length >= total)) break;
+    console.log(`  Feed page ${page + 1}: +${added} posts (total collected ${records.length}/${total || '?'})`);
+    if (added === 0 || (total && records.length >= total)) break;
   }
   return records;
 }
@@ -323,6 +536,72 @@ function buildAutoPaths(posts) {
     });
 }
 
+function buildAutoComparePairs(posts) {
+  const pairs = [];
+  const find = (re) => posts.find(p => re.test(p.title));
+  const specs = [
+    { id: 'paharpur-vs-shalban', title: 'সোমপুর মহাবিহার বনাম শালবন বিহার', a: /সোমপুর মহাবিহার/, b: /শালবন বিহার/ },
+    { id: 'nazrul-early-vs-silent', title: 'কাজী নজরুলের জীবনী বনাম নীরব বছর', a: /কাজী নজরুল ইসলামের জীবনী/, b: /নজরুলের নীরব বছর/ },
+    { id: 'kakon-vs-taramon', title: 'কাঁকন বিবি বনাম তারামন বিবি (বীর প্রতীক)', a: /কাঁকন বিবি/, b: /তারামন বিবি/ },
+    { id: 'rosetta-vs-indus', title: 'রোজেটা পাথর বনাম সিন্ধু সভ্যতার লিপি', a: /রোজেটা পাথর/, b: /সিন্ধু সভ্যতার লিপি/ },
+    { id: 'apollo8-vs-jwst', title: 'অ্যাপোলো ৮ বনাম জেমস ওয়েব টেলিস্কোপ', a: /অ্যাপোলো ৮/, b: /জেমস ওয়েব টেলিস্কোপ/ },
+    { id: 'pasteur-vs-salk', title: 'লুই পাস্তুর (জলাতঙ্ক) বনাম জোনাস সল্ক (পোলিও)', a: /লুই পাস্তুর/, b: /জোনাস সল্ক/ }
+  ];
+  for (const sp of specs) {
+    const pa = find(sp.a), pb = find(sp.b);
+    if (pa && pb) {
+      pairs.push({
+        id: sp.id,
+        title: sp.title,
+        left: { title: pa.title, url: pa.url, era: pa.era, eventStart: pa.eventStart, places: (pa.places || []).map(x => x.name), people: pa.people || [], sourcesCount: (pa.sources || []).length, wordCount: pa.wordCount },
+        right: { title: pb.title, url: pb.url, era: pb.era, eventStart: pb.eventStart, places: (pb.places || []).map(x => x.name), people: pb.people || [], sourcesCount: (pb.sources || []).length, wordCount: pb.wordCount }
+      });
+    }
+  }
+  return pairs;
+}
+
+function buildEditorialAudit(records) {
+  const missingSources = [];
+  const missingEventStart = [];
+  const missingMonthDay = [];
+  const missingKeyFacts = [];
+  const badLabels = [];
+  const unmappedPlaces = new Set();
+
+  for (const r of records) {
+    const p = r.post;
+    if (!p.sources || !p.sources.length) missingSources.push({ title: p.title, url: p.url });
+    if (p.eventStart == null) missingEventStart.push({ title: p.title, url: p.url });
+    if (!p.eventMonthDay) missingMonthDay.push({ title: p.title, url: p.url });
+    if (!p.keyFacts || !p.keyFacts.length) missingKeyFacts.push({ title: p.title, url: p.url });
+    for (const rl of (r.rawLabels || [])) {
+      if (KNOWN_UNPREFIXED_PEOPLE.has(rl) || ERA_SPELLING_MAP[rl.replace(/^যুগ:/, '')]) {
+        badLabels.push({ label: rl, title: p.title, url: p.url });
+      }
+    }
+    for (const pl of (p.places || [])) {
+      if (pl.lat == null && !pl.extraterrestrial) unmappedPlaces.add(pl.name);
+    }
+  }
+
+  return {
+    generatedAt: new Date().toISOString(),
+    totalPosts: records.length,
+    counts: {
+      missingSources: missingSources.length,
+      missingEventStart: missingEventStart.length,
+      missingMonthDay: missingMonthDay.length,
+      missingKeyFacts: missingKeyFacts.length,
+      badLabels: badLabels.length,
+      unmappedPlaces: unmappedPlaces.size
+    },
+    missingSources,
+    badLabels,
+    unmappedPlaces: [...unmappedPlaces].sort((a, b) => a.localeCompare(b, 'bn'))
+  };
+}
+
 function buildLlmsTxt(posts) {
   const cats = new Map();
   for (const p of posts) {
@@ -356,15 +635,36 @@ function buildLlmsTxt(posts) {
     `- [ঐতিহাসিক উক্তি সংগ্রহ](${BLOG_ORIGIN}/p/quotes.html): প্রামাণ্য উক্তি ও মূল প্রবন্ধের সূত্র`,
     `- [সাম্প্রতিক হালনাগাদ](${BLOG_ORIGIN}/p/updates.html): নতুন প্রকাশিত ও পরিমার্জিত নিবন্ধের তালিকা`,
     `- [ইতিহাস কুইজ](${BLOG_ORIGIN}/p/quiz.html): ব্যাখ্যা ও সূত্রসহ ইন্টারেক্টিভ ইতিহাস কুইজ`,
-    `- [সম্পূর্ণ সাইটম্যাপ](${BLOG_ORIGIN}/p/sitemap.html): সকল নিবন্ধ ও বিভাগের পূর্ণাঙ্গ সূচি`,
+    `- [সম্পূর্ণ সাইটম্যাপ](${BLOG_ORIGIN}/p/sitemap.html): সকল ${posts.length}টি নিবন্ধ ও বিভাগের পূর্ণাঙ্গ সূচি`,
     '',
-    '## Categories',
-    ...topCats.map(([c, cnt]) => `- [${c}](${BLOG_ORIGIN}/search/label/${encodeURIComponent(c)}): ${cnt}টি নিবন্ধ`),
+    '## Topic Distribution (Non-Indexed Label Taxonomy — Use Canonical Articles & Sitemap Above)',
+    ...topCats.map(([c, cnt]) => `- ${c}: ${cnt}টি প্রামাণ্য নিবন্ধ`),
     '',
-    '## Recent Articles',
-    ...posts.slice(0, 50).map(p => `- [${p.title}](${p.url})${p.summary ? ': ' + p.summary.slice(0, 120) : ''}`)
+    `## All Canonical Articles (${posts.length} Published)`,
+    ...posts.map(p => `- [${p.title}](${p.url})${p.era ? ` [${p.era}]` : ''}${p.summary ? ': ' + p.summary.slice(0, 120) : ''}`)
   ];
   return lines.join('\n') + '\n';
+}
+
+async function sendTelegramAudit(audit) {
+  if (!TG_TOKEN || !TG_CHAT) return;
+  const c = audit.counts;
+  if (!c.missingSources && !c.badLabels && !c.unmappedPlaces) return;
+  const lines = [
+    `🧭 প্রত্নালাপ এডিটরিয়াল লিন্টার (${audit.totalPosts}টি পোস্ট)`,
+    `• তথ্যসূত্র নেই: ${c.missingSources}টি`,
+    `• ভুল লেবেল/বানান: ${c.badLabels}টি`,
+    `• মানচিত্রে অনির্দিষ্ট স্থান: ${c.unmappedPlaces}টি`,
+    `• eventStart নেই: ${c.missingEventStart}টি | eventMonthDay নেই: ${c.missingMonthDay}টি`
+  ];
+  if (audit.unmappedPlaces.length) {
+    lines.push(`📍 নতুন স্থান: ${audit.unmappedPlaces.slice(0, 12).join(', ')}`);
+  }
+  await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: TG_CHAT, text: lines.join('\n') })
+  }).catch(() => {});
 }
 
 async function pingIndexNow(posts) {
@@ -398,7 +698,7 @@ async function pingIndexNow(posts) {
 async function main() {
   const records = (BLOG_ID && BLOGGER_API_KEY) ? await fetchAllPostsViaApiV3() : await fetchAllPostsViaFeed();
   const posts = records.map(r => r.post);
-  console.log(`Fetched ${posts.length} posts from ${BLOG_ORIGIN}`);
+  console.log(`Fetched ALL ${posts.length} posts from ${BLOG_ORIGIN}`);
 
   // Deduplicate extracted quotes & glossary terms
   const quoteSeen = new Set();
@@ -420,6 +720,9 @@ async function main() {
   }
   glossary.sort((a, b) => a.term.localeCompare(b.term, 'bn'));
 
+  const autoCompare = buildAutoComparePairs(posts);
+  const editorialAudit = buildEditorialAudit(records);
+
   const centralIndex = {
     v: 1,
     generatedAt: new Date().toISOString(),
@@ -429,7 +732,7 @@ async function main() {
     collections: [],
     paths: buildAutoPaths(posts),
     teacherPacks: [],
-    compare: [],
+    compare: autoCompare,
     quizPool: [],
     images: [],
     sourceDocs: [],
@@ -441,8 +744,11 @@ async function main() {
   if (fs.existsSync(idxPath)) {
     try {
       const prev = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
-      for (const k of ['collections', 'teacherPacks', 'compare', 'quizPool', 'images', 'sourceDocs', 'corrections']) {
+      for (const k of ['collections', 'teacherPacks', 'quizPool', 'images', 'sourceDocs', 'corrections']) {
         if (Array.isArray(prev[k]) && prev[k].length) centralIndex[k] = prev[k];
+      }
+      if (Array.isArray(prev.compare) && prev.compare.length > autoCompare.length) {
+        centralIndex.compare = prev.compare;
       }
       if (Array.isArray(prev.glossary) && prev.glossary.length > glossary.length) {
         const merged = new Map(glossary.map(x => [x.term.toLowerCase(), x]));
@@ -454,20 +760,30 @@ async function main() {
     } catch {}
   }
 
+  // Enriched compact search index (posts + people + places + era for fast client Command Palette)
   const searchIndex = posts.map(p => ({
     t: p.title,
     u: p.url,
     i: p.img,
     c: p.labels,
+    e: p.era || '',
+    p: (p.people || []).slice(0, 6),
+    pl: (p.places || []).map(x => x.name).slice(0, 6),
     s: p.summary.slice(0, 120),
     ts: Date.parse(p.updatedIso || p.publishedIso || '') || 0
   }));
 
-  fs.writeFileSync(idxPath, JSON.stringify(centralIndex, null, 2), 'utf8');
+  fs.writeFileSync(idxPath, JSON.stringify(centralIndex), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(searchIndex), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'quotes.json'), JSON.stringify(quotes), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'glossary.json'), JSON.stringify(centralIndex.glossary), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'editorial-audit.json'), JSON.stringify(editorialAudit, null, 2), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'llms.txt'), buildLlmsTxt(posts), 'utf8');
-  console.log(`Wrote pratnalap-index.json (${posts.length} posts, ${quotes.length} quotes, ${centralIndex.glossary.length} glossary, ${centralIndex.paths.length} paths), search-index.json, llms.txt`);
 
+  console.log(`Wrote pratnalap-index.json (${posts.length} posts, ${quotes.length} quotes, ${centralIndex.glossary.length} glossary, ${centralIndex.paths.length} paths, ${centralIndex.compare.length} compare pairs)`);
+  console.log(`Editorial Audit: missingSources=${editorialAudit.counts.missingSources}, badLabels=${editorialAudit.counts.badLabels}, unmappedPlaces=${editorialAudit.counts.unmappedPlaces}, onThisDayDated=${posts.filter(p => p.eventMonthDay).length}/${posts.length}`);
+
+  await sendTelegramAudit(editorialAudit);
   await pingIndexNow(posts);
 }
 
