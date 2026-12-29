@@ -34,10 +34,18 @@ inlineMount.innerHTML = "<details class='dp-inline-toc'><summary><span>" + U.esc
 }
 var railMount = document.getElementById("dp-toc-rail");
 if (railMount && items.length >= 2) {
-railMount.innerHTML = "<div class='dp-toc-rail-head'><span>" + U.esc(tocLabel) + "</span><span class='dp-toc-rail-pct' id='dp-toc-rail-pct'>০%</span></div><ol class='dp-toc-rail-list'>" +
-items.map(function(it, idx){
+var groups = [];
+items.forEach(function(it){
 var depth = Math.max(0, Math.min(2, it.level - minLv));
-return "<li class='toc-item toc-depth-" + depth + "'><a href='#" + U.esc(it.id) + "'><span class='dp-toc-rail-num'>" + U.toBn(idx + 1) + "</span><span>" + U.esc(it.title) + "</span></a></li>";
+if (depth === 0 || !groups.length) groups.push({ head: it, depth: 0, subs: [] });
+else groups[groups.length - 1].subs.push({ item: it, depth: depth });
+});
+railMount.innerHTML = "<div class='dp-toc-rail-head'><span>" + U.esc(tocLabel) + "</span><span class='dp-toc-rail-pct' id='dp-toc-rail-pct'>০%</span></div><ol class='dp-toc-rail-list'>" +
+groups.map(function(g, gi){
+var subHtml = g.subs.length ? ("<ol class='dp-toc-sub'>" + g.subs.map(function(s, si){
+return "<li class='toc-item toc-depth-" + s.depth + "'><a href='#" + U.esc(s.item.id) + "'><span class='dp-toc-rail-num'>" + U.toBn(gi + 1) + "." + U.toBn(si + 1) + "</span><span>" + U.esc(s.item.title) + "</span></a></li>";
+}).join("") + "</ol>") : "";
+return "<li class='toc-item toc-depth-0 toc-group" + (gi === 0 ? " is-open" : "") + "'><a href='#" + U.esc(g.head.id) + "'><span class='dp-toc-rail-num'>" + U.toBn(gi + 1) + "</span><span>" + U.esc(g.head.title) + "</span></a>" + subHtml + "</li>";
 }).join("") + "</ol>";
 }
 var wrap = document.createElement("div");
@@ -62,6 +70,11 @@ if (a.closest("#dp-toc-rail")) railById[tid] = a;
 a.addEventListener("click", function(ev){
 var target = document.getElementById(tid); if (!target) return;
 ev.preventDefault(); setOpen(false);
+if (railMount && a.closest("#dp-toc-rail")) {
+var grp = a.closest(".toc-group");
+railMount.querySelectorAll(".toc-group.is-open").forEach(function(g){ if (g !== grp) g.classList.remove("is-open"); });
+if (grp) grp.classList.add("is-open");
+}
 var hdr = document.getElementById("header");
 var off = (hdr ? hdr.offsetHeight : 68) + 18;
 window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - off), behavior: "smooth" });
@@ -82,7 +95,13 @@ try { activeLink.scrollIntoView({ block: "nearest", behavior: "smooth" }); } cat
 }
 if (railById[en.target.id]) {
 Object.keys(railById).forEach(function(k){ railById[k].classList.remove("is-active"); });
-railById[en.target.id].classList.add("is-active");
+var activeRail = railById[en.target.id];
+activeRail.classList.add("is-active");
+if (railMount) {
+var grp = activeRail.closest(".toc-group");
+railMount.querySelectorAll(".toc-group.is-open").forEach(function(g){ if (g !== grp) g.classList.remove("is-open"); });
+if (grp) grp.classList.add("is-open");
+}
 }
 }
 });
@@ -679,6 +698,7 @@ return u.replace(/=s\d+(?:-[a-z0-9-]+)?$/i, "=w" + width + "-rw");
 return u;
 }
 pb.querySelectorAll("img").forEach(function(img, imgIdx){
+if (img.closest(".dp-hp-app, .dp-tl-thumb, .dp-adda-turn-av, .adda-chip-ring")) return;
 if (!img.getAttribute("alt")) {
 var fig = img.closest("figure"), cap = fig && fig.querySelector("figcaption");
 img.setAttribute("alt", (cap && cap.textContent.trim()) || fallbackTitle);
@@ -693,6 +713,15 @@ img.setAttribute("sizes", "(max-width: 768px) 100vw, 860px");
 img.setAttribute("decoding", "async");
 if (isHero) { img.setAttribute("fetchpriority", "high"); img.removeAttribute("loading"); }
 else if (!img.getAttribute("loading")) { img.setAttribute("loading", "lazy"); }
+}
+if (imgIdx === 0 && pb.id === "post-body") {
+var markPortrait = function(){
+if (img.naturalWidth > 0 && img.naturalHeight > img.naturalWidth * 1.05) {
+var wrapFig = img.closest("figure, .separator, .tr-caption-container");
+if (wrapFig) wrapFig.classList.add("is-portrait-hero");
+}
+};
+if (img.complete) markPortrait(); else img.addEventListener("load", markPortrait, { once: true });
 }
 });
 pb.querySelectorAll("iframe[src]").forEach(function(ifr){
@@ -898,7 +927,39 @@ if (wantOuter && outerRel) {
 var inlineNorms = {}; inlinePicked.forEach(function(ip){ if (ip && ip.norm) inlineNorms[ip.norm] = 1; });
 var freshOuter = pool.filter(function(p){ return !inlineNorms[p.norm]; });
 var outerPosts = freshOuter.length >= Math.min(2, outerLimit) ? freshOuter.slice(0, outerLimit) : freshOuter.concat(inlinePicked).slice(0, outerLimit);
-outerRel.innerHTML = DP.layouts.related_temp({ title: cfg.outer_related_title || "সম্পর্কিত লেখা", items: outerLimit, posts: outerPosts });
+var curMeta = DP._dpMeta || {};
+var idxByNorm = {};
+if (DP._indexData && Array.isArray(DP._indexData.posts)) {
+DP._indexData.posts.forEach(function(ip){ if (ip && ip.url) idxByNorm[U.normUrl(ip.url)] = ip; });
+}
+var curPlaces = (curMeta.places || []).map(function(x){ return typeof x === "string" ? x : (x && x.name); }).filter(Boolean);
+var curPeople = (curMeta.people || []).map(function(x){ return typeof x === "string" ? x : (x && x.name); }).filter(Boolean);
+var curYear = (curMeta.eventStart != null && isFinite(curMeta.eventStart)) ? Number(curMeta.eventStart) : null;
+outerPosts = outerPosts.map(function(op){
+var copy = Object.assign({}, op);
+var im = idxByNorm[op.norm] || {};
+var cPlaces = (im.places || []).map(function(x){ return typeof x === "string" ? x : (x && x.name); }).filter(Boolean);
+var cPeople = (im.people || []).filter(Boolean);
+var sharedPl = curPlaces.filter(function(pl){ return cPlaces.indexOf(pl) > -1; })[0];
+var sharedPe = curPeople.filter(function(pe){ return cPeople.indexOf(pe) > -1; })[0];
+var sharedLbl = (op.labels || []).filter(function(l){ return postLabels.indexOf(l) > -1; })[0];
+if (curYear != null && im.eventStart != null && Math.abs(curYear - Number(im.eventStart)) <= 15) {
+var y = Number(im.eventStart);
+copy.connReason = "একই সময়কাল (" + (y < 0 ? "খ্রি.পূ. " + U.toBn(-y) : U.toBn(y)) + ")";
+} else if (sharedPl) {
+copy.connReason = "একই স্থান · " + sharedPl;
+} else if (sharedPe) {
+copy.connReason = "একই ব্যক্তিত্ব · " + sharedPe;
+} else if (curMeta.era && im.era && curMeta.era === im.era) {
+copy.connReason = "একই যুগ · " + im.era;
+} else if (sharedLbl) {
+copy.connReason = "একই বিষয় · " + sharedLbl;
+} else {
+copy.connReason = "সম্পাদকের সংযোগ · " + U.postLabel(op);
+}
+return copy;
+});
+outerRel.innerHTML = DP.layouts.related_temp({ title: cfg.outer_related_title || "গল্পের সংযোগ ও সম্পর্কিত লেখা", items: outerLimit, posts: outerPosts });
 outerRel.classList.remove("visually-hidden");
 }
 if (DP.bindReveals) DP.bindReveals();
@@ -1026,6 +1087,34 @@ var backdrop = document.getElementById("dp-cmt-backdrop");
 var closeBtn = document.getElementById("dp-cmt-close");
 var scrollBox = document.getElementById("dp-cmt-scroll");
 var lastOpener = null;
+if (document.body.classList.contains("is-single") && bar && !document.getElementById("dp-debate-prompt")) {
+var qPrompt = "";
+var metaObj = DP._dpMeta || null;
+if (!metaObj) {
+var msCmt = document.querySelector("#post-body script.dp-meta");
+if (msCmt) { try { metaObj = JSON.parse(msCmt.textContent.trim()); } catch(e){} }
+}
+var decCmt = function(s){
+var raw = String(s || ""); if (raw.indexOf("&") < 0) return raw;
+var ta = document.createElement("textarea"); ta.innerHTML = raw; return ta.value;
+};
+if (metaObj && Array.isArray(metaObj.claims) && metaObj.claims.length && metaObj.claims[0] && metaObj.claims[0].claim) {
+var clTxt = decCmt(metaObj.claims[0].claim).replace(/[।.?؟\s]+$/, "");
+qPrompt = "“" + clTxt + "” — ঐতিহাসিক প্রমাণের আলোকে এই বিষয়ে আপনার ভাবনা কী?";
+} else {
+var h1Cmt = (document.getElementById("dp-post-h1") && document.getElementById("dp-post-h1").textContent.trim()) || "";
+if (/[?？]$/.test(h1Cmt)) qPrompt = h1Cmt + " — আড্ডার বন্ধুদের আলোচনায় আপনার দৃষ্টিভঙ্গি কী?";
+else qPrompt = "এই গল্পের কোন অজানা তথ্য বা অধ্যায়টি আপনাকে সবচেয়ে বেশি ভাবিয়ে তুলল?";
+}
+var hostChar = (Array.isArray(DP.addaChars) && DP.addaChars[0]) || { name: "নিরব", img: "" };
+var dpBox = document.createElement("aside");
+dpBox.className = "dp-debate-prompt"; dpBox.id = "dp-debate-prompt"; dpBox.setAttribute("aria-label", "আড্ডার শেষ প্রশ্ন");
+dpBox.innerHTML = (hostChar.img ? "<img class='dp-debate-av' src='" + U.esc(hostChar.img) + "' alt='" + U.esc(hostChar.name) + "' width='42' height='42' loading='lazy'/>" : "") +
+"<div class='dp-debate-body'><span class='dp-debate-kicker'>আড্ডার শেষ প্রশ্ন · " + U.esc(hostChar.name) + "</span><p class='dp-debate-q'>" + U.esc(qPrompt) + "</p><button type='button' class='dp-debate-cta' id='dp-debate-reply-btn'>মতামত জানান &#8594;</button></div>";
+bar.parentNode.insertBefore(dpBox, bar);
+var drBtn = document.getElementById("dp-debate-reply-btn");
+if (drBtn) drBtn.addEventListener("click", function(){ openDrawer({ opener: drBtn, loadForm: true, scrollForm: true }); });
+}
 if (backdrop && backdrop.parentNode !== document.body) document.body.appendChild(backdrop);
 if (drawer && drawer.parentNode !== document.body) document.body.appendChild(drawer);
 var bodyScope = drawer || cSection;
@@ -1773,7 +1862,16 @@ if (U.isOff(cfg, "audio_listen")) { listenBtn.style.display = "none"; return; }
 var supported = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
 var playBtn = document.getElementById("dp-tts-play"), prevBtn = document.getElementById("dp-tts-prev"), nextBtn = document.getElementById("dp-tts-next"), stopBtn = document.getElementById("dp-tts-stop"), closeBtn = document.getElementById("dp-tts-close");
 var statusEl = document.getElementById("dp-tts-status"), timeEl = document.getElementById("dp-tts-time"), progEl = document.getElementById("dp-tts-prog"), progTrack = document.getElementById("dp-tts-prog-track"), voiceSel = document.getElementById("dp-tts-voices"), chapSel = document.getElementById("dp-tts-chapters"), pitchRange = document.getElementById("dp-tts-pitch"), noticeEl = document.getElementById("dp-tts-notice");
-var state = { chunks: [], idx: 0, rate: 1, pitch: 1, voice: "", playing: false, paused: false, voices: [], token: 0, activeUtt: null, pauseTimer: null, watchdog: null, highlightedEl: null };
+var ADDA_VOICES = {
+"নিরব": { pitch: 1.00, rate: 1.00 },
+"শাহিন": { pitch: 0.90, rate: 0.94 },
+"মোহন": { pitch: 1.05, rate: 0.98 },
+"ইলিয়াস": { pitch: 0.94, rate: 0.95 },
+"জহির": { pitch: 1.12, rate: 1.06 },
+"হাসান": { pitch: 0.86, rate: 0.91 },
+"জিসান": { pitch: 1.03, rate: 1.01 }
+};
+var state = { chunks: [], idx: 0, rate: 1, pitch: 1, voice: "", playing: false, paused: false, voices: [], token: 0, activeUtt: null, pauseTimer: null, watchdog: null, highlightedEl: null, activeSpeaker: "" };
 var ssKey = "dpTtsIdx_" + U.normUrl(location.href);
 try {
 var savedTts = JSON.parse(localStorage.getItem("dpTtsPrefs_v1") || "null");
@@ -1794,13 +1892,16 @@ function saveIdx(){ try { sessionStorage.setItem(ssKey, String(state.idx)); } ca
 function detectLang(){ return ((document.documentElement.getAttribute("lang") || "bn").toLowerCase().split("-")[0]) || "bn"; }
 var isMobileUa = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
 function clearHighlight(){
-if (state.highlightedEl) { state.highlightedEl.classList.remove("dp-tts-speaking"); state.highlightedEl = null; }
+if (state.highlightedEl) { state.highlightedEl.classList.remove("dp-tts-speaking", "dp-adda-speaking"); state.highlightedEl = null; }
+state.activeSpeaker = "";
 }
-function setHighlight(el){
+function setHighlight(el, speaker){
 clearHighlight();
+state.activeSpeaker = speaker || "";
 if (!el || !el.classList) return;
 state.highlightedEl = el;
 el.classList.add("dp-tts-speaking");
+if (speaker && el.classList.contains("dp-adda-turn")) el.classList.add("dp-adda-speaking");
 var r = el.getBoundingClientRect();
 if (r.top < 80 || r.bottom > window.innerHeight - 90) {
 el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1835,20 +1936,23 @@ var clean = normalizeBanglaText(node.textContent, isBn);
 if (clean.length < 3) return;
 var isHead = /^H[2-4]$/.test(node.tagName);
 var isQuote = node.tagName === "BLOCKQUOTE";
+var addaTurn = node.closest ? node.closest(".dp-adda-turn") : null;
+var speaker = addaTurn ? (addaTurn.getAttribute("data-adda-speaker") || "") : "";
+var vProf = (speaker && ADDA_VOICES[speaker]) ? ADDA_VOICES[speaker] : null;
 if (isHead) {
-out.push({ text: clean, pauseMs: 480, pitchScale: 0.94, rateScale: 0.92, node: node });
+out.push({ text: clean, pauseMs: 480, pitchScale: 0.94, rateScale: 0.92, node: node, highlightNode: node, speaker: "" });
 return;
 }
 var sentences = clean.match(/[^.?!।]+[.?!।]?/g) || [clean];
 sentences.forEach(function(s){
 s = s.trim(); if (s.length < 2) return;
 var isQ = /\?$/.test(s), isEx = /!$/.test(s);
-var pScale = isQuote ? 0.96 : (isQ ? 1.06 : (isEx ? 1.04 : 1.0));
-var rScale = isQuote ? 0.91 : (isQ ? 0.97 : (isEx ? 1.02 : 1.0));
+var pScale = (isQuote ? 0.96 : (isQ ? 1.06 : (isEx ? 1.04 : 1.0))) * (vProf ? vProf.pitch : 1.0);
+var rScale = (isQuote ? 0.91 : (isQ ? 0.97 : (isEx ? 1.02 : 1.0))) * (vProf ? vProf.rate : 1.0);
 var pMs = isQuote ? 440 : (isQ ? 420 : (isEx ? 380 : 270));
 var clauses = splitIntoClauses(s, 145);
 clauses.forEach(function(cl, ci){
-out.push({ text: cl, pauseMs: (ci === clauses.length - 1) ? pMs : 135, pitchScale: pScale, rateScale: rScale, node: node });
+out.push({ text: cl, pauseMs: (ci === clauses.length - 1) ? pMs : 135, pitchScale: pScale, rateScale: rScale, node: node, highlightNode: addaTurn || node, speaker: speaker });
 });
 });
 });
@@ -1921,7 +2025,8 @@ var tot = state.chunks.length || 1;
 var pct = state.chunks.length ? Math.round(((state.idx + (state.playing ? 0.5 : 0)) / tot) * 100) : 0;
 if (progEl) progEl.style.width = Math.min(100, pct) + "%";
 if (statusEl) {
-statusEl.textContent = !supported ? "এই ব্রাউজার সমর্থিত নয়" : (state.playing && !state.paused ? "চলছে · " : (state.paused ? "থামানো · " : "প্রস্তুত · ")) + U.toBn(Math.min(state.idx + 1, tot)) + " / " + U.toBn(tot);
+var spPrefix = (state.playing && !state.paused && state.activeSpeaker) ? ("বলছেন: " + state.activeSpeaker + " · ") : (state.playing && !state.paused ? "চলছে · " : (state.paused ? "থামানো · " : "প্রস্তুত · "));
+statusEl.textContent = !supported ? "এই ব্রাউজার সমর্থিত নয়" : (spPrefix + U.toBn(Math.min(state.idx + 1, tot)) + " / " + U.toBn(tot));
 }
 if (timeEl && state.chunks.length) {
 var words = state.chunks.map(function(c){ return c.text; }).join(" ").split(/\s+/).length;
@@ -1960,7 +2065,7 @@ var chosenUri = voiceSel ? voiceSel.value : "";
 var mv = null;
 for (var i = 0; i < state.voices.length; i++) { if ((state.voices[i].voiceURI || state.voices[i].name) === chosenUri) { mv = state.voices[i]; break; } }
 if (mv) { utt.voice = mv; utt.lang = mv.lang; } else { utt.lang = detectLang() === "en" ? "en-US" : "bn-BD"; }
-setHighlight(item.node);
+setHighlight(item.highlightNode || item.node, item.speaker);
 var estMs = Math.max(10000, Math.min(45000, (item.text.length / (8 * utt.rate)) * 1000 + 8000));
 state.watchdog = setTimeout(function(){
 if (myToken !== state.token || !state.playing || state.paused) return;
@@ -2221,6 +2326,17 @@ try {
 if (new URL(a.href, window.location.origin).pathname === path) a.setAttribute('aria-current', 'page');
 } catch(e){}
 });
+document.querySelectorAll('.dp-page-prose .dp-stat-card').forEach(function(card){
+var st = card.querySelector('strong'), sp = card.querySelector('span');
+if (!st || !sp) return;
+var sTxt = (sp.textContent || '').trim();
+var m = sTxt.match(/^(টি|টা|খানা|জন|বছর)\s+([\s\S]+)$/);
+if (m) {
+var sep = (m[1] === 'জন' || m[1] === 'বছর') ? ' ' : '';
+st.textContent = (st.textContent || '').trim() + sep + m[1];
+sp.textContent = m[2].trim();
+}
+});
 var faqDetails = Array.prototype.slice.call(document.querySelectorAll('.dp-faq details, .ekp-faq details'));
 if (faqDetails.length && !document.getElementById('dp-faq-ld')) {
 var entities = [];
@@ -2425,6 +2541,68 @@ var hit = notes[parseInt(card.getAttribute("data-sn-card"), 10) - 1];
 if (hit && hit.el && hit.el.scrollIntoView) hit.el.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 }
+}
+var lensBtn = document.getElementById("dp-fact-lens-btn");
+if (lensBtn && pb) {
+var lensMarked = false, hitCount = 0;
+var factRe = /(খ্রিস্টপূর্ব\s*[০-৯\d]+(?:\s*(?:সাল|সালে|অব্দ|শতক))?|(?:[১-২][০-৯]{3}|[1-2]\d{3})(?:\s*(?:সাল|সালে|সালের|খ্রিস্টাব্দ|খ্রি\.?))?|[০-৯\d]+(?:\.[০-৯\d]+)?\s*(?:%|শতাংশ|কোটি|লক্ষ|হাজার|মিলিয়ন|বিলিয়ন|মিটার|কিলোমিটার|শতক)|“[^”]{8,220}”)/g;
+function markFactHits(){
+if (lensMarked) return;
+lensMarked = true;
+var walker = document.createTreeWalker(pb, NodeFilter.SHOW_TEXT, null);
+var tNodes = [];
+while (walker.nextNode()) {
+var nd = walker.currentNode;
+var par = nd.parentElement;
+if (!par || par.closest("script,style,code,pre,mark,a,h1,h2,h3,h4,figcaption,.dp-keyfacts,.dp-sources-v2,.dp-hist-citation,.dp-adda-turn-head")) continue;
+if (nd.nodeValue && factRe.test(nd.nodeValue)) tNodes.push(nd);
+factRe.lastIndex = 0;
+}
+tNodes.forEach(function(nd){
+var val = nd.nodeValue || "";
+factRe.lastIndex = 0;
+var frag = document.createDocumentFragment(), lastIdx = 0, m;
+while ((m = factRe.exec(val)) !== null) {
+if (m.index > lastIdx) frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
+var mk = document.createElement("mark");
+mk.className = "dp-fact-hit";
+mk.textContent = m[0];
+frag.appendChild(mk);
+hitCount++;
+lastIdx = m.index + m[0].length;
+}
+if (lastIdx < val.length) frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+if (nd.parentNode) nd.parentNode.replaceChild(frag, nd);
+});
+}
+function setFactLens(on){
+if (on) markFactHits();
+document.body.classList.toggle("dp-fact-lens-on", !!on);
+lensBtn.setAttribute("aria-pressed", on ? "true" : "false");
+lensBtn.classList.toggle("is-active", !!on);
+var bar = document.getElementById("dp-fact-lens-bar");
+if (on) {
+if (!bar) {
+var shahin = (Array.isArray(DP.addaChars) && DP.addaChars.filter(function(c){ return c.name === "শাহিন"; })[0]) || { name: "শাহিন", img: "" };
+var glossCnt = pb.querySelectorAll(".dp-glossary").length;
+var srcCnt = (DP._dpMeta && Array.isArray(DP._dpMeta.sources)) ? DP._dpMeta.sources.length : pb.querySelectorAll(".dp-sources-v2 li, .dp-hist-citation li").length;
+bar = document.createElement("div");
+bar.className = "dp-fact-lens-bar"; bar.id = "dp-fact-lens-bar"; bar.setAttribute("role", "status");
+bar.innerHTML = "<div class='dp-fact-lens-info'>" +
+(shahin.img ? "<img src='" + U.esc(shahin.img) + "' alt='শাহিন' width='30' height='30'/>" : "") +
+"<span><strong>শাহিনের যাচাই চশমা চালু:</strong> " + U.toBn(hitCount) + "টি সাল/পরিসংখ্যান/উক্তি" +
+(glossCnt ? " · " + U.toBn(glossCnt) + "টি পরিভাষা" : "") +
+(srcCnt ? " · " + U.toBn(srcCnt) + "টি তথ্যসূত্র" : "") + " হাইলাইট করা হয়েছে।</span></div>" +
+"<button type='button' class='dp-hp-chip' data-lens-off>বন্ধ করুন ✕</button>";
+pb.insertBefore(bar, pb.firstChild);
+bar.querySelector("[data-lens-off]").addEventListener("click", function(){ setFactLens(false); });
+}
+bar.hidden = false;
+} else if (bar) {
+bar.hidden = true;
+}
+}
+lensBtn.addEventListener("click", function(){ setFactLens(!document.body.classList.contains("dp-fact-lens-on")); });
 }
 });
 _dpSafe('initComments', initComments);

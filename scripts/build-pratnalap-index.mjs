@@ -53,6 +53,55 @@ function stripHtml(html) {
   ).replace(/\s+/g, ' ').trim();
 }
 
+const ADDA_SPEAKER_RE = /^\s*(?:নিরব|শাহিন|মোহন|ইলিয়াস|ইলিয়াস|জহির|হাসান|জিসান)\s*[:：]\s*/;
+const CAPTION_LEAK_RE = /(?:ছবি|চিত্র|তথ্যচিত্র|আলোকচিত্র|ফটো|Image|Photo|Credit)\s*[:：]|Wikimedia\s+Commons|Public\s+Domain|পাবলিক\s+ডোমেইন|CC\s+BY(?:-SA)?(?:\s*[0-9.]+)?|CC0|মার্কিন\s+ফেডারেল\s+সরকারের\s+কাজ/i;
+
+function buildCleanSummary(html, meta) {
+  if (meta && typeof meta.summary === 'string' && meta.summary.trim().length >= 30) {
+    return decodeEntities(meta.summary).replace(/\s+/g, ' ').trim().slice(0, 180);
+  }
+  const stripped = String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<figure[\s\S]*?<\/figure>/gi, ' ')
+    .replace(/<figcaption[\s\S]*?<\/figcaption>/gi, ' ')
+    .replace(/<table[^>]*tr-caption[^>]*>[\s\S]*?<\/table>/gi, ' ')
+    .replace(/<(?:p|div|span|td)[^>]*class=["'][^"']*(?:caption|dp-sources|dp-keyfacts)[^"']*["'][^>]*>[\s\S]*?<\/(?:p|div|span|td)>/gi, ' ');
+
+  // Extract individual paragraphs so we can skip captions and pure Adda greetings
+  const paraMatches = stripped.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
+  let narrativeCandidate = '';
+  let dialogueCandidate = '';
+  for (const rawP of paraMatches) {
+    let txt = stripHtml(rawP);
+    if (!txt || txt.length < 35) continue;
+    if (CAPTION_LEAK_RE.test(txt)) continue;
+    if (ADDA_SPEAKER_RE.test(txt)) {
+      const noSpk = txt.replace(ADDA_SPEAKER_RE, '').trim();
+      if (!dialogueCandidate && noSpk.length >= 40) dialogueCandidate = noSpk;
+      continue;
+    }
+    narrativeCandidate = txt;
+    break;
+  }
+  if (narrativeCandidate) return narrativeCandidate.slice(0, 180);
+  if (meta && Array.isArray(meta.keyFacts) && meta.keyFacts.length) {
+    const kf = decodeEntities(String(meta.keyFacts[0] || '')).replace(/\s+/g, ' ').trim();
+    if (kf.length >= 30) return kf.slice(0, 180);
+  }
+  if (dialogueCandidate) return dialogueCandidate.slice(0, 180);
+
+  // Final sentence-level fallback scrubbing caption credits & Adda speaker prefix
+  let fallback = stripHtml(stripped).replace(/^https?:\/\/\S+\s*/g, '');
+  const sents = fallback.match(/(?:[^।.!?\n]|\.(?!\s|$))+(?:[।.!?]+|\n|$)\s*/g) || [];
+  if (sents.length) {
+    const cleanSents = sents.filter(s => !CAPTION_LEAK_RE.test(s));
+    if (cleanSents.length) fallback = cleanSents.join('').trim();
+  }
+  fallback = fallback.replace(ADDA_SPEAKER_RE, '').replace(/\s+/g, ' ').trim();
+  return fallback.slice(0, 180);
+}
+
 function bnDigitsToEn(s) {
   const map = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
   return String(s || '').replace(/[০-৯]/g, d => map[d] || d);
@@ -454,7 +503,7 @@ function buildPostRecord(title, url, html, rawLabels, thumb, publishedIso, updat
     sources,
     claims: Array.isArray(meta.claims) ? meta.claims : [],
     img: firstImage(html, thumb || ''),
-    summary: plain.slice(0, 180),
+    summary: buildCleanSummary(html, meta),
     wordCount,
     publishedIso: publishedIso || '',
     updatedIso: updatedIso || ''
