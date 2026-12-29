@@ -989,26 +989,54 @@ blockquote.dp-editorial-quote[data-rail]:not([data-rail=""])::before{content:att
 .dp-contact-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:var(--dp-radius);border:1px solid var(--dp-primary);background:var(--dp-primary);color:var(--dp-on-primary);font-size:var(--dp-meta-size);font-weight:700;cursor:pointer;transition:background-color .2s var(--dp-ease),transform .2s var(--dp-ease),box-shadow .2s var(--dp-ease)}
 .dp-contact-submit:hover{background:var(--dp-primary-dark);transform:translateY(-2px);box-shadow:0 10px 22px -6px rgba(18,80,158,.46)}
 
-/* Modern Addar Bondhura Static Page Layout */
-.dp-adda-modern{display:flex;flex-direction:column;gap:24px}
-.dp-adda-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.dp-adda-glance-item{padding:14px 16px;border-radius:var(--dp-radius);background:var(--dp-surface);border:1px solid var(--dp-border);text-align:center}
-.dp-adda-glance-item strong{display:block;font-family:var(--dp-font-editorial);font-size:var(--dp-h4-size);font-weight:800;color:var(--dp-heading)}
-.dp-adda-glance-item span{display:block;margin-top:2px;font-size:var(--dp-meta-size);color:var(--dp-muted)}
-.dp-adda-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px}
-.dp-adda-chip{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:var(--dp-radius);background:var(--dp-surface);border:1px solid var(--dp-border);text-decoration:none;color:var(--dp-heading);text-align:center;transition:transform .24s var(--dp-ease),border-color .22s var(--dp-ease),box-shadow .24s var(--dp-ease)}
-.dp-adda-chip:hover{transform:translateY(-4px);border-color:var(--dp-primary);box-shadow:0 12px 24px -8px rgba(18,80,158,.2);color:var(--dp-primary)}
-.dp-adda-chip img{width:64px;height:64px;border-radius:var(--dp-radius);object-fit:cover;object-position:top;border:1px solid var(--dp-border);display:block}
-.dp-adda-chip strong{font-size:var(--dp-meta-size);font-weight:700;line-height:1.25}
-.dp-adda-chip span{font-size:var(--dp-meta-size);color:var(--dp-muted);line-height:1.25}
-.dp-adda-profile{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:22px;border-radius:var(--dp-radius);background:var(--dp-surface);border:1px solid var(--dp-border);align-items:start;scroll-margin-top:88px;transition:border-color .22s var(--dp-ease),box-shadow .22s var(--dp-ease)}
-.dp-adda-profile:hover{border-color:var(--dp-primary);box-shadow:0 14px 28px -10px rgba(15,23,42,.12)}
-.dp-adda-portrait{width:100%;aspect-ratio:4/5;border-radius:var(--dp-radius);overflow:hidden;border:1px solid var(--dp-border);background:var(--dp-surface-2)}
-.dp-adda-portrait img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s var(--dp-ease)}
-.dp-adda-profile:hover .dp-adda-portrait img{transform:scale(1.04)}
-.dp-adda-profile-body h2{margin:0 0 6px;font-family:var(--dp-font-editorial);font-size:var(--dp-h3-size);font-weight:800;color:var(--dp-heading);border:0;padding:0;background:none}
-.dp-adda-role{display:inline-flex;align-items:center;padding:2px 10px;margin:0 0 12px;border-radius:var(--dp-radius);background:var(--dp-primary-soft);color:var(--dp-primary-ink);font-size:var(--dp-meta-size);font-weight:700}
-
+/* Modern Addar Bondhura Static Page Layout (.adda-page — 100% Group 04 + Single 5px Radius) */
+.adda-page{display:flex;flex-direction:column;gap:22px}
+.adda-hero{padding:clamp(20px,3vw,28px);border-radius:var(--dp-radius);background:var(--dp-surface);border:1px solid var(--dp-border);border-top:3px solid var(--dp-primary)}
+.adda-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;margin:0 0 14px;border-radius:var(--dp-radius);background:var(--dp-primary-soft);color:var(--dp-primary-ink);font-size:var(--dp-meta-size);font-weight:700}
+.adda-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.adda-glance-item{padding:14px 16px;border-radius:var(--dp-radius);background:var(--dp-surface-2);border:1px solid var(--dp-border);text-align:center}
+.adda-glance-item strong{display:block;font-family:var(--dp-font-editorial);font-size:var(--dp-h4-size);font-weight:800;color:var(--dp-heading);line-height:1.3}
+.adda-glance-item span{display:block;margin-top:3px;font-size:var(--dp-meta-size);color:var(--dp-muted)}
+.adda-roster-label{margin:0 0 12px;text-align:center;font-size:var(--dp-meta-size);font-weight:700;color:var(--dp-muted)}
+.adda-roster{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.adda-chip{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px;border-radius:var(--dp-radius);background:var(--dp-surface-2);border:1px solid var(--dp-border);text-decoration:none;color:var(--dp-heading);text-align:center;transition:transform .24s var(--dp-ease),border-color .22s var(--dp-ease),box-shadow .24s var(--dp-ease),background-color .22s var(--dp-ease)}
+.adda-chip:hover{transform:translateY(-4px);border-color:var(--dp-primary);background:var(--dp-primary-soft);color:var(--dp-primary-ink);box-shadow:0 12px 24px -8px rgba(18,80,158,.22)}
+.adda-chip-ring{width:64px;height:64px;border-radius:var(--dp-radius);overflow:hidden;border:1px solid var(--dp-border);background:var(--dp-surface);display:block}
+.adda-chip-ring img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s var(--dp-ease)}
+.adda-chip:hover .adda-chip-ring img{transform:scale(1.07)}
+.adda-chip-name{font-size:var(--dp-meta-size);font-weight:700;line-height:1.25;color:inherit}
+.adda-chip-role{font-size:var(--dp-meta-size);color:var(--dp-muted);line-height:1.25}
+.adda-profile{position:relative;overflow:hidden;border-radius:var(--dp-radius);background:var(--dp-surface);border:1px solid var(--dp-border);transition:border-color .24s var(--dp-ease),box-shadow .24s var(--dp-ease)}
+.adda-profile:hover{border-color:var(--dp-primary);box-shadow:0 16px 32px -10px rgba(15,23,42,.14)}
+.dp-page-prose .adda-profile h2.adda-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;padding:14px 20px;border-bottom:1px solid var(--dp-border);background:var(--dp-surface-2);font-family:var(--dp-font-editorial);font-size:var(--dp-h3-size);font-weight:800;color:var(--dp-heading);scroll-margin-top:86px}
+.adda-head-role{margin-left:auto;padding:2px 10px;border-radius:var(--dp-radius);background:var(--dp-primary-soft);color:var(--dp-primary-ink);font-size:var(--dp-meta-size);font-weight:700}
+.adda-body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;padding:20px;align-items:start}
+.adda-profile.is-reverse .adda-body{grid-template-columns:minmax(0,1fr) 240px}
+.adda-profile.is-reverse .adda-media{order:2}
+.adda-figure{margin:0}
+.adda-portrait-wrap{position:relative;border-radius:var(--dp-radius);overflow:hidden;border:1px solid var(--dp-border);background:var(--dp-surface-2)}
+.adda-portrait-wrap img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;object-position:top;display:block;transition:transform .42s var(--dp-ease)}
+.adda-profile:hover .adda-portrait-wrap img{transform:scale(1.05)}
+.adda-zoom-hint{position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:var(--dp-radius);background:rgba(15,23,42,.76);color:#fff;font-size:var(--dp-meta-size);font-weight:700;opacity:0;transition:opacity .2s var(--dp-ease);pointer-events:none}
+.adda-portrait-wrap:hover .adda-zoom-hint{opacity:1}
+.adda-caption{margin:8px 0 0;font-size:var(--dp-meta-size);line-height:1.5;color:var(--dp-muted)}
+.adda-meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.adda-meta-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:var(--dp-radius);background:var(--dp-surface-2);border:1px solid var(--dp-border);color:var(--dp-muted);font-size:var(--dp-meta-size);font-weight:700}
+.adda-meta-pill svg{width:14px;height:14px;color:var(--dp-primary);flex:0 0 14px}
+.adda-dynamics{border-radius:var(--dp-radius);background:var(--dp-surface);border:1px solid var(--dp-border);overflow:hidden}
+.adda-dynamics-body{padding:20px}
+.adda-seat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.adda-seat-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:var(--dp-radius);background:var(--dp-surface-2);border:1px solid var(--dp-border);font-size:var(--dp-meta-size)}
+.adda-seat-topic{color:var(--dp-muted);font-weight:600}
+.adda-seat-who{display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.adda-seat-tag{display:inline-flex;align-items:center;padding:2px 10px;border-radius:var(--dp-radius);background:var(--dp-primary-soft);color:var(--dp-primary-ink);font-size:var(--dp-meta-size);font-weight:700;text-decoration:none;transition:background-color .2s var(--dp-ease),color .2s var(--dp-ease)}
+.adda-seat-tag:hover{background:var(--dp-primary);color:var(--dp-on-primary)}
+.adda-next{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-radius:var(--dp-radius);border:1px solid var(--dp-border);border-left:4px solid var(--dp-primary);background:var(--dp-surface)}
+.adda-next-label{display:block;font-size:var(--dp-meta-size);color:var(--dp-muted);font-weight:700;margin-bottom:3px}
+.adda-next-arrow{width:36px;height:36px;flex:0 0 36px;border-radius:var(--dp-radius);background:var(--dp-primary);color:var(--dp-on-primary);display:inline-flex;align-items:center;justify-content:center;font-weight:800;transition:transform .2s var(--dp-ease)}
+.adda-next:hover .adda-next-arrow{transform:translateX(4px)}
+@media (max-width:900px){.adda-roster{grid-template-columns:repeat(4,minmax(0,1fr))}.adda-body,.adda-profile.is-reverse .adda-body{grid-template-columns:1fr}.adda-profile.is-reverse .adda-media{order:0}.adda-media{max-width:260px;margin:0 auto;width:100%}.adda-seat-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.adda-roster{grid-template-columns:repeat(3,minmax(0,1fr))}.adda-glance{grid-template-columns:1fr}.adda-head-role{margin-left:0}}
 /* Modern Quiz Static Page Layout */
 .dp-quiz-hero-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;margin:0 0 20px;border-radius:var(--dp-radius);background:var(--dp-surface);border:1px solid var(--dp-border);border-left:4px solid var(--dp-primary)}
 .dp-quiz-chips{display:flex;flex-wrap:wrap;gap:8px}
