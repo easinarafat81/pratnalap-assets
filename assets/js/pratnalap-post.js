@@ -2307,6 +2307,40 @@
       _dpSafe('initPostNavigation', initPostNavigation);
       _dpSafe('initReactions', initReactions);
     }
+    _dpSafe('initStaticPageEnhancements', function(){
+      if (!document.body.classList.contains('is-page')) return;
+      var path = window.location.pathname || '';
+      document.querySelectorAll('.dp-page-crossnav-list a').forEach(function(a){
+        try {
+          if (new URL(a.href, window.location.origin).pathname === path) a.setAttribute('aria-current', 'page');
+        } catch(e){}
+      });
+      var faqDetails = Array.prototype.slice.call(document.querySelectorAll('.dp-faq details, .ekp-faq details'));
+      if (faqDetails.length && !document.getElementById('dp-faq-ld')) {
+        var entities = [];
+        faqDetails.forEach(function(det){
+          var sum = det.querySelector('summary');
+          var q = sum ? sum.textContent.replace(/\s+/g, ' ').trim() : '';
+          var clone = det.cloneNode(true);
+          var cs = clone.querySelector('summary'); if (cs) cs.remove();
+          var ans = clone.textContent.replace(/\s+/g, ' ').trim();
+          if (q && ans) {
+            entities.push({
+              '@type': 'Question',
+              'name': q,
+              'acceptedAnswer': { '@type': 'Answer', 'text': ans }
+            });
+          }
+        });
+        if (entities.length) {
+          var s = document.createElement('script');
+          s.id = 'dp-faq-ld';
+          s.type = 'application/ld+json';
+          s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': entities });
+          document.head.appendChild(s);
+        }
+      }
+    });
     _dpSafe('initComments', initComments);
   };
   if (DP._coreDone) DP.initArticleAndTTS();
