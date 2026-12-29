@@ -953,9 +953,9 @@ copy.connReason = "একই ব্যক্তিত্ব · " + sharedPe;
 } else if (curMeta.era && im.era && curMeta.era === im.era) {
 copy.connReason = "একই যুগ · " + im.era;
 } else if (sharedLbl) {
-copy.connReason = "একই বিষয় · " + sharedLbl;
+copy.connReason = (sharedLbl === U.postLabel(op)) ? "সমধর্মী প্রামাণ্য গল্প" : ("একই বিষয় · " + sharedLbl);
 } else {
-copy.connReason = "সম্পাদকের সংযোগ · " + U.postLabel(op);
+copy.connReason = "সম্পাদকের বাছাই সংযোগ";
 }
 return copy;
 });
@@ -2545,7 +2545,7 @@ if (hit && hit.el && hit.el.scrollIntoView) hit.el.scrollIntoView({ behavior: "s
 var lensBtn = document.getElementById("dp-fact-lens-btn");
 if (lensBtn && pb) {
 var lensMarked = false, hitCount = 0;
-var factRe = /(খ্রিস্টপূর্ব\s*[০-৯\d]+(?:\s*(?:সাল|সালে|অব্দ|শতক))?|(?:[১-২][০-৯]{3}|[1-2]\d{3})(?:\s*(?:সাল|সালে|সালের|খ্রিস্টাব্দ|খ্রি\.?))?|[০-৯\d]+(?:\.[০-৯\d]+)?\s*(?:%|শতাংশ|কোটি|লক্ষ|হাজার|মিলিয়ন|বিলিয়ন|মিটার|কিলোমিটার|শতক)|“[^”]{8,220}”)/g;
+var factRe = /(খ্রিস্টপূর্ব\s*[০-৯\d]+(?:\s*(?:সালের|সালে|সালটি|সাল|অব্দে|অব্দের|অব্দ|শতকের|শতকে|শতাব্দীর|শতাব্দীতে|শতাব্দী|শতক))?|(?:[১-২][০-৯]{3}|[1-2]\d{3})(?:\s*(?:সালের|সালে|সালটি|সাল|খ্রিস্টাব্দে|খ্রিস্টাব্দের|খ্রিস্টাব্দ|খ্রি\.?))?|[০-৯\d]+(?:\.[০-৯\d]+)?\s*(?:%|শতাংশে|শতাংশ|কোটির|কোটি|লক্ষের|লক্ষ|হাজারের|হাজার|মিলিয়ন|বিলিয়ন|মিটারের|মিটার|কিলোমিটারের|কিলোমিটার|শতকের|শতকে|শতাব্দীর|শতাব্দীতে|শতাব্দী|শতক)|“[^”]{8,220}”)/g;
 function markFactHits(){
 if (lensMarked) return;
 lensMarked = true;
