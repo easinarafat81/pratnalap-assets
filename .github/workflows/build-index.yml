@@ -1,4 +1,4 @@
-name: Build Pratnalap Index, Search, LLMs.txt & Ping IndexNow
+name: Build Pratnalap Index, Search, LLMs.txt, Editorial Linter & Ping IndexNow
 
 on:
   schedule:
@@ -20,22 +20,24 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Build central index, compact search index, llms.txt & notify Bing IndexNow
+      - name: Build central index (all posts), search index, split hub JSON, llms.txt & editorial audit
         env:
           BLOG_ORIGIN: ${{ vars.BLOG_ORIGIN || 'https://pratnalap.blogspot.com' }}
           BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
           BLOGGER_API_KEY: ${{ secrets.BLOGGER_API_KEY }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           INDEXNOW_HOST: ${{ vars.INDEXNOW_HOST }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node automation/scripts/build-pratnalap-index.mjs
 
-      - name: Commit updated JSON & llms.txt if changed
+      - name: Commit updated JSON, audit & llms.txt if changed
         run: |
           git config user.name "pratnalap-bot"
           git config user.email "bot@pratnalap.local"
-          git add data/pratnalap-index.json data/search-index.json data/llms.txt || true
+          git add data/pratnalap-index.json data/search-index.json data/quotes.json data/glossary.json data/editorial-audit.json data/llms.txt || true
           if ! git diff --cached --quiet; then
-            git commit -m "chore(index): auto-sync pratnalap index, search & llms.txt"
+            git commit -m "chore(index): auto-sync all posts index, search, split hubs, audit & llms.txt"
             git push
           else
             echo "No index changes detected."
