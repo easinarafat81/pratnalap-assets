@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "generatedAt": "2026-12-29T01:50:13.465Z",
+  "generatedAt": "2026-12-29T02:10:26.989Z",
   "posts": [
     {
       "title": "ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?",
@@ -17,8 +17,8 @@
         {
           "name": "বুদাপেস্ট",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 47.4979,
+          "lng": 19.0402,
           "approxLocation": false
         }
       ],
@@ -134,15 +134,15 @@
         {
           "name": "মেসিনা",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 38.1938,
+          "lng": 15.554,
           "approxLocation": false
         },
         {
           "name": "রেজ্জো ক্যালাব্রিয়া",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 38.1113,
+          "lng": 15.6473,
           "approxLocation": false
         }
       ],
@@ -697,8 +697,8 @@
         {
           "name": "ক্রেমলিন",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 55.752,
+          "lng": 37.6175,
           "approxLocation": false
         }
       ],
@@ -814,8 +814,8 @@
         {
           "name": "বঙ্গোপসাগর",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 15,
+          "lng": 88,
           "approxLocation": false
         }
       ],
@@ -931,8 +931,8 @@
         {
           "name": "প্যারিস",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 48.8566,
+          "lng": 2.3522,
           "approxLocation": false
         }
       ],
@@ -1107,8 +1107,8 @@
         {
           "name": "রোম",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 41.9028,
+          "lng": 12.4964,
           "approxLocation": false
         }
       ],
@@ -1204,8 +1204,8 @@
         {
           "name": "পশ্চিম ফ্রন্ট",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 50,
+          "lng": 2.75,
           "approxLocation": false
         }
       ],
@@ -1294,8 +1294,8 @@
         {
           "name": "চুরুলিয়া",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 23.7819,
+          "lng": 87.0985,
           "approxLocation": false
         }
       ],
@@ -1394,8 +1394,8 @@
         {
           "name": "জনস হপকিন্স হাসপাতাল",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 39.2969,
+          "lng": -76.5924,
           "approxLocation": false
         }
       ],
@@ -1553,8 +1553,8 @@
         {
           "name": "ঢাকা",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 23.8103,
+          "lng": 90.4125,
           "approxLocation": false
         }
       ],
@@ -1648,15 +1648,15 @@
         {
           "name": "সোমপুর মহাবিহার",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 25.0311,
+          "lng": 88.9769,
           "approxLocation": false
         },
         {
           "name": "পাহাড়পুর",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 25.0311,
+          "lng": 88.9769,
           "approxLocation": false
         }
       ],
@@ -1740,8 +1740,8 @@
         {
           "name": "আন্দেস",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": -13.1631,
+          "lng": -72.545,
           "approxLocation": false
         }
       ],
@@ -1838,8 +1838,8 @@
         {
           "name": "মারে হিল",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 40.6845,
+          "lng": -74.4013,
           "approxLocation": false
         }
       ],
@@ -1965,8 +1965,8 @@
         {
           "name": "লঞ্চ কমপ্লেক্স ৩৯এ",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 28.6084,
+          "lng": -80.6043,
           "approxLocation": false
         }
       ],
@@ -2040,15 +2040,15 @@
         {
           "name": "ষাট গম্বুজ মসজিদ",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 22.6744,
+          "lng": 89.7417,
           "approxLocation": false
         },
         {
           "name": "বাগেরহাট",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 22.6516,
+          "lng": 89.7859,
           "approxLocation": false
         }
       ],
@@ -2140,8 +2140,8 @@
         {
           "name": "কেমব্রিজ",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 52.2053,
+          "lng": 0.1218,
           "approxLocation": false
         }
       ],
@@ -2245,15 +2245,15 @@
         {
           "name": "শালবন বিহার",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 23.4265,
+          "lng": 91.1365,
           "approxLocation": false
         },
         {
           "name": "ময়নামতি",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 23.4285,
+          "lng": 91.1369,
           "approxLocation": false
         }
       ],
@@ -2329,8 +2329,8 @@
         {
           "name": "মহেঞ্জোদারো",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 27.3243,
+          "lng": 68.1357,
           "approxLocation": false
         }
       ],
@@ -2409,8 +2409,8 @@
         {
           "name": "হার্ভার্ড",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 42.377,
+          "lng": -71.1167,
           "approxLocation": false
         }
       ],
@@ -2496,8 +2496,8 @@
         {
           "name": "রশিদ",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 31.4044,
+          "lng": 30.4164,
           "approxLocation": false
         }
       ],
@@ -2566,15 +2566,15 @@
         {
           "name": "দোয়ারাবাজার",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 25.05,
+          "lng": 91.5667,
           "approxLocation": false
         },
         {
           "name": "টেংরাটিলা",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 25.0558,
+          "lng": 91.5761,
           "approxLocation": false
         }
       ],
@@ -2665,8 +2665,8 @@
         {
           "name": "ল্যাংলি রিসার্চ সেন্টার",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 37.0868,
+          "lng": -76.3812,
           "approxLocation": false
         }
       ],
@@ -2745,8 +2745,8 @@
         {
           "name": "পিটসবার্গ",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 40.4406,
+          "lng": -79.9959,
           "approxLocation": false
         }
       ],
@@ -2909,8 +2909,8 @@
         {
           "name": "আইসল্যান্ড",
           "modernName": "",
-          "lat": null,
-          "lng": null,
+          "lat": 64.9631,
+          "lng": -19.0208,
           "approxLocation": false
         }
       ],
