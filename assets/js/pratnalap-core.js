@@ -3604,9 +3604,7 @@ var dpMap=[["messenger","messenger"],["m.me","messenger"],["facebook","facebook"
         var activeLogo = document.querySelector(isDark ? "#HTML25 img" : "#HTML10 img") || document.querySelector("#HTML10 img") || document.querySelector(".blog-logo");
         var src = (activeLogo && activeLogo.getAttribute("src")) || (isDark ? (dpLogoDark || dpLogoLight) : (dpLogoLight || dpLogoDark)) || "";
         if (src && /^https?:\/\//i.test(src) && sbLogo) sbLogo.src = src;
-        var darkLogoEl = document.querySelector("#HTML25 img") || activeLogo;
-        var ftSrc = (darkLogoEl && darkLogoEl.getAttribute("src")) || dpLogoDark || dpLogoLight || "";
-        if (ftSrc && /^https?:\/\//i.test(ftSrc) && ftLogo) ftLogo.src = ftSrc;
+        if (src && /^https?:\/\//i.test(src) && ftLogo) ftLogo.src = src;
       }
       function setThemePanel(open){
         if (!thPanel) return;
