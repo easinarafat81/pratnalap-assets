@@ -1,7 +1,105 @@
 {
   "v": 1,
-  "generatedAt": "2026-12-29T02:10:26.989Z",
+  "generatedAt": "2026-12-29T05:11:04.810Z",
   "posts": [
+    {
+      "title": "জয়নুল আবেদীন: দুর্ভিক্ষের ছবি এঁকে কেন শিল্পাচার্য হলেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/zainul-abedin-shilpacharya-famine-sketches.html",
+      "labels": [
+        "বিখ্যাত মানুষের অজানা দিক"
+      ],
+      "era": "বিংশ শতক",
+      "people": [
+        "জয়নুল আবেদীন",
+        ":জয়নুল আবেদীন"
+      ],
+      "places": [
+        {
+          "name": "ঢাকা",
+          "lat": 23.8103,
+          "lng": 90.4125
+        }
+      ],
+      "series": null,
+      "eventStart": 1914,
+      "eventEnd": 1976,
+      "eventMonthDay": null,
+      "approx": false,
+      "evidenceLevel": "secondary",
+      "keyFacts": [],
+      "sources": [
+        {
+          "title": "Banglapedia, Abedin Zainul",
+          "url": "",
+          "type": "web"
+        },
+        {
+          "title": "University of Dhaka, Faculty of Fine Art history",
+          "url": "",
+          "type": "official"
+        },
+        {
+          "title": "Britannica, Bengal famine of 1943",
+          "url": "",
+          "type": "web"
+        },
+        {
+          "title": "Banglapedia, Famine 1943",
+          "url": "",
+          "type": "web"
+        },
+        {
+          "title": "বাংলাপিডিয়া, “Abedin, Zainul” — জন্ম ও বেড়ে ওঠা, কলকাতায় শিক্ষা, ১৯৩৮ সালের স্বর্ণপদক, দুর্ভিক্ষের রেখাচিত্র, ১৯৪৮ সালের প্রতিষ্ঠান, নবান্ন ও মনপুরার দৈর্ঘ্য, ১৯৭৫ সালের জাদুঘর, মৃত্যু ২৮ মে ১৯৭৬, en.banglapedia.org",
+          "url": "https://en.banglapedia.org/index.php?title=Abedin,_Zainul",
+          "type": "secondary"
+        },
+        {
+          "title": "ঢাকা বিশ্ববিদ্যালয়, চারুকলা অনুষদের পরিচিতি — ১৯৪৮ সালে প্রতিষ্ঠা, প্রথম শিক্ষক ও ১৮ জন ছাত্র, জনসন রোড থেকে সেগুনবাগিচা ও শাহবাগ, ১৯৮৩ ও ২০০৮ সালের পরিবর্তন, du.ac.bd",
+          "url": "https://du.ac.bd/facultyVariousInfo/FACFART?type=description_en",
+          "type": "secondary"
+        },
+        {
+          "title": "ব্রিটানিকা, “Bengal famine of 1943” — দুর্ভিক্ষে প্রায় ত্রিশ লাখ মৃত্যুর হিসাব, britannica.com",
+          "url": "https://www.britannica.com/topic/Bengal-famine-of-1943",
+          "type": "secondary"
+        },
+        {
+          "title": "বাংলাপিডিয়া, “Famine, 1943” — ১৯৪৩–৪৬ সালে ৩৫–৩৮ লাখ অতিরিক্ত মৃত্যুর একটি হিসাব, en.banglapedia.org",
+          "url": "https://en.banglapedia.org/index.php?title=Famine,_1943",
+          "type": "secondary"
+        },
+        {
+          "title": "UNB ও Dhaka Tribune-এর জন্মবার্ষিকী বিবরণ — জন্ম ২৯ ডিসেম্বর ১৯১৪ কিশোরগঞ্জে, ফিলিস্তিনি শিবিরের ছবি, সোনারগাঁও ও ময়মনসিংহের প্রতিষ্ঠান, মৃত্যু ২৮ মে ১৯৭৬, unb.com.bd",
+          "url": "https://unb.com.bd/category/Bangladesh/tribute-to-shilpacharya-zainul-abedin-on-his-107th-birth-anniversary/84957",
+          "type": "secondary"
+        },
+        {
+          "title": "শিক্ষক বাতায়ন (teachers.gov.bd), শিল্পাচার্য জয়নুল আবেদিনের সংক্ষিপ্ত জীবনী — কেন্দুয়ায় জন্ম, বাবা-মায়ের নাম, খেতাব ও উপাধির সাল নিয়ে বিবরণ, teachers.gov.bd",
+          "url": "https://teachers.gov.bd/blog/details/785645",
+          "type": "secondary"
+        },
+        {
+          "title": "Impart, “The Artist as Witness: Zainul Abedin's Famine Sketches” — ১৯৪৪ সালে Darkening Days বইয়ে ছবি ছাপা ও বই নিষিদ্ধ হওয়ার বিবরণ, imp-art.org",
+          "url": "https://imp-art.org/perspectives/dispatches/the-artist-as-witness-zainul-abedins-famine-sketches/",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: দুর্ভিক্ষের রেখাচিত্রের ফ্রেমবন্দি ছবি (Shariful iea, CC BY-SA 4.0), ১৯৫০-এর দশকের প্রতিকৃতি (Mainul Abedin-এর সৌজন্যে, পাবলিক ডোমেইন বলে চিহ্নিত), সোনারগাঁও লোকশিল্প জাদুঘর (Salim Khandoker, CC BY-SA 4.0) — সব Wikimedia Commons থেকে; মূল শিল্পকর্মের শিল্",
+          "url": "",
+          "type": "secondary"
+        }
+      ],
+      "claims": [
+        {
+          "claim": "শিল্পাচার্য উপাধি দুর্ভিক্ষের ছবির জন্য সরকারি খেতাব নয়; ১৯৬৭-৬৮ সালের দিকে ছাত্র ও প্রতিষ্ঠানের ভেতর থেকে এসেছে",
+          "verdict": "একাধিক বিবরণে মিল, সাল নিয়ে এক বছরের অমিলসহ লেখায় উল্লেখ করা"
+        }
+      ],
+      "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijSRZQyuA-nXYOl2YKnL6_jmeQGtqNBNhVyp2Y3TpdTqSLgtFkuGdkPJq8q4mHbDsuxw6LgRS-snooHh8K3eVC71lrk3DvD7Czc_GPVSZMPbXK42nUGxmmSE7oPJLfEWBwWpMcEieDdehekDsRxIY3ydm6H5a0ZLe3hFHsyTQjbngCS9tqviR1xC16uNU/s72-c/hero-zainul-famine-sketches-2048x1152.jpg",
+      "summary": "জাদুঘরের দেয়ালে ফ্রেমে বাঁধানো দুর্ভিক্ষের রেখাচিত্র। সস্তা মোড়কের কাগজে চীনা কালি আর তুলি দিয়ে আঁকা এই ছবিগুলোই জয়নুল আবেদীনকে সারা ভারতে পরিচিত করে তোলে। ছবি: Shariful iea, C",
+      "publishedIso": "2026-12-29T10:00:00.000+06:00",
+      "updatedIso": "2026-12-29T10:00:00.121+06:00"
+    },
     {
       "title": "ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?",
       "url": "https://pratnalap.blogspot.com/2026/12/john-von-neumann-architecture-edvac-credit.html",
@@ -581,7 +679,7 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": "ঊনবিংশ শতক",
+      "era": "উনবিংশ শতক",
       "people": [
         "লুই পাস্তুর",
         ":লুই পাস্তুর"
@@ -680,7 +778,7 @@
       "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1LbHy169a00WrbO2eU9xWnlZzdpvYUD7Y_RYWWn519XNo2YU1DPQCtPvBEaNWAuv30xFj8CMBERRyodJ5LzMG6DnBa6QqI5U-_KKoQH5mLQTuubH0_Eu3Y9UVBEp967JqivE-k1qTzhMfAwfl5OZfbK_8qcA99BEEHYEwsu1rL5cMTw86bCg8qq0c3gs/s72-c/hero-pasteur-rabies-vaccination-2048x1152.webp",
       "summary": "গবেষণাগারে লুই পাস্তুর। ফিনিশ চিত্রকর আলবার্ট এডেলফেল্টের আঁকা, ১৮৮৫ সাল — ঠিক যে বছর জলাতঙ্কের টিকা প্রথম সফলভাবে মানুষের শরীরে প্রয়োগ হয়। ছবি: পাবলিক ডোমেইন, Wikimedia Commons।",
       "publishedIso": "2026-12-27T10:00:00.000+06:00",
-      "updatedIso": "2026-12-27T10:00:00.116+06:00"
+      "updatedIso": "2026-12-29T09:25:06.841+06:00"
     },
     {
       "title": "সোভিয়েত ইউনিয়নের পতন: শেষ দিন আসলে কোনটা, ৮ না ২৬ ডিসেম্বর?",
@@ -1377,7 +1475,7 @@
       "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNFmgjPT74fJfmV4hHk8LEh4x3C0uLhD-trPd97XlPQlAKt41-82V8Q2FUFcsUt0SSzp9SVoVtDfWognxlS36na8lP9UThl_0C03hlDkGnveNtZCzNmsdDPekvqXAe57np4VW_Ne4pk55s09IHYXU7EsvROoT9-isjxCLIGqoE5VuJ3CJx4xB43ZgA-uo/s72-c/hero-nazrul-banshi-1926-2048x1152.webp",
       "summary": "১৯২৬ সালে চট্টগ্রামে বাঁশি হাতে কাজী নজরুল ইসলাম। ছবি: অজ্ঞাত আলোকচিত্রী, পাবলিক ডোমেইন, Wikimedia Commons। মক্তবের মুয়াজ্জিন, লেটো দলের গায়ক, সৈনিক, জেলখাটা সম্পাদক — এক জীবনে এ",
       "publishedIso": "2026-12-25T10:00:00.000+06:00",
-      "updatedIso": "2026-12-25T10:00:00.124+06:00"
+      "updatedIso": "2026-12-29T10:32:24.462+06:00"
     },
     {
       "title": "হেনরিয়েটা ল্যাকস ও HeLa কোষ: অজান্তে নেওয়া টিস্যুর গল্প",
@@ -2973,58 +3071,6 @@
       "summary": "রেইকিয়াভিকের একটি বইয়ের দোকানের ভেতর। বই-বন্যার মৌসুমে এমন দোকানগুলোতেই জমে ওঠে উপহার কেনার ভিড়। ছবি: Helgi Halldórsson, Wikimedia Commons, CC BY 2.0। যুদ্ধের অভাব থেকে জন্ম নেও",
       "publishedIso": "2026-12-18T20:00:00.000+06:00",
       "updatedIso": "2026-12-20T19:42:34.873+06:00"
-    },
-    {
-      "title": "লিজে মাইটনার: বরফে হাঁটতে হাঁটতে পরমাণু ভাঙার রহস্য",
-      "url": "https://pratnalap.blogspot.com/2026/12/lise-meitner.html",
-      "labels": [
-        "ভুলে যাওয়া নারীরা"
-      ],
-      "era": null,
-      "people": [
-        "লিজে মাইটনার",
-        ":লিজে মাইটনার"
-      ],
-      "places": [],
-      "series": null,
-      "eventStart": null,
-      "eventEnd": null,
-      "eventMonthDay": null,
-      "approx": false,
-      "evidenceLevel": null,
-      "keyFacts": [],
-      "sources": [
-        {
-          "title": "Sime, Ruth Lewin. Lise Meitner: A Life in Physics (1996)।",
-          "url": "",
-          "type": "secondary"
-        },
-        {
-          "title": "নোবেল পুরস্কার মনোনয়ন আর্কাইভ, nobelprize.org। nobelprize.org/prizes/chemistry/1944/hahn/facts",
-          "url": "https://www.nobelprize.org/prizes/chemistry/1944/hahn/facts/",
-          "type": "secondary"
-        },
-        {
-          "title": "Meitner, L. & Frisch, O.R. \"Disintegration of Uranium by Neutrons.\" Nature (1939)। doi.org/10.1038/143239a0",
-          "url": "https://doi.org/10.1038/143239a0",
-          "type": "secondary"
-        },
-        {
-          "title": "আমেরিকান ইনস্টিটিউট অব ফিজিক্স, মাইটনার জীবনী।",
-          "url": "",
-          "type": "secondary"
-        },
-        {
-          "title": "উইকিমিডিয়া কমন্স, ছবিসমূহ, পাবলিক ডোমেইন।",
-          "url": "",
-          "type": "secondary"
-        }
-      ],
-      "claims": [],
-      "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjczRyFU6gGAcaXVds2K0b1rIMq4szRHNRXF4HJNsu9KF-o0c0OEM0LgkuEPujwwnCGBQ0IfhvLFsy7ZBh61YxBWx37fAyoBCATR0PyQTbK8eOaO1T3uFINwe1VJott_uGFRCrT0M3qsnpdCjJc1kMgk_zhWeatrWKtEGUzB6WOCP59C8Nf2Ni6o9O4_h8/s72-c/meitner-hero-fix.jpg",
-      "summary": "১৯১২ সালে বার্লিনে হান ও মাইটনার। তখন তাঁরা কাইজার ভিলহেল্ম ইনস্টিটিউটে একসঙ্গে তেজস্ক্রিয়তা নিয়ে কাজ করছিলেন। ছবি: উইকিমিডিয়া কমন্স, পাবলিক ডোমেইন। ✍️ নিরব ও আড্ডার দল 🕐 পড়তে",
-      "publishedIso": "2026-12-18T15:00:00.000+06:00",
-      "updatedIso": "2026-12-20T19:43:53.432+06:00"
     }
   ],
   "quotes": [
@@ -3588,6 +3634,12 @@
       "url": "https://pratnalap.blogspot.com/2026/12/lumiere-brothers-first-cinema-screening-1895-train-myth.html"
     },
     {
+      "term": "বাস্তববাদে",
+      "definition": "বাস্তব জীবনকে যেমন আছে তেমনভাবে, সাজিয়ে না তুলে আঁকার ধারা।",
+      "postTitle": "জয়নুল আবেদীন: দুর্ভিক্ষের ছবি এঁকে কেন শিল্পাচার্য হলেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/zainul-abedin-shilpacharya-famine-sketches.html"
+    },
+    {
       "term": "বিভাজন",
       "definition": "একটি সংখ্যাকে ধনাত্মক পূর্ণসংখ্যার যোগফল হিসেবে কতভাবে লেখা যায়, ক্রম না ধরে; যেমন ৪ = ৪, ৩+১, ২+২, ২+১+১, ১+১+১+১ — মোট ৫ভাবে",
       "postTitle": "শ্রীনিবাস রামানুজন: ডিগ্রি ছাড়া কেরানির চিঠি কেমব্রিজে",
@@ -3742,6 +3794,12 @@
       "definition": "সংক্রমণের পর লক্ষণ দেখা দিতে যে সময় লাগে; জলাতঙ্কে এটা সাধারণত কয়েক সপ্তাহ থেকে কয়েক মাস হতে পারে।",
       "postTitle": "লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?",
       "url": "https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html"
+    },
+    {
+      "term": "স্ক্রল পেইন্টিং",
+      "definition": "লম্বা কাগজ বা কাপড়ে আঁকা ছবি, যা গুটিয়ে রাখা যায়; দেয়ালে মেললে একটানা দৃশ্য দেখা যায়।",
+      "postTitle": "জয়নুল আবেদীন: দুর্ভিক্ষের ছবি এঁকে কেন শিল্পাচার্য হলেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/zainul-abedin-shilpacharya-famine-sketches.html"
     },
     {
       "term": "স্টিয়াটাইট সিলে",
@@ -3899,34 +3957,29 @@
       ]
     },
     {
-      "id": "cat-ভুলে যাওয়া নারীরা",
-      "title": "ভুলে যাওয়া নারীরা",
-      "intro": "‘ভুলে যাওয়া নারীরা’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
+      "id": "cat-বিখ্যাত মানুষের অজানা দিক",
+      "title": "বিখ্যাত মানুষের অজানা দিক",
+      "intro": "‘বিখ্যাত মানুষের অজানা দিক’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
       "items": [
         {
-          "title": "লিজে মাইটনার: বরফে হাঁটতে হাঁটতে পরমাণু ভাঙার রহস্য",
-          "url": "https://pratnalap.blogspot.com/2026/12/lise-meitner.html",
-          "eventStart": null
+          "title": "শার্লমেনের সম্রাট অভিষেক: বড়দিনের প্রার্থনায় হঠাৎ মুকুট, নাকি সাজানো নাটক?",
+          "url": "https://pratnalap.blogspot.com/2026/12/charlemagne-crowned-emperor-christmas-800.html",
+          "eventStart": 800
         },
         {
-          "title": "সিসিলিয়া পেইন-গাপোশকিন: তারার ভেতরে হাইড্রোজেনের গল্প",
-          "url": "https://pratnalap.blogspot.com/2026/12/cecilia-payne-gaposchkin-stars-hydrogen.html",
-          "eventStart": 1900
+          "title": "কাজী নজরুল ইসলামের জীবনী: দুখু মিয়া থেকে জাতীয় কবি",
+          "url": "https://pratnalap.blogspot.com/2026/12/kazi-nazrul-islam-jiboni.html",
+          "eventStart": 1899
         },
         {
-          "title": "ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি",
-          "url": "https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html",
-          "eventStart": 1918
+          "title": "জয়নুল আবেদীন: দুর্ভিক্ষের ছবি এঁকে কেন শিল্পাচার্য হলেন?",
+          "url": "https://pratnalap.blogspot.com/2026/12/zainul-abedin-shilpacharya-famine-sketches.html",
+          "eventStart": 1914
         },
         {
-          "title": "হেনরিয়েটা ল্যাকস ও HeLa কোষ: অজান্তে নেওয়া টিস্যুর গল্প",
-          "url": "https://pratnalap.blogspot.com/2026/12/henrietta-lacks-hela-cells-immortal.html",
-          "eventStart": 1951
-        },
-        {
-          "title": "কাঁকন বিবি বীর প্রতীক: ভিক্ষুকের ছদ্মবেশে শত্রুশিবিরে",
-          "url": "https://pratnalap.blogspot.com/2026/12/kakon-bibi-bir-protik.html",
-          "eventStart": 1971
+          "title": "নজরুলের নীরব বছর: ৪৩ বছর বয়সে কেন থেমে গেল বিদ্রোহী কণ্ঠ?",
+          "url": "https://pratnalap.blogspot.com/2026/12/nazruler-nirob-bochor-bakshakti-harano.html",
+          "eventStart": 1942
         }
       ]
     },
@@ -3958,6 +4011,33 @@
       ]
     },
     {
+      "id": "cat-ভুলে যাওয়া নারীরা",
+      "title": "ভুলে যাওয়া নারীরা",
+      "intro": "‘ভুলে যাওয়া নারীরা’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
+      "items": [
+        {
+          "title": "সিসিলিয়া পেইন-গাপোশকিন: তারার ভেতরে হাইড্রোজেনের গল্প",
+          "url": "https://pratnalap.blogspot.com/2026/12/cecilia-payne-gaposchkin-stars-hydrogen.html",
+          "eventStart": 1900
+        },
+        {
+          "title": "ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি",
+          "url": "https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html",
+          "eventStart": 1918
+        },
+        {
+          "title": "হেনরিয়েটা ল্যাকস ও HeLa কোষ: অজান্তে নেওয়া টিস্যুর গল্প",
+          "url": "https://pratnalap.blogspot.com/2026/12/henrietta-lacks-hela-cells-immortal.html",
+          "eventStart": 1951
+        },
+        {
+          "title": "কাঁকন বিবি বীর প্রতীক: ভিক্ষুকের ছদ্মবেশে শত্রুশিবিরে",
+          "url": "https://pratnalap.blogspot.com/2026/12/kakon-bibi-bir-protik.html",
+          "eventStart": 1971
+        }
+      ]
+    },
+    {
       "id": "cat-ইতিহাসের অজানা অধ্যায়",
       "title": "ইতিহাসের অজানা অধ্যায়",
       "intro": "‘ইতিহাসের অজানা অধ্যায়’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
@@ -3976,28 +4056,6 @@
           "title": "সোভিয়েত ইউনিয়নের পতন: শেষ দিন আসলে কোনটা, ৮ না ২৬ ডিসেম্বর?",
           "url": "https://pratnalap.blogspot.com/2026/12/soviet-union-dissolution-which-day-1991.html",
           "eventStart": 1991
-        }
-      ]
-    },
-    {
-      "id": "cat-বিখ্যাত মানুষের অজানা দিক",
-      "title": "বিখ্যাত মানুষের অজানা দিক",
-      "intro": "‘বিখ্যাত মানুষের অজানা দিক’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
-      "items": [
-        {
-          "title": "শার্লমেনের সম্রাট অভিষেক: বড়দিনের প্রার্থনায় হঠাৎ মুকুট, নাকি সাজানো নাটক?",
-          "url": "https://pratnalap.blogspot.com/2026/12/charlemagne-crowned-emperor-christmas-800.html",
-          "eventStart": 800
-        },
-        {
-          "title": "কাজী নজরুল ইসলামের জীবনী: দুখু মিয়া থেকে জাতীয় কবি",
-          "url": "https://pratnalap.blogspot.com/2026/12/kazi-nazrul-islam-jiboni.html",
-          "eventStart": 1899
-        },
-        {
-          "title": "নজরুলের নীরব বছর: ৪৩ বছর বয়সে কেন থেমে গেল বিদ্রোহী কণ্ঠ?",
-          "url": "https://pratnalap.blogspot.com/2026/12/nazruler-nirob-bochor-bakshakti-harano.html",
-          "eventStart": 1942
         }
       ]
     },

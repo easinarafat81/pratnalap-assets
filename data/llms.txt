@@ -28,10 +28,10 @@
 
 ## Categories
 - [বিজ্ঞানের ইতিহাস](https://pratnalap.blogspot.com/search/label/%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%87%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8): 11টি নিবন্ধ
-- [ভুলে যাওয়া নারীরা](https://pratnalap.blogspot.com/search/label/%E0%A6%AD%E0%A7%81%E0%A6%B2%E0%A7%87%20%E0%A6%AF%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%B0%E0%A6%BE): 5টি নিবন্ধ
+- [বিখ্যাত মানুষের অজানা দিক](https://pratnalap.blogspot.com/search/label/%E0%A6%AC%E0%A6%BF%E0%A6%96%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A4%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%81%E0%A6%B7%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%A6%E0%A6%BF%E0%A6%95): 4টি নিবন্ধ
 - [অজানা বাংলাদেশ](https://pratnalap.blogspot.com/search/label/%E0%A6%85%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6): 4টি নিবন্ধ
+- [ভুলে যাওয়া নারীরা](https://pratnalap.blogspot.com/search/label/%E0%A6%AD%E0%A7%81%E0%A6%B2%E0%A7%87%20%E0%A6%AF%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%B0%E0%A6%BE): 4টি নিবন্ধ
 - [ইতিহাসের অজানা অধ্যায়](https://pratnalap.blogspot.com/search/label/%E0%A6%87%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%85%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC): 3টি নিবন্ধ
-- [বিখ্যাত মানুষের অজানা দিক](https://pratnalap.blogspot.com/search/label/%E0%A6%AC%E0%A6%BF%E0%A6%96%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A4%20%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%81%E0%A6%B7%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%20%E0%A6%A6%E0%A6%BF%E0%A6%95): 3টি নিবন্ধ
 - [মহাকাশ ও স্পেস রেস](https://pratnalap.blogspot.com/search/label/%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B6%20%E0%A6%93%20%E0%A6%B8%E0%A7%8D%E0%A6%AA%E0%A7%87%E0%A6%B8%20%E0%A6%B0%E0%A7%87%E0%A6%B8): 2টি নিবন্ধ
 - [যুদ্ধের নেপথ্য](https://pratnalap.blogspot.com/search/label/%E0%A6%AF%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B0%20%E0%A6%A8%E0%A7%87%E0%A6%AA%E0%A6%A5%E0%A7%8D%E0%A6%AF): 1টি নিবন্ধ
 - [জিম লাভেল](https://pratnalap.blogspot.com/search/label/%E0%A6%9C%E0%A6%BF%E0%A6%AE%20%E0%A6%B2%E0%A6%BE%E0%A6%AD%E0%A7%87%E0%A6%B2): 1টি নিবন্ধ
@@ -40,6 +40,7 @@
 - [এক দেশ এক গল্প](https://pratnalap.blogspot.com/search/label/%E0%A6%8F%E0%A6%95%20%E0%A6%A6%E0%A7%87%E0%A6%B6%20%E0%A6%8F%E0%A6%95%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA): 1টি নিবন্ধ
 
 ## Recent Articles
+- [জয়নুল আবেদীন: দুর্ভিক্ষের ছবি এঁকে কেন শিল্পাচার্য হলেন?](https://pratnalap.blogspot.com/2026/12/zainul-abedin-shilpacharya-famine-sketches.html): জাদুঘরের দেয়ালে ফ্রেমে বাঁধানো দুর্ভিক্ষের রেখাচিত্র। সস্তা মোড়কের কাগজে চীনা কালি আর তুলি দিয়ে আঁকা এই ছবিগুলোই জয়ন
 - [ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?](https://pratnalap.blogspot.com/2026/12/john-von-neumann-architecture-edvac-credit.html): বামে জন ভন নিউম্যান, ডানে ENIAC-এর টিউব বদলানোর কাজ। ছবি: Los Alamos National Laboratory ও U.S. Army, Wikimedia Commons 
 - [মেসিনা ভূমিকম্প ১৯০৮: ভোরের কম্পন, কোথাও ১৩ মিটার পর্যন্ত সুনামি](https://pratnalap.blogspot.com/2026/12/messina-earthquake-tsunami-1908-death-toll.html): ভূমিকম্পের পর মেসিনায় বেঁচে যাওয়া মানুষ, পেছনে ভাঙা ভবন। ছবি: মার্কিন নৌবাহিনীর ঐতিহাসিক সংগ্রহ (NH 1177), পাবলিক ডোমে
 - [লুমিয়ের ভাইদের প্রথম সিনেমা প্রদর্শনী: ট্রেন-পালানোর গল্প সত্যি?](https://pratnalap.blogspot.com/2026/12/lumiere-brothers-first-cinema-screening-1895-train-myth.html): লুমিয়ের সিনেমাটোগ্রাফের বিজ্ঞাপন-পোস্টার, ১৮৯৫ সাল। পোস্টারে ভিড় জমেছে দরজার মুখে — অথচ প্রথম টিকিট-কাটা শোতে দর্শক ছি
@@ -70,4 +71,3 @@
 - [জোনাস সল্ক পোলিও টিকার পেটেন্ট করেননি কেন?](https://pratnalap.blogspot.com/2026/12/jonas-salk-polio-vaccine-patent-why-not.html): জোনাস এডওয়ার্ড সল্ক (১৯১৪–১৯৯৫)। তাঁর দলের তৈরি নিষ্ক্রিয় পোলিওভাইরাসের টিকাই ১৯৫৫ সালে প্রথম ব্যাপকভাবে ব্যবহৃত কার্য
 - [আইনস্টাইন আপেক্ষিকতার জন্য নোবেল পাননি কেন?](https://pratnalap.blogspot.com/2026/12/einstein-nobel-relativity-why-not.html): ১৯২১ সালে ভিয়েনায় বক্তৃতার সময় আলবার্ট আইনস্টাইন। ঠিক এই বছরটির পদার্থবিজ্ঞানের নোবেলই পরে তাঁর নামে ঘোষণা হয়, তবে আ
 - [আইসল্যান্ডের বই-বন্যা: যে দেশে বড়দিনের উপহার মানেই বই](https://pratnalap.blogspot.com/2026/12/iceland-book-flood.html): রেইকিয়াভিকের একটি বইয়ের দোকানের ভেতর। বই-বন্যার মৌসুমে এমন দোকানগুলোতেই জমে ওঠে উপহার কেনার ভিড়। ছবি: Helgi Halldórss
-- [লিজে মাইটনার: বরফে হাঁটতে হাঁটতে পরমাণু ভাঙার রহস্য](https://pratnalap.blogspot.com/2026/12/lise-meitner.html): ১৯১২ সালে বার্লিনে হান ও মাইটনার। তখন তাঁরা কাইজার ভিলহেল্ম ইনস্টিটিউটে একসঙ্গে তেজস্ক্রিয়তা নিয়ে কাজ করছিলেন। ছবি: উই
