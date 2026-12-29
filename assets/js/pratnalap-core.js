@@ -706,9 +706,9 @@
         var nm = (typeof item === "string") ? item.trim() : (item && typeof item.name === "string" ? item.name.trim() : "");
         if (nm && nm !== "[object Object]" && !seenP[nm]) { seenP[nm] = 1; ppl.push(nm); }
       });
+      var DP_GAZ = {"ঢাকা":[23.8103,90.4125],"পাহাড়পুর":[25.0311,88.9769],"সোমপুর মহাবিহার":[25.0311,88.9769],"ষাট গম্বুজ মসজিদ":[22.6744,89.7417],"বাগেরহাট":[22.6516,89.7859],"ময়নামতি":[23.4285,91.1369],"শালবন বিহার":[23.4265,91.1365],"মহেঞ্জোদারো":[27.3243,68.1357],"চুরুলিয়া":[23.7819,87.0985],"টেংরাটিলা":[25.0558,91.5761],"দোয়ারাবাজার":[25.0500,91.5667],"বঙ্গোপসাগর":[15.0000,88.0000],"রোম":[41.9028,12.4964],"প্যারিস":[48.8566,2.3522],"কেমব্রিজ":[52.2053,0.1218],"হার্ভার্ড":[42.3770,-71.1167],"বুদাপেস্ট":[47.4979,19.0402],"আইসল্যান্ড":[64.9631,-19.0208],"ক্রেমলিন":[55.7520,37.6175],"মেসিনা":[38.1938,15.5540],"রেজ্জো ক্যালাব্রিয়া":[38.1113,15.6473],"রশিদ":[31.4044,30.4164],"আন্দেস":[-13.1631,-72.5450],"জনস হপকিন্স হাসপাতাল":[39.2969,-76.5924],"পিটসবার্গ":[40.4406,-79.9959],"মারে হিল":[40.6845,-74.4013],"লঞ্চ কমপ্লেক্স ৩৯এ":[28.6084,-80.6043],"ল্যাংলি রিসার্চ সেন্টার":[37.0868,-76.3812],"পশ্চিম ফ্রন্ট":[50.0000,2.7500],"লালবাগ":[23.7189,90.3881],"পানাম নগর":[23.6552,90.6012],"মহাস্থানগড়":[24.9612,89.3426],"উয়ারী-বটেশ্বর":[24.0942,90.8225],"হিরোশিমা":[34.3853,132.4553],"আংকর ওয়াট":[13.4125,103.8670],"মাচু পিচু":[-13.1631,-72.5450],"পম্পেই":[40.7462,14.4989]};
       var pls = (Array.isArray(p.places) ? p.places : []).map(function(pl){
-        if (typeof pl === "string") return { name: pl.trim() };
-        return pl && pl.name ? { name: String(pl.name).trim(), modernName: pl.modernName || "", lat: (pl.lat != null && isFinite(pl.lat)) ? Number(pl.lat) : null, lng: (pl.lng != null && isFinite(pl.lng)) ? Number(pl.lng) : null, approxLocation: !!pl.approxLocation } : null;
+        var nmPl = (typeof pl === "string") ? pl.trim() : (pl && pl.name ? String(pl.name).trim() : ""); if (!nmPl) return null; var gLat = (pl && pl.lat != null && isFinite(pl.lat)) ? Number(pl.lat) : (DP_GAZ[nmPl] ? DP_GAZ[nmPl][0] : null); var gLng = (pl && pl.lng != null && isFinite(pl.lng)) ? Number(pl.lng) : (DP_GAZ[nmPl] ? DP_GAZ[nmPl][1] : null); return { name: nmPl, modernName: (pl && pl.modernName) || "", lat: gLat, lng: gLng, approxLocation: !!(pl && pl.approxLocation) };
       }).filter(function(pl){ return pl && pl.name; });
       var cleanCats = (Array.isArray(p.labels) ? p.labels : []).filter(function(l){ return l && l.charAt(0) !== "#" && l.indexOf(":") < 0; });
       p.people = ppl;
@@ -729,7 +729,7 @@
     var url = safeUrl(cfg.meta_index_url);
     if (url === "#") return Promise.resolve(null);
     try {
-      var raw = sessionStorage.getItem("dpIndex_v2");
+      var raw = sessionStorage.getItem("dpIndex_v3");
       if (raw) {
         var p = JSON.parse(raw);
         if (p && Date.now() - p.ts < 1800000 && p.data && p.data.v === 1) {
@@ -738,13 +738,13 @@
         }
       }
     } catch(e){ if (window.DP && DP.debug) DP.debug(e); }
-    _dpIdxReq = fetch(url, { credentials: "same-origin" })
+    _dpIdxReq = fetch(url, { credentials: "same-origin", cache: "no-cache" })
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(d){
         var norm = (d && d.v === 1) ? normalizeIndexData(d) : null;
         if (!norm) return null;
         _dpIdxMem = norm;
-        try { sessionStorage.setItem("dpIndex_v2", JSON.stringify({ ts: Date.now(), data: norm })); } catch(e){ if (window.DP && DP.debug) DP.debug(e); }
+        try { sessionStorage.setItem("dpIndex_v3", JSON.stringify({ ts: Date.now(), data: norm })); } catch(e){ if (window.DP && DP.debug) DP.debug(e); }
         return norm;
       }).catch(function(){ return null; }).then(function(res){ _dpIdxReq = null; return res; });
     return _dpIdxReq;
@@ -884,7 +884,7 @@
     return sec;
   }
   function extractSupplementFromFeed(mode){
-    return fetchFeed("", 150).then(function(r){
+    return fetch("/feeds/posts/default?alt=json&max-results=150").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ var r = { entries: (d && d.feed && d.feed.entry) || [] };
       var entries = (r && r.entries) || [];
       var quotes = [], qSeen = {}, gloss = [], gSeen = {};
       entries.forEach(function(en){
