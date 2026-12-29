@@ -593,21 +593,28 @@ if (!el) return null;
 try {
 var m = JSON.parse(el.textContent || "{}");
 if (!m || m.v !== 1) return null;
-m.people = Array.isArray(m.people) ? m.people.slice(0, 2).map(String).filter(Boolean) : [];
+function decMetaStr(v){
+var raw = String(v || "");
+if (raw.indexOf("&") < 0) return raw;
+var ta = document.createElement("textarea");
+ta.innerHTML = raw;
+return ta.value;
+}
+m.people = Array.isArray(m.people) ? m.people.slice(0, 2).map(decMetaStr).filter(Boolean) : [];
 m.places = Array.isArray(m.places) ? m.places.filter(function(p){
 return p && p.name && (p.lat == null || (isFinite(p.lat) && isFinite(p.lng) &&
 Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180));
 }).map(function(p){
-return { name: String(p.name), modernName: String(p.modernName || ""),
+return { name: decMetaStr(p.name), modernName: decMetaStr(p.modernName || ""),
 lat: p.lat == null ? null : Number(p.lat), lng: p.lng == null ? null : Number(p.lng),
 approxLocation: !!p.approxLocation };
 }) : [];
 m.sources = Array.isArray(m.sources) ? m.sources.filter(function(s){ return s && s.title; })
-.map(function(s){ return { title: String(s.title),
+.map(function(s){ return { title: decMetaStr(s.title),
 type: ["primary", "official", "archive", "secondary", "web"].indexOf(s.type) > -1 ? s.type : "secondary",
 url: s.url && safeUrl(s.url) !== "#" ? safeUrl(s.url) : "" }; }) : [];
 m.claims = Array.isArray(m.claims) ? m.claims.filter(function(c){ return c && c.claim; })
-.map(function(c){ return { claim: String(c.claim), verdict: String(c.verdict || ""),
+.map(function(c){ return { claim: decMetaStr(c.claim), verdict: decMetaStr(c.verdict || ""),
 storyUrl: c.storyUrl && safeUrl(c.storyUrl) !== "#" ? safeUrl(c.storyUrl) : "" }; }) : [];
 ["eventStart", "eventEnd"].forEach(function(k){
 m[k] = (m[k] != null && isFinite(m[k])) ? Math.trunc(Number(m[k])) : null;
@@ -1790,8 +1797,15 @@ if (!mount || mount.getAttribute("data-issue-ready")) return;
 var posts = (index && Array.isArray(index.posts)) ? index.posts : [];
 var issues = (index && Array.isArray(index.issues) && index.issues.length) ? index.issues : buildClientIssues(posts);
 if (!issues.length) return;
+var activeBayCats = {};
+document.querySelectorAll("#after-blog [data-label]").forEach(function(el){
+var lb = (el.getAttribute("data-label") || "").trim();
+if (lb) activeBayCats[lb] = true;
+});
+var distinctIssues = issues.filter(function(x){ return !activeBayCats[x.category]; });
+var pool = distinctIssues.length ? distinctIssues : issues;
 var wk = Math.floor(Date.now() / (7 * 86400000));
-var iss = issues[wk % issues.length];
+var iss = pool[wk % pool.length];
 mount.setAttribute("data-issue-ready", "1");
 mount.innerHTML = "<div><p class='dp-issue-kicker'><span class='dp-issue-num'>সংখ্যা " + toBn(iss.num < 10 ? "0" + iss.num : iss.num) + "</span><span>· চলতি প্রত্নালাপ সংখ্যা · ~" + toBn(iss.totalMins || 25) + " মিনিট</span></p>" +
 "<h2 class='dp-issue-title'>" + esc(iss.title) + "</h2>" +

@@ -2318,7 +2318,7 @@ var turn = document.createElement("div");
 turn.className = "dp-adda-turn";
 turn.setAttribute("data-adda-speaker", ch.name);
 turn.style.setProperty("--dp-adda-clr", ch.color);
-turn.innerHTML = "<a class='dp-adda-turn-av' href='/p/addar-bondhura.html' title='" + U.esc(ch.name + " — " + ch.role) + "'><img src='" + U.esc(ch.img) + "' alt='" + U.esc(ch.name) + "' width='40' height='40' loading='lazy' decoding='async'/></a>" +
+turn.innerHTML = "<a class='dp-adda-turn-av' href='/p/addar-bondhura.html' title='" + U.esc(ch.name + " — " + ch.role) + "'><img src='" + U.esc(ch.img) + "' alt='" + U.esc(ch.name) + "' width='40' height='40' loading='eager' decoding='async'/></a>" +
 "<div class='dp-adda-turn-body'><div class='dp-adda-turn-head'><span class='dp-adda-turn-name'>" + U.esc(ch.name) + "</span><span class='dp-adda-turn-role'>" + U.esc(ch.role) + "</span></div><p class='dp-adda-turn-text'>" + speechHtml + "</p></div>";
 p.parentNode.replaceChild(turn, p);
 turns.push(turn);
@@ -2328,7 +2328,7 @@ var present = addaChars.filter(function(c){ return castCounts[c.name] > 0; });
 if (castMount && present.length >= 2) {
 castMount.innerHTML = "<div class='dp-adda-cast'><span class='dp-adda-cast-lbl'>এই গল্পের আড্ডায়:</span><div class='dp-adda-cast-list' role='group' aria-label='আড্ডার বন্ধু নির্বাচন'>" +
 present.map(function(c){
-return "<button type='button' class='dp-adda-chip-btn' data-adda-filter='" + U.esc(c.name) + "' aria-pressed='false' style='--dp-adda-clr:" + U.esc(c.color) + "'><img src='" + U.esc(c.img) + "' alt='' width='24' height='24' loading='lazy'/><span>" + U.esc(c.name) + "</span></button>";
+return "<button type='button' class='dp-adda-chip-btn' data-adda-filter='" + U.esc(c.name) + "' aria-pressed='false' style='--dp-adda-clr:" + U.esc(c.color) + "'><img src='" + U.esc(c.img) + "' alt='' width='24' height='24' loading='eager'/><span>" + U.esc(c.name) + "</span></button>";
 }).join("") + "</div><a class='dp-adda-cast-more' href='/p/addar-bondhura.html'>সাত বন্ধুকে চিনুন &#8594;</a></div>";
 var activeSpeaker = "";
 castMount.addEventListener("click", function(ev){
@@ -2348,17 +2348,24 @@ if (firstT && firstT.scrollIntoView) firstT.scrollIntoView({ behavior: "smooth",
 });
 }
 }
+function decEnt(s){
+var raw = String(s || "");
+if (raw.indexOf("&") < 0) return raw;
+var ta = document.createElement("textarea");
+ta.innerHTML = raw;
+return ta.value;
+}
 var mrMount = document.getElementById("dp-myth-reality-mount");
 var metaEl = pb.querySelector("script.dp-meta");
 if (mrMount && metaEl) {
 try {
 var metaD = JSON.parse(metaEl.textContent.trim());
-var claims = Array.isArray(metaD.claims) ? metaD.claims.filter(function(c){ return c && c.claim && c.verdict; }) : [];
+var claims = Array.isArray(metaD.claims) ? metaD.claims.filter(function(c){ return c && c.claim && c.verdict; }).map(function(c){ return { claim: decEnt(c.claim), verdict: decEnt(c.verdict) }; }) : [];
 if (claims.length) {
 mrMount.innerHTML = "<section class='dp-mr-box' aria-label='দাবি ও বাস্তবতা যাচাই'><div class='dp-mr-head'><h3>দাবি ও বাস্তবতা যাচাই</h3><span class='dp-mr-kicker'>" + U.toBn(claims.length) + "টি মূল দাবি</span></div><div class='dp-mr-list'>" +
 claims.map(function(c, idx){
 return "<div class='dp-mr-item' data-mr-idx='" + idx + "'><span class='dp-mr-tag'>প্রচলিত দাবি #" + U.toBn(idx + 1) + "</span><p class='dp-mr-claim'>" + U.esc(c.claim) + "</p>" +
-"<div class='dp-mr-verdict' hidden='hidden'><strong>✓ প্রামাণ্য বাস্তবতা:</strong>" + U.esc(c.verdict) + "</div>" +
+"<div class='dp-mr-verdict d-none' hidden='hidden'><strong>✓ প্রামাণ্য বাস্তবতা:</strong>" + U.esc(c.verdict) + "</div>" +
 "<div class='dp-mr-actions'><button type='button' class='dp-mr-btn is-primary' data-mr-toggle aria-expanded='false'>প্রামাণ্য বাস্তবতা দেখুন</button><button type='button' class='dp-mr-btn' data-mr-card>কার্ড শেয়ার করুন</button></div></div>";
 }).join("") + "</div></section>";
 mrMount.addEventListener("click", function(ev){
@@ -2366,8 +2373,9 @@ var tog = ev.target.closest("[data-mr-toggle]");
 if (tog) {
 var item = tog.closest(".dp-mr-item"), vEl = item && item.querySelector(".dp-mr-verdict");
 if (!vEl) return;
-var show = vEl.hidden;
+var show = vEl.hidden || vEl.classList.contains("d-none");
 vEl.hidden = !show;
+vEl.classList.toggle("d-none", !show);
 tog.setAttribute("aria-expanded", show ? "true" : "false");
 tog.textContent = show ? "উত্তর লুকান" : "প্রামাণ্য বাস্তবতা দেখুন";
 return;
