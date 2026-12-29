@@ -205,13 +205,20 @@
     if (days < 365) return toBn(Math.floor(days / 30)) + " মাস আগে";
     return toBn(Math.floor(days / 365)) + " বছর আগে";
   }
-  function toast(msg){
+  function toast(msg, kind){
     var el = document.getElementById("dp-toast");
     if (!el) return;
-    el.textContent = msg;
+    if (!el._dpDismissBound) {
+      el._dpDismissBound = true;
+      el.addEventListener("click", function(){ clearTimeout(DP._toastT); el.classList.remove("is-show"); });
+    }
+    var txt = String(msg || "");
+    var isErr = kind === "err" || kind === "error" || /যায়নি|ব্যর্থ|সমস্যা|ত্রুটি|বন্ধ থাকে/.test(txt);
+    el.classList.toggle("is-err", isErr);
+    el.textContent = txt;
     el.classList.add("is-show");
     clearTimeout(DP._toastT);
-    DP._toastT = setTimeout(function(){ el.classList.remove("is-show"); }, 2500);
+    DP._toastT = setTimeout(function(){ el.classList.remove("is-show"); }, isErr ? 3600 : 2600);
   }
   function copyText(text, okMsg){
     function fb(t){
@@ -2817,7 +2824,7 @@
   }
   function initFooter(){
     var yr = toBn(String(new Date().getFullYear()));
-    var ftBrand = document.querySelector(".dp-co-brand"), ftLogoImg = document.getElementById("dp-footer-logo-img");
+    var ftBrand = document.querySelector(".dp-ft-brand, .dp-co-brand"), ftLogoImg = document.getElementById("dp-footer-logo-img");
     if (ftBrand && ftLogoImg) { var sFt = ftLogoImg.getAttribute("src") || ""; if (sFt && sFt.indexOf("data:image/gif") !== 0) ftBrand.classList.add("has-logo-img"); }
     document.querySelectorAll(".dp-dyn-year").forEach(function(el){ el.textContent = yr; });
     var ftGrid = document.getElementById("footer-widget");
@@ -2849,16 +2856,34 @@ var dpMap=[["messenger","messenger"],["m.me","messenger"],["facebook","facebook"
   }
 
   /* --- 9. Automatic Infinity Scrolling (Zero Old Numbered Pagination) --- */
+  function buildArchiveCardHtml(p){
+    var base = baseOrigin(), cat = postLabel(p), uSafe = esc(safeUrl(p.url)), tSafe = esc(postTitle(p));
+    var cHref = esc(base + "/search/label/" + encodeURIComponent(cat));
+    return "<div class='post-card h-100 overflow-hidden position-relative' data-post-url='" + uSafe + "'>" +
+      "<div class='item-thumbnail'>" +
+        "<a class='dp-bg-light d-block ratio ratio-16x9' href='" + uSafe + "' rel='bookmark'>" + imgTag(p, "w800-h450-c", false) + "</a>" +
+        "<button type='button' class='dp-card-bm-btn' aria-label='সংরক্ষণ করুন' aria-pressed='false' data-bm-url='" + uSafe + "' data-bm-title='" + tSafe + "' data-bm-img='" + esc(postImage(p)) + "' data-bm-cat='" + esc(cat) + "'><svg aria-hidden='true' class='dp-icon'><use href='#i-bookmark'/></svg></button>" +
+      "</div>" +
+      "<div class='item-content'>" +
+        "<div class='dp-card-meta-row'>" +
+          "<span class='dp-card-meta-left'><a class='dp-card-cat-link' href='" + cHref + "' rel='tag'>" + esc(cat) + "</a>" + (p.isUpdated ? "<span class='dp-updated-pill'>হালনাগাদ</span>" : "") + "</span>" +
+          (p.date ? "<time class='dp-card-date' datetime='" + esc(p.isUpdated ? p.updatedIso : p.publishedIso) + "'>" + esc(p.date) + "</time>" : "") +
+        "</div>" +
+        "<h3 class='item-title mb-0'><a class='text-reset' href='" + uSafe + "'>" + tSafe + "</a></h3>" +
+        (p.summary ? "<p class='dp-card-excerpt'>" + esc(p.summary) + "</p>" : "") +
+      "</div></div>";
+  }
+
   function initPagination(targetPostCount){
     var blogGridEl = document.getElementById("blog-content");
     if (!blogGridEl || typeof fetch !== "function") return;
     var pagerHook = document.getElementById("dp-archive-pager");
     var params = new URLSearchParams(window.location.search);
     var isSearchQuery = !!params.get("q");
+    var isDateArchive = /^\/\d{4}(\/\d{2})?\/?$/.test(window.location.pathname || "");
     var isLabel = window.location.pathname.indexOf("/search/label/") === 0;
     var labelName = isLabel ? decodeURIComponent(window.location.pathname.replace("/search/label/", "").split("/")[0]) : "";
-    var perPage = parseInt(params.get("max-results"), 10) || (isLabel ? 10 : targetPostCount);
-    var base = baseOrigin();
+    var perPage = Math.max(4, parseInt(params.get("max-results"), 10) || (isLabel ? 10 : (targetPostCount || 8)));
 
     function getHookNext(root){
       var el = (root || document).getElementById ? (root || document).getElementById("dp-archive-pager") : root.querySelector("#dp-archive-pager");
@@ -2867,14 +2892,169 @@ var dpMap=[["messenger","messenger"],["m.me","messenger"],["facebook","facebook"
       return (a && a.getAttribute("href")) || el.getAttribute("data-next-url") || "";
     }
 
-    function setupInfiniteSentinel(initialNextUrl, calcPageUrl, startPage, totalPages){
-      var lmNextUrl = initialNextUrl, lmNextPage = startPage;
-      if (!lmNextUrl || document.getElementById("dp-load-more-wrap")) return;
+    function collectSeen(){
+      var seen = {};
+      blogGridEl.querySelectorAll("[data-post-url]").forEach(function(n){
+        var nu = normUrl(n.getAttribute("data-post-url"));
+        if (nu) seen[nu] = true;
+      });
+      return seen;
+    }
+
+    function hydrateAppended(){
+      if (DP.cleanExcerpts) DP.cleanExcerpts(blogGridEl);
+      DP.syncBookmarks();
+      if (DP.bindReveals) DP.bindReveals();
+      blogGridEl.querySelectorAll("time[datetime]").forEach(function(el){
+        if (el.getAttribute("data-dp-fmt")) return;
+        el.setAttribute("data-dp-fmt", "1");
+        var pubIso = el.getAttribute("data-published") || el.getAttribute("datetime") || "", updIso = el.getAttribute("data-updated") || "";
+        var upd = isPostUpdated(pubIso, updIso), f = relTimeBn(Date.parse(upd ? updIso : pubIso)) || fmtDate(upd ? updIso : pubIso);
+        if (f) el.textContent = f;
+      });
+    }
+
+    function mountPagerShell(){
+      var existing = document.getElementById("dp-load-more-wrap");
+      if (existing) return existing;
       var lmWrap = document.createElement("div");
       lmWrap.className = "dp-load-more-wrap"; lmWrap.id = "dp-load-more-wrap";
       lmWrap.innerHTML = "<div aria-live='polite' class='dp-inf-status' id='dp-inf-status'><span class='dp-inf-spinner' aria-hidden='true'></span><span class='dp-inf-msg'>পরবর্তী গল্পগুলো স্ক্রল করলেই লোড হবে</span></div><button type='button' class='dp-load-more-btn' id='dp-load-more-btn'>আরও গল্প দেখুন</button>";
       var anchorNode = (pagerHook && pagerHook.parentNode === blogGridEl.parentNode) ? pagerHook : blogGridEl.nextSibling;
-      blogGridEl.parentNode.insertBefore(lmWrap, anchorNode); if (pagerHook) pagerHook.classList.add("d-none");
+      blogGridEl.parentNode.insertBefore(lmWrap, anchorNode);
+      if (pagerHook) pagerHook.classList.add("d-none");
+      return lmWrap;
+    }
+
+    /* Mode A: Zero-flood on-demand cursor JSON feed pagination for Homepage & Label Archives */
+    if (!isSearchQuery && !isDateArchive) {
+      if (!labelName) DP._homeFeedReq = DP._homeFeedReq || fetchFeed("", 50);
+      var initReq = !labelName ? DP._homeFeedReq : fetchFeed(labelName, Math.max(perPage * 2, 24), { startIndex: 1 });
+      initReq.then(function(firstRes){
+        if (!firstRes || firstRes._dpFailed) {
+          var fbNext = getHookNext(document);
+          if (fbNext) setupHtmlInfinite(fbNext);
+          return;
+        }
+        var totalKnown = Math.max((firstRes.posts || []).length, firstRes.totalResults || 0);
+        var pool = (firstRes.posts || []).slice();
+        var nextStartIdx = pool.length + 1;
+        var curSeen = collectSeen();
+        var curCount = Object.keys(curSeen).length;
+        var unseenInPool = pool.filter(function(p){ return p && p.norm && !curSeen[p.norm]; }).length;
+        if (unseenInPool === 0 && nextStartIdx > totalKnown) {
+          if (pagerHook) pagerHook.classList.add("d-none");
+          return;
+        }
+        var lmWrap = mountPagerShell();
+        var lmBtn = lmWrap.querySelector("#dp-load-more-btn");
+        var infMsg = lmWrap.querySelector(".dp-inf-msg");
+        var isLoading = false, finished = false, io = null, hasFailed = false;
+
+        function finishAll(){
+          finished = true;
+          lmWrap.classList.remove("is-loading");
+          if (io) { try { io.disconnect(); } catch(e){} io = null; }
+          lmBtn.textContent = "সব গল্প দেখা হয়ে গেছে";
+          lmBtn.setAttribute("aria-busy", "false");
+          lmBtn.disabled = true;
+          if (infMsg) infMsg.textContent = "সকল প্রবন্ধ প্রদর্শিত হয়েছে";
+        }
+
+        function appendBatchFromPool(){
+          var seenNow = collectSeen();
+          var frag = document.createDocumentFragment(), added = 0;
+          var remaining = [];
+          for (var i = 0; i < pool.length; i++) {
+            var p = pool[i];
+            if (!p || !p.norm || seenNow[p.norm]) continue;
+            if (added < perPage) {
+              seenNow[p.norm] = true;
+              if (DP.shownUrls) DP.shownUrls.add(p.norm);
+              var art = document.createElement("article");
+              art.className = "item-post" + (p.isUpdated ? " is-updated-post" : "");
+              art.innerHTML = buildArchiveCardHtml(p);
+              frag.appendChild(art);
+              added++;
+            } else {
+              remaining.push(p);
+            }
+          }
+          pool = remaining;
+          if (added > 0) {
+            blogGridEl.appendChild(frag);
+            hydrateAppended();
+          }
+          return added;
+        }
+
+        function loadNextPage(){
+          if (isLoading || finished) return;
+          isLoading = true; hasFailed = false;
+          lmWrap.classList.add("is-loading");
+          lmBtn.disabled = true; lmBtn.setAttribute("aria-busy", "true"); lmBtn.textContent = "লোড হচ্ছে…";
+          if (infMsg) infMsg.textContent = "আরও গল্প আনা হচ্ছে…";
+
+          var fromPool = appendBatchFromPool();
+          if (fromPool > 0) {
+            isLoading = false;
+            lmWrap.classList.remove("is-loading");
+            if (pool.length === 0 && nextStartIdx > totalKnown) { finishAll(); }
+            else {
+              lmBtn.disabled = false; lmBtn.setAttribute("aria-busy", "false"); lmBtn.textContent = "আরও গল্প দেখুন";
+              if (infMsg) infMsg.textContent = "পরবর্তী গল্পগুলো স্ক্রল করলেই লোড হবে";
+            }
+            return;
+          }
+
+          if (nextStartIdx > totalKnown) { isLoading = false; finishAll(); return; }
+
+          function fetchSlice(hops){
+            if (nextStartIdx > totalKnown || hops > 4) { isLoading = false; finishAll(); return; }
+            var chunkSize = Math.max(perPage * 2, 20);
+            fetchFeed(labelName, chunkSize, { startIndex: nextStartIdx }).then(function(r){
+              if (!r || r._dpFailed) throw new Error("feed-error");
+              var got = r.posts || [];
+              if (r.totalResults && r.totalResults > totalKnown) totalKnown = r.totalResults;
+              nextStartIdx += got.length;
+              if (!got.length) { isLoading = false; finishAll(); return; }
+              pool = pool.concat(got);
+              var addedNow = appendBatchFromPool();
+              if (addedNow === 0 && nextStartIdx <= totalKnown) { fetchSlice(hops + 1); return; }
+              isLoading = false;
+              lmWrap.classList.remove("is-loading");
+              if (addedNow === 0 || (pool.length === 0 && nextStartIdx > totalKnown)) { finishAll(); }
+              else {
+                lmBtn.disabled = false; lmBtn.setAttribute("aria-busy", "false"); lmBtn.textContent = "আরও গল্প দেখুন";
+                if (infMsg) infMsg.textContent = "পরবর্তী গল্পগুলো স্ক্রল করলেই লোড হবে";
+              }
+            }).catch(function(){
+              isLoading = false; hasFailed = true;
+              lmWrap.classList.remove("is-loading");
+              lmBtn.disabled = false; lmBtn.setAttribute("aria-busy", "false"); lmBtn.textContent = "আবার চেষ্টা করুন";
+              if (infMsg) infMsg.textContent = "নেটওয়ার্ক সমস্যা — নিচের বোতামে ক্লিক করুন";
+              toast("গল্প লোড করা যায়নি, আবার চেষ্টা করুন", "err");
+            });
+          }
+          fetchSlice(0);
+        }
+
+        lmBtn.addEventListener("click", loadNextPage);
+        if ("IntersectionObserver" in window) {
+          io = new IntersectionObserver(function(entries){
+            if (entries[0] && entries[0].isIntersecting && !hasFailed) loadNextPage();
+          }, { rootMargin: "320px 0px", threshold: 0 });
+          io.observe(lmWrap);
+        }
+      });
+      return;
+    }
+
+    /* Mode B: Native SSR olderPageUrl pagination for Search Queries & Date Archives */
+    function setupHtmlInfinite(initialNextUrl){
+      var lmNextUrl = initialNextUrl;
+      if (!lmNextUrl) return;
+      var lmWrap = mountPagerShell();
       var lmBtn = lmWrap.querySelector("#dp-load-more-btn");
       var infMsg = lmWrap.querySelector(".dp-inf-msg");
       var isLoading = false, finished = false, io = null, hasFailed = false;
@@ -2882,14 +3062,14 @@ var dpMap=[["messenger","messenger"],["m.me","messenger"],["facebook","facebook"
       function finishAll(){
         finished = true;
         lmWrap.classList.remove("is-loading");
-        if (io) { try { io.disconnect(); } catch(e){ if (window.DP && DP.debug) DP.debug(e); } io = null; }
+        if (io) { try { io.disconnect(); } catch(e){} io = null; }
         lmBtn.textContent = "সব গল্প দেখা হয়ে গেছে";
         lmBtn.setAttribute("aria-busy", "false");
         lmBtn.disabled = true;
         if (infMsg) infMsg.textContent = "সকল প্রবন্ধ প্রদর্শিত হয়েছে";
       }
 
-      function loadNextPage(){
+      function loadNextHtml(hops){
         if (isLoading || finished || !lmNextUrl) return;
         isLoading = true; hasFailed = false;
         lmWrap.classList.add("is-loading");
@@ -2898,8 +3078,7 @@ var dpMap=[["messenger","messenger"],["m.me","messenger"],["facebook","facebook"
         fetch(lmNextUrl, { credentials: "same-origin" }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function(docHtml){
           var doc = new DOMParser().parseFromString(docHtml, "text/html");
           var fetchedCards = doc.querySelectorAll("#blog-content > .item-post");
-          var seenNow = {};
-          blogGridEl.querySelectorAll("[data-post-url]").forEach(function(n){ var nu = normUrl(n.getAttribute("data-post-url")); if (nu) seenNow[nu] = true; });
+          var seenNow = collectSeen();
           var frag = document.createDocumentFragment(), added = 0;
           fetchedCards.forEach(function(art){
             var pu = art.querySelector("[data-post-url]"), nu = pu ? normUrl(pu.getAttribute("data-post-url")) : "";
@@ -2908,23 +3087,10 @@ var dpMap=[["messenger","messenger"],["m.me","messenger"],["facebook","facebook"
             frag.appendChild(document.importNode(art, true));
             added++;
           });
-          if (added > 0) {
-            blogGridEl.appendChild(frag);
-            if (DP.cleanExcerpts) DP.cleanExcerpts(blogGridEl);
-            DP.syncBookmarks();
-            if (DP.bindReveals) DP.bindReveals();
-            blogGridEl.querySelectorAll("time[datetime]").forEach(function(el){
-              if (el.getAttribute("data-dp-fmt")) return;
-              el.setAttribute("data-dp-fmt", "1");
-              var pubIso = el.getAttribute("data-published") || el.getAttribute("datetime") || "", updIso = el.getAttribute("data-updated") || "";
-              var upd = isPostUpdated(pubIso, updIso), f = relTimeBn(Date.parse(upd ? updIso : pubIso)) || fmtDate(upd ? updIso : pubIso);
-              if (f) el.textContent = f;
-            });
-          }
-          lmNextPage++;
-          var hookNext = getHookNext(doc);
-          lmNextUrl = hookNext || (calcPageUrl && lmNextPage <= totalPages ? calcPageUrl(lmNextPage) : "");
+          if (added > 0) { blogGridEl.appendChild(frag); hydrateAppended(); }
+          lmNextUrl = getHookNext(doc);
           isLoading = false;
+          if (added === 0 && lmNextUrl && (hops || 0) < 3) { loadNextHtml((hops || 0) + 1); return; }
           lmWrap.classList.remove("is-loading");
           if (!lmNextUrl || !added) { finishAll(); }
           else {
@@ -2936,22 +3102,20 @@ var dpMap=[["messenger","messenger"],["m.me","messenger"],["facebook","facebook"
           lmWrap.classList.remove("is-loading");
           lmBtn.disabled = false; lmBtn.setAttribute("aria-busy", "false"); lmBtn.textContent = "আবার চেষ্টা করুন";
           if (infMsg) infMsg.textContent = "নেটওয়ার্ক সমস্যা — নিচের বোতামে ক্লিক করুন";
-          toast("গল্প লোড করা যায়নি, আবার চেষ্টা করুন");
+          toast("গল্প লোড করা যায়নি, আবার চেষ্টা করুন", "err");
         });
       }
 
-      lmBtn.addEventListener("click", loadNextPage);
+      lmBtn.addEventListener("click", function(){ loadNextHtml(0); });
       if ("IntersectionObserver" in window) {
         io = new IntersectionObserver(function(entries){
-          if (entries[0] && entries[0].isIntersecting && !hasFailed) loadNextPage();
+          if (entries[0] && entries[0].isIntersecting && !hasFailed) loadNextHtml(0);
         }, { rootMargin: "320px 0px", threshold: 0 });
         io.observe(lmWrap);
       }
     }
-
-    /* Zero-feed-flood native pagination: always follows Blogger SSR data:olderPageUrl */
     var initialNext = getHookNext(document);
-    if (initialNext) setupInfiniteSentinel(initialNext, null, 2, 999);
+    if (initialNext) setupHtmlInfinite(initialNext);
   }
 
   /* --- 10. Slider, Translate, Newsletter, ContactForm & Core Boot --- */
@@ -4106,24 +4270,6 @@ var dpMap=[["messenger","messenger"],["m.me","messenger"],["facebook","facebook"
         var nu = normUrl(el.getAttribute("data-post-url"));
         if (nu) { DP.shownUrls.add(nu); existingBlogNorms[nu] = true; }
       });
-    }
-
-    function buildArchiveCardHtml(p){
-      var base = baseOrigin(), cat = postLabel(p), uSafe = esc(safeUrl(p.url)), tSafe = esc(postTitle(p));
-      var cHref = esc(base + "/search/label/" + encodeURIComponent(cat));
-      return "<div class='post-card h-100 overflow-hidden position-relative' data-post-url='" + uSafe + "'>" +
-        "<div class='item-thumbnail'>" +
-          "<a class='dp-bg-light d-block ratio ratio-16x9' href='" + uSafe + "' rel='bookmark'>" + imgTag(p, "w800-h450-c", false) + "</a>" +
-          "<button type='button' class='dp-card-bm-btn' aria-label='সংরক্ষণ করুন' aria-pressed='false' data-bm-url='" + uSafe + "' data-bm-title='" + tSafe + "' data-bm-img='" + esc(postImage(p)) + "' data-bm-cat='" + esc(cat) + "'><svg aria-hidden='true' class='dp-icon'><use href='#i-bookmark'/></svg></button>" +
-        "</div>" +
-        "<div class='item-content'>" +
-          "<div class='dp-card-meta-row'>" +
-            "<span class='dp-card-meta-left'><a class='dp-card-cat-link' href='" + cHref + "' rel='tag'>" + esc(cat) + "</a>" + (p.isUpdated ? "<span class='dp-updated-pill'>হালনাগাদ</span>" : "") + "</span>" +
-            (p.date ? "<time class='dp-card-date' datetime='" + esc(p.isUpdated ? p.updatedIso : p.publishedIso) + "'>" + esc(p.date) + "</time>" : "") +
-          "</div>" +
-          "<h3 class='item-title mb-0'><a class='text-reset' href='" + uSafe + "'>" + tSafe + "</a></h3>" +
-          (p.summary ? "<p class='dp-card-excerpt'>" + esc(p.summary) + "</p>" : "") +
-        "</div></div>";
     }
 
     var leadMount = document.querySelector(".gh-editorial-lead-mount");
