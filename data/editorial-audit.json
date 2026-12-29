@@ -1,53 +1,15 @@
 {
-  "generatedAt": "2026-12-29T16:09:04.195Z",
+  "generatedAt": "2026-12-29T17:02:19.959Z",
   "totalPosts": 76,
   "counts": {
-    "missingSources": 3,
+    "missingSources": 0,
     "missingEventStart": 24,
     "missingMonthDay": 44,
     "missingKeyFacts": 76,
-    "badLabels": 3,
-    "unmappedPlaces": 8
+    "badLabels": 0,
+    "unmappedPlaces": 0
   },
-  "missingSources": [
-    {
-      "title": "হাবল টেলিস্কোপ মেরামত: চুলের চেয়ে সরু এক ভুল, মহাকাশে চশমা",
-      "url": "https://pratnalap.blogspot.com/2026/12/hubble-repair.html"
-    },
-    {
-      "title": "তারামন বিবি বীর প্রতীক: রান্নাঘর থেকে রণাঙ্গনে এক কিশোরী",
-      "url": "https://pratnalap.blogspot.com/2026/12/taramon-bibi.html"
-    },
-    {
-      "title": "বিজয়ের ছবিতে সেনাপতি ওসমানী কোথায় ছিলেন?",
-      "url": "https://pratnalap.blogspot.com/2026/12/blog-post_579.html"
-    }
-  ],
-  "badLabels": [
-    {
-      "label": "যুগ:উনবিংশ শতক",
-      "title": "লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?",
-      "url": "https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html"
-    },
-    {
-      "label": "জিম লাভেল",
-      "title": "অ্যাপোলো ৮ ও আর্থরাইজ ছবি: চাঁদে গিয়ে পৃথিবী আবিষ্কার",
-      "url": "https://pratnalap.blogspot.com/2026/12/apollo-8-earthrise-photo-history.html"
-    },
-    {
-      "label": "ফ্র্যাংক বোরম্যান",
-      "title": "অ্যাপোলো ৮ ও আর্থরাইজ ছবি: চাঁদে গিয়ে পৃথিবী আবিষ্কার",
-      "url": "https://pratnalap.blogspot.com/2026/12/apollo-8-earthrise-photo-history.html"
-    }
-  ],
-  "unmappedPlaces": [
-    "অটোয়া (ইলিনয়েস)",
-    "অরেঞ্জ (নিউ জার্সি)",
-    "কেপ কেনেডি",
-    "প্রেসিডেন্ট হাউজ",
-    "ব্লেচলি পার্ক",
-    "ভিসুভিয়াস",
-    "রমনা রেসকোর্স ময়দান",
-    "লালবাগ কেল্লা"
-  ]
+  "missingSources": [],
+  "badLabels": [],
+  "unmappedPlaces": []
 }
