@@ -145,7 +145,10 @@ const KNOWN_PLACE_COORDS = {
   'ঢাকা': [23.8103, 90.4125],
   'আরমানিটোলা': [23.7136, 90.4024],
   'রমনা রেসকোর্স': [23.7330, 90.3983],
+  'রমনা রেসকোর্স ময়দান': [23.7330, 90.3983],
+  'প্রেসিডেন্ট হাউজ': [23.7261, 90.4182],
   'লালবাগ': [23.7189, 90.3881],
+  'লালবাগ কেল্লা': [23.7189, 90.3881],
   'সোনারগাঁও': [23.6500, 90.6000],
   'পানাম নগর': [23.6552, 90.6012],
   'নরসিংদী': [23.9229, 90.7177],
@@ -186,6 +189,8 @@ const KNOWN_PLACE_COORDS = {
   'রোম': [41.9028, 12.4964],
   'ভ্যাটিকান': [41.9029, 12.4534],
   'পম্পেই': [40.7462, 14.4989],
+  'ভিসুভিয়াস': [40.8224, 14.4289],
+  'ব্লেচলি পার্ক': [51.9977, -0.7407],
   'মেসিনা': [38.1938, 15.5540],
   'রেজ্জো ক্যালাব্রিয়া': [38.1113, 15.6473],
   'সিসিলি': [37.5999, 14.0154],
@@ -203,7 +208,10 @@ const KNOWN_PLACE_COORDS = {
   // Americas
   'হার্ভার্ড': [42.3770, -71.1167],
   'অরেঞ্জ': [40.7706, -74.2326],      // Orange, NJ (U.S. Radium Corp - Radium Girls)
+  'অরেঞ্জ (নিউ জার্সি)': [40.7706, -74.2326],
   'অটোয়া': [41.3456, -88.8426],      // Ottawa, IL (Radium Dial Co - Radium Girls)
+  'অটোয়া (ইলিনয়েস)': [41.3456, -88.8426],
+  'কেপ কেনেডি': [28.5729, -80.6490],
   'মারে হিল': [40.6845, -74.4013],
   'পিটসবার্গ': [40.4406, -79.9959],
   'জনস হপকিন্স হাসপাতাল': [39.2969, -76.5924],
@@ -295,6 +303,16 @@ function extractSourcesFromHtml(html, metaSources) {
   const srcBlocks = extractBalancedBlocks(html, 'dp-sources(?:-v2)?');
   for (const blk of srcBlocks) {
     const lis = blk.match(/<li[^>]*>[\s\S]*?<\/li>/gi) || [];
+    for (const li of lis) {
+      const aMatch = li.match(/<a[^>]+href=["'](https?:\/\/[^"']+)["'][^>]*>/i);
+      add(stripHtml(li), aMatch ? aMatch[1] : '', 'secondary');
+    }
+  }
+  // Also extract references from <h2/h3>সূত্র / তথ্যসূত্র</h2/h3> followed by <ol>/<ul> (early Pratnalap posts)
+  const headingListRe = /<h[23][^>]*>[\s\S]*?(?:তথ্যসূত্র|সূত্র|রেফারেন্স)[\s\S]*?<\/h[23]>\s*<(?:ol|ul)\b[^>]*>([\s\S]*?)<\/(?:ol|ul)>/gi;
+  let hm;
+  while ((hm = headingListRe.exec(String(html || ''))) !== null) {
+    const lis = hm[1].match(/<li[^>]*>[\s\S]*?<\/li>/gi) || [];
     for (const li of lis) {
       const aMatch = li.match(/<a[^>]+href=["'](https?:\/\/[^"']+)["'][^>]*>/i);
       add(stripHtml(li), aMatch ? aMatch[1] : '', 'secondary');
@@ -633,6 +651,7 @@ function buildLlmsTxt(posts) {
     `- [তথ্যসূত্র ও আর্কাইভ](${BLOG_ORIGIN}/p/sources.html): প্রাথমিক ও মাধ্যমিক রেফারেন্স গ্রন্থপঞ্জি`,
     `- [ঐতিহাসিক পাঠক্রম](${BLOG_ORIGIN}/p/paths.html): বিষয়ভিত্তিক ধারাবাহিক পাঠতালিকা`,
     `- [ঐতিহাসিক উক্তি সংগ্রহ](${BLOG_ORIGIN}/p/quotes.html): প্রামাণ্য উক্তি ও মূল প্রবন্ধের সূত্র`,
+    `- [ইতিহাসের এই দিনে](${BLOG_ORIGIN}/p/on-this-day_0633465850.html): তারিখ ও মাসভিত্তিক ঐতিহাসিক ঘটনাপঞ্জি`,
     `- [সাম্প্রতিক হালনাগাদ](${BLOG_ORIGIN}/p/updates.html): নতুন প্রকাশিত ও পরিমার্জিত নিবন্ধের তালিকা`,
     `- [ইতিহাস কুইজ](${BLOG_ORIGIN}/p/quiz.html): ব্যাখ্যা ও সূত্রসহ ইন্টারেক্টিভ ইতিহাস কুইজ`,
     `- [সম্পূর্ণ সাইটম্যাপ](${BLOG_ORIGIN}/p/sitemap.html): সকল ${posts.length}টি নিবন্ধ ও বিভাগের পূর্ণাঙ্গ সূচি`,
