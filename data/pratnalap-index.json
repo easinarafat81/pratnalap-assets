@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "generatedAt": "2026-12-28T19:35:51.562Z",
+  "generatedAt": "2026-12-29T01:50:13.465Z",
   "posts": [
     {
       "title": "ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?",
@@ -8,15 +8,18 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
-        "জন ভন নিউম্যান"
+        "জন ভন নিউম্যান",
+        ":জন ভন নিউম্যান"
       ],
       "places": [
         {
           "name": "বুদাপেস্ট",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -29,27 +32,83 @@
       "sources": [
         {
           "title": "First Draft of a Report on the EDVAC (1945)",
+          "url": "",
           "type": "archive"
         },
         {
           "title": "Alan Turing, On Computable Numbers (1936)",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "Theory of Games and Economic Behavior (1944)",
+          "url": "",
           "type": "book"
         },
         {
           "title": "Encyclopaedia Britannica: John von Neumann",
+          "url": "",
           "type": "web"
         },
         {
           "title": "IEEE Computer Pioneers: John von Neumann",
+          "url": "",
           "type": "official"
         },
         {
           "title": "John Backus, Turing Award Lecture (1977)",
+          "url": "",
           "type": "paper"
+        },
+        {
+          "title": "জন ভন নিউম্যান, First Draft of a Report on the EDVAC (মুর স্কুল, পেনসিলভানিয়া বিশ্ববিদ্যালয়, ৩০ জুন ১৯৪৫) — সংরক্ষিত প্রতিলিপি ও উইলিয়াম অ্যাসপ্রের ভূমিকাসহ পুনর্মুদ্রণ, Charles Babbage Institute।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "অ্যালান টুরিং, “On Computable Numbers, with an Application to the Entscheidungsproblem”, Proceedings of the London Mathematical Society (১৯৩৬–৩৭)।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "জন ভন নিউম্যান ও অস্কার মর্গেনস্টার্ন, Theory of Games and Economic Behavior (Princeton University Press, ১৯৪৪); মিনিম্যাক্স উপপাদ্যের মূল গবেষণাপত্র ১৯২৮।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, “John von Neumann”, britannica.com",
+          "url": "https://www.britannica.com/biography/John-von-Neumann",
+          "type": "secondary"
+        },
+        {
+          "title": "IEEE Computer Society, Computer Pioneers: “John Louis Von Neumann”, history.computer.org",
+          "url": "http://history.computer.org/pioneers/von-neumann.html",
+          "type": "secondary"
+        },
+        {
+          "title": "জন ব্যাকাস, “Can Programming Be Liberated from the von Neumann Style?”, ১৯৭৭ সালের ACM টুরিং অ্যাওয়ার্ড বক্তৃতা (প্রকাশ ১৯৭৮) — বটলনেক ধারণার সূত্র।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Los Alamos National Laboratory-র ইতিহাস-নথি — ইমপ্লোশন ও বিস্ফোরক লেন্সের বিবরণ।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Institute for Advanced Study, “Electronic Computer Project” — জুলিয়ান বিগেলো প্রধান প্রকৌশলী, ias.edu",
+          "url": "https://www.ias.edu/electronic-computer-project",
+          "type": "secondary"
+        },
+        {
+          "title": "Computer History Museum, Timeline: “Software & Languages” — হপারের A-0 (১৯৫২) ও Fortran (১৯৫৭), computerhistory.org",
+          "url": "https://www.computerhistory.org/timeline/software-languages/",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: Los Alamos National Laboratory ও U.S. Army (Wikimedia Commons); আর্কিটেকচারের নকশা Chris-martin ও Aeroid, CC BY-SA 3.0।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -69,18 +128,22 @@
       "labels": [
         "ইতিহাসের অজানা অধ্যায়"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [],
       "places": [
         {
           "name": "মেসিনা",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         },
         {
           "name": "রেজ্জো ক্যালাব্রিয়া",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -93,19 +156,73 @@
       "sources": [
         {
           "title": "The earthquake and tsunami in Messina and Reggio Calabria, Dipartimento della Protezione Civile",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Pino et al., The 28 December 1908 Messina Straits earthquake (Mw 7.1), Seismological Research Letters 2009",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "Billi et al., On the cause of the 1908 Messina tsunami, Geophysical Research Letters 35:L06301, 2008",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "Messina earthquake and tsunami of 1908, Encyclopaedia Britannica",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "Dipartimento della Protezione Civile (ইতালি), The earthquake and tsunami in Messina and Reggio Calabria (মাত্রা ৭.১, প্রায় ৮০ হাজার মৃত, ১৯০৯ সালের প্রথম রাজকীয় ডিক্রি)। সূত্র খুলুন",
+          "url": "https://servizio-nazionale.protezionecivile.gov.it/en/pagina-base/earthquake-and-tsunami-messina-and-reggio-calabria/",
+          "type": "secondary"
+        },
+        {
+          "title": "Pino, N. A. ও অন্যান্য, The 28 December 1908, Messina Straits earthquake (Mw 7.1): A great earthquake through a century of seismology , Seismological Research Letters, ২০০৯ (মৃতের হিসাব ৬০ হাজার থেকে ১ লাখের বেশি, Guidoboni-দের ৮০ হাজারের হিসাব)। সূত্র খুলুন",
+          "url": "https://b5d7ac.staticwbm.com/20220603194829/http://www.earth-prints.org/bitstream/2122/5235/2/1908_Pino%20et%20al%20revised.pdf",
+          "type": "secondary"
+        },
+        {
+          "title": "INGV, Centro Allerta Tsunami, Tsu-Memo: 112 years ago, the tsunami of Reggio Calabria and Messina (পেল্লারোতে ১৩ মিটার, মেসিনায় ৩ মিটার, সুনামিতে মৃত্যুর হিসাব)। সূত্র খুলুন",
+          "url": "https://cat.ingv.it/en/media-and-documents/news-en/227-tsu-memo-112-years-ago-the-tsunami-of-reggio-calabria-and-messina",
+          "type": "secondary"
+        },
+        {
+          "title": "Nostro, C. ও অন্যান্য (INGV), The Calabria–Messina earthquake of December 28, 1908: remember to reduce the risk , EGU ২০০৯ (মেসিনায় প্রায় ৬০ হাজার, রেজ্জোতে ১২ হাজার মৃত্যু)। সূত্র খুলুন",
+          "url": "https://meetingorganizer.copernicus.org/EGU2009/EGU2009-13349.pdf",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, Messina earthquake and tsunami of 1908 (৮০ হাজারের বেশি মৃত্যু, প্রায় ১৩ মিটার ঢেউ, পুরনো রিখটার হিসাব ৭.৫)। সূত্র খুলুন",
+          "url": "https://www.britannica.com/event/Messina-earthquake-and-tsunami-of-1908",
+          "type": "secondary"
+        },
+        {
+          "title": "Billi, A. ও অন্যান্য, On the cause of the 1908 Messina tsunami, Southern Italy , Geophysical Research Letters, ৩৫, L06301, ২০০৮ (পানির নিচের ভূমিধসের প্রস্তাব)। সূত্র খুলুন",
+          "url": "https://www.researchgate.net/publication/248815725_On_cause_of_the_1908_Messina_tsunami_Southern_Italy_Geophys_Res_Lett_35L06301",
+          "type": "secondary"
+        },
+        {
+          "title": "Favalli, M. ও অন্যান্য, Seismic and landslide source of the 1908 Straits of Messina tsunami , Geophysical Research Letters, ৩৬, L16304, ২০০৯ (ভূমিকম্প ও ছোট ধসের মিলিত ব্যাখ্যা)। সূত্র খুলুন",
+          "url": "https://www.academia.edu/12441302/Seismic_and_landslide_source_of_the_1908_Straits_of_Messina_tsunami_Sicily_Italy_",
+          "type": "secondary"
+        },
+        {
+          "title": "Fajfar, P., Analysis in Seismic Provisions for Buildings: Past, Present and Future , ২০১৭ (১৯০৯ সালের প্রকৌশল কমিটির ১/১২ ও ১/৮ হিসাব, প্রথম ভূমিকম্প-নকশা বিধি)। সূত্র খুলুন",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-319-75741-4_1",
+          "type": "secondary"
+        },
+        {
+          "title": "Meschis, M. ও অন্যান্য, Slip on a mapped normal fault for the 28th December 1908 Messina earthquake (Mw 7.1) in Italy , Scientific Reports, ২০১৯ (মেসিনা-তাওরমিনা চ্যুতির প্রস্তাব)। সূত্র খুলুন",
+          "url": "https://doi.org/10.1038/s41598-019-42915-2",
+          "type": "secondary"
+        },
+        {
+          "title": "Farinella, D. ও Saitta, P., The Endless Reconstruction and Modern Disasters: Messina, 1908–2018 , Palgrave Macmillan, ২০১৯ (ব্যারাক-পাড়া ও দীর্ঘ পুনর্গঠন)। সূত্র খুলুন",
+          "url": "https://doi.org/10.1007/978-3-030-19361-4",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -125,10 +242,12 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "ঊনবিংশ শতক",
       "people": [
         "অগুস্ত লুমিয়ের",
-        "লুই লুমিয়ের"
+        "লুই লুমিয়ের",
+        ":অগুস্ত লুমিয়ের",
+        ":লুই লুমিয়ের"
       ],
       "places": [],
       "series": null,
@@ -141,23 +260,83 @@
       "sources": [
         {
           "title": "Institut Lumière, history of the first paying screening, 28 December 1895",
+          "url": "",
           "type": "official"
         },
         {
           "title": "National Science and Media Museum, The Lumière brothers: pioneers of cinema and photography",
+          "url": "",
           "type": "official"
         },
         {
           "title": "BFI Sight and Sound, In the beginning: cinema's murky origin story",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Martin Loiperdinger, Lumière's Arrival of the Train: Cinema's Founding Myth",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "Banglapedia, চলচ্চিত্র পূর্ণদৈর্ঘ্য",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "Institut Lumière, লুমিয়েরদের ইতিহাস ও ২৮ ডিসেম্বর ১৮৯৫-এর প্রথম টিকিটের শো — দশ ছবি ও তেত্রিশ দর্শকের বিবরণ।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "National Science and Media Museum, “The Lumière brothers: pioneers of cinema and photography” — পেটেন্টের তারিখ, ২২ মার্চের প্রদর্শনী, ল্যাথামদের আগের টিকিটের শো, scienceandmediamuseum.org.uk",
+          "url": "https://blog.scienceandmediamuseum.org.uk/the-lumiere-brothers-pioneers-of-cinema-and-colour-photography/",
+          "type": "secondary"
+        },
+        {
+          "title": "BFI Sight and Sound, “In the beginning: cinema's murky origin story” — কাইনেটোস্কোপ থেকে সিনেমাটোগ্রাফের পথ ও কৃতিত্বের বিতর্ক, bfi.org.uk",
+          "url": "https://www.bfi.org.uk/sight-and-sound/features/origins-cinema-early-inventors-pioneers",
+          "type": "secondary"
+        },
+        {
+          "title": "Martin Loiperdinger, “Lumière's Arrival of the Train: Cinema's Founding Myth” — ট্রেনের ছবি ও দর্শক-আতঙ্কের গল্পের প্রমাণ যাচাই; Atlas Obscura-র সাক্ষাৎকারসহ, atlasobscura.com",
+          "url": "http://www.atlasobscura.com/articles/did-a-silent-film-about-a-train-really-cause-audiences-to-stampede",
+          "type": "secondary"
+        },
+        {
+          "title": "La Cinémathèque française, “Georges Méliès, Magic and Cinema” — যন্ত্র কিনতে চাওয়া ও প্রত্যাখ্যানের বিবরণ, artsandculture.google.com",
+          "url": "https://artsandculture.google.com/story/AwURw-D7QTN0Kg",
+          "type": "secondary"
+        },
+        {
+          "title": "বাংলাপিডিয়া, “চলচ্চিত্র, পূর্ণদৈর্ঘ্য” — ঢাকায় প্রথম বায়োস্কোপ (১৭ এপ্রিল ১৮৯৮), টিকিটের দাম, হীরালাল সেন ও পিকচার হাউজ, bn.banglapedia.org",
+          "url": "https://bn.banglapedia.org/index.php/চলচ্চিত্র,_পূর্ণদৈর্ঘ্য",
+          "type": "secondary"
+        },
+        {
+          "title": "Premendra Mazumder, “Cinema in Bangladesh”, E-CineIndia (২০২৪) — ঢাকা প্রকাশ পত্রিকার ২৪ এপ্রিল ১৮৯৮-এর খবর ও মুম্বাইয়ে ৭ জুলাই ১৮৯৬-এর প্রদর্শনী।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Who's Who of Victorian Cinema — শার্ল মোয়াসোঁর প্রথম যন্ত্র, জুল কার্পঁতিয়ের উৎপাদন ও আলেক্সান্দ্র প্রোমিওর গন্ডোলা-শট, victorian-cinema.net",
+          "url": "https://www.victorian-cinema.net/moisson",
+          "type": "secondary"
+        },
+        {
+          "title": "BFI, “All about… nitrate film” — নাইট্রেট ফিল্মের দাহ্যতা ও ১৮৯৭ সালের প্যারিস অগ্নিকাণ্ড, bfi.org.uk",
+          "url": "https://www.bfi.org.uk/features/all-about-nitrate-film",
+          "type": "secondary"
+        },
+        {
+          "title": "Presses universitaires de Rennes, Musiques et images au cinéma — ১৮৯৬ সালের বিজ্ঞাপনে পিয়ানোবাদক এমিল মারাভালের নাম ও প্রথম রাতের সঙ্গীত নিয়ে অনিশ্চয়তা, books.openedition.org",
+          "url": "https://books.openedition.org/pur/270033",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: সিনেমাটোগ্রাফের বিজ্ঞাপন-পোস্টার (১৮৯৫), সিনেমাটোগ্রাফ যন্ত্র, লুমিয়ের ভাইদের প্রতিকৃতি ও লা সিওতা স্টেশনে ট্রেনের ছবির স্থিরচিত্র — সব পাবলিক ডোমেইন, Wikimedia Commons।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -177,9 +356,10 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "ষোড়শ–অষ্টাদশ শতক",
       "people": [
-        "ইয়োহানেস কেপলার"
+        "ইয়োহানেস কেপলার",
+        ":ইয়োহানেস কেপলার"
       ],
       "places": [],
       "series": null,
@@ -192,31 +372,93 @@
       "sources": [
         {
           "title": "Astronomia Nova (1609), chapter 19",
+          "url": "",
           "type": "book"
         },
         {
           "title": "Harmonices Mundi (1619), Book V",
+          "url": "",
           "type": "book"
         },
         {
           "title": "NASA Science: Orbits and Kepler's Laws",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Encyclopaedia Britannica: Johannes Kepler",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Ulinka Rublack, The Astronomer and the Witch (2015)",
+          "url": "",
           "type": "book"
         },
         {
           "title": "Rice University Galileo Project: Johannes Kepler",
+          "url": "",
           "type": "web"
         },
         {
           "title": "NASA Space Place: What Causes the Seasons?",
+          "url": "",
           "type": "official"
+        },
+        {
+          "title": "ইয়োহানেস কেপলার, Astronomia Nova (১৬০৯), বিশেষ করে ১৯ নম্বর অধ্যায়ে আট আর্ক-মিনিটের হিসাব ও উদ্ধৃতি। ইংরেজি অনুবাদ: William H. Donahue, New Astronomy (Cambridge University Press, ১৯৯২)।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "ইয়োহানেস কেপলার, Harmonices Mundi (১৬১৯), পঞ্চম বইয়ে তৃতীয় সূত্র ও ৮ মার্চ এবং ১৫ মে ১৬১৮ তারিখের নিজের বিবরণ।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "NASA Science, “Orbits and Kepler's Laws”, science.nasa.gov",
+          "url": "https://science.nasa.gov/resource/orbits-and-keplers-laws/",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, “Johannes Kepler” (Robert S. Westman), britannica.com",
+          "url": "https://www.britannica.com/biography/Johannes-Kepler",
+          "type": "secondary"
+        },
+        {
+          "title": "Ulinka Rublack, The Astronomer and the Witch: Johannes Kepler's Fight for His Mother (Oxford University Press, ২০১৫) — মামলার নথিভিত্তিক গবেষণা।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Kepler-Gesellschaft, “400 years of 3rd Kepler's law” — ১৫ মে ১৬১৮ ও Harmonices Mundi (১৬১৯) প্রকাশের বিবরণ, kepler-gesellschaft.de",
+          "url": "https://www.kepler-gesellschaft.de/index.php/en/review/65-400-years-of-3rd-keplers-law",
+          "type": "secondary"
+        },
+        {
+          "title": "Rice University, The Galileo Project, “Johannes Kepler” — গ্রাৎস ত্যাগ, লিনৎস ও ত্রিশ বছরের যুদ্ধের প্রেক্ষাপট, galileo.rice.edu",
+          "url": "http://galileo.rice.edu/sci/kepler.html",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, “Uraniborg” — ভেন দ্বীপ তখন ডেনমার্কের অধীনে, britannica.com",
+          "url": "https://www.britannica.com/topic/Uraniborg",
+          "type": "secondary"
+        },
+        {
+          "title": "NASA Space Place, “What Causes the Seasons?” — ঋতু ও পৃথিবীর অক্ষের হেলানো, spaceplace.nasa.gov",
+          "url": "https://spaceplace.nasa.gov/seasons/en",
+          "type": "secondary"
+        },
+        {
+          "title": "OpenStax, Astronomy , “Tests of General Relativity” — বুধের অনুসূরের বাড়তি ৪৩ আর্ক-সেকেন্ড, phys.libretexts.org",
+          "url": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/24%3A_Black_Holes_and_Curved_Spacetime/24.04%3A_Tests_of_General_Relativity",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: Wikimedia Commons, পাবলিক ডোমেইন — কেপলার ও টাইকো ব্রাহের প্রতিকৃতি, Mysterium Cosmographicum -এর মডেল, Astronomia Nova -র মঙ্গলের নকশা।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -236,10 +478,12 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "ঊনবিংশ শতক",
       "people": [
         "চার্লস ডারউইন",
-        "রবার্ট ফিটজরয়"
+        "রবার্ট ফিটজরয়",
+        ":চার্লস ডারউইন",
+        ":রবার্ট ফিটজরয়"
       ],
       "places": [],
       "series": null,
@@ -252,19 +496,68 @@
       "sources": [
         {
           "title": "Darwin Correspondence Project, University of Cambridge",
+          "url": "",
           "type": "archive"
         },
         {
           "title": "The Autobiography of Charles Darwin",
+          "url": "",
           "type": "book"
         },
         {
           "title": "Journal and Remarks / Journal of Researches (1839), later The Voyage of the Beagle",
+          "url": "",
           "type": "book"
         },
         {
           "title": "Encyclopaedia Britannica, Charles Darwin",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "Darwin Correspondence Project, University of Cambridge — হেনস্লোর চিঠি (২৪ আগস্ট ১৮৩১), ডারউইনের জবাব (৩০ আগস্ট ১৮৩১), বাবার আপত্তি ও মামা জোসায়া ওয়েজউডের জবাব (৩১ আগস্ট ১৮৩১): darwinproject.ac.uk",
+          "url": "https://www.darwinproject.ac.uk/sites/default/files/learning_resources/Offer of a Lifetime Activity 3.pdf",
+          "type": "secondary"
+        },
+        {
+          "title": "চার্লস ডারউইন, The Autobiography of Charles Darwin (মৃত্যুর পর প্রকাশিত, ১৮৮৭) — বাবার আপত্তি, মামার হস্তক্ষেপ ও নাকের আকৃতি নিয়ে ফিটজরয়ের সন্দেহের বর্ণনা।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "চার্লস ডারউইন, Journal and Remarks (১৮৩৯; একই বছর Journal of Researches , ১৯০৫ সাল থেকে The Voyage of the Beagle নামে পরিচিত) — ২৭ ডিসেম্বর ১৮৩১ যাত্রা শুরুর নিজের বর্ণনা। Darwin Online, darwin-online.org.uk।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, “Charles Darwin” নিবন্ধ — বিগল যাত্রা, ফিটজরয়ের সঙ্গী হিসেবে ডারউইন, লায়েলের বই ও ১৮৫৯ সালের Origin: britannica.com",
+          "url": "https://www.britannica.com/biography/Charles-Darwin",
+          "type": "secondary"
+        },
+        {
+          "title": "Smithsonian Magazine, “On This Day in 1831, Charles Darwin Embarked on a Journey…” — হেনস্লোর চিঠি ও গ্যালাপাগোস পৌঁছানোর তারিখ: smithsonianmag.com",
+          "url": "https://www.smithsonianmag.com/smart-news/on-this-day-in-1831-charles-darwin-embarked-on-a-journey-that-led-to-his-groundbreaking-theory-of-evolution-by-natural-selection-180985740/",
+          "type": "secondary"
+        },
+        {
+          "title": "Royal Museums Greenwich, “Charles Darwin: one of Britain's most celebrated naturalists” — বেতন ছাড়া প্রকৃতিবিদ হিসেবে যাত্রা ও পথের বিবরণ: rmg.co.uk",
+          "url": "https://www.rmg.co.uk/stories/ocean/charles-darwin-one-britains-most-celebrated-naturalists",
+          "type": "secondary"
+        },
+        {
+          "title": "Darwin Correspondence Project — ফিটজরয়, সিমস কভিংটন ও জেনিনস-হেনস্লোর প্রস্তাব ফেরানোর বিবরণ: darwinproject.ac.uk; University of Cambridge, লিওনার্ড জেনিনসের নোটবুক নিয়ে প্রতিবেদন: cam.ac.uk।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Royal Museums Greenwich — কনরাড মার্টেনসের বিগল-জলরঙ ও ১৮৩৩–১৮৩৪ সালে তাঁর জাহাজে থাকার বিবরণ: rmg.co.uk।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: কনরাড মার্টেনসের বিগলের ছবি, জন গুল্ডের ফিঞ্চের ছবি ও ডারউইনের প্রতিকৃতি — Wikimedia Commons, পাবলিক ডোমেইন।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -288,9 +581,10 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "ঊনবিংশ শতক",
       "people": [
-        "লুই পাস্তুর"
+        "লুই পাস্তুর",
+        ":লুই পাস্তুর"
       ],
       "places": [],
       "series": null,
@@ -303,19 +597,78 @@
       "sources": [
         {
           "title": "Pasteur, Méthode pour prévenir la rage après morsure, Comptes rendus, 26 October 1885",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "Institut Pasteur, The history of the first rabies vaccination in 1885",
+          "url": "",
           "type": "official"
         },
         {
           "title": "PNAS, Inner Workings: 1885, the first rabies vaccination in humans",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "Encyclopaedia Britannica, Louis Pasteur",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "লুই পাস্তুর, “Méthode pour prévenir la rage après morsure”, Comptes rendus de l'Académie des Sciences , ২৬ অক্টোবর ১৮৮৫-এর অধিবেশন — জোসেফ মেইস্টারের ঘটনা ও পদ্ধতির মূল প্রতিবেদন।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Institut Pasteur, “The history of the first rabies vaccination in 1885” ও “The final years 1877–1887”, pasteur.fr",
+          "url": "https://www.pasteur.fr/en/taxonomy/term/115/history-first-rabies-vaccination-1885",
+          "type": "secondary"
+        },
+        {
+          "title": "“Inner Workings: 1885, the first rabies vaccination in humans”, Proceedings of the National Academy of Sciences (২০১৪) — পাস্তুরের হাতে-লেখা ডোজের টেবিলসহ, pmc.ncbi.nlm.nih.gov",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4151773/",
+          "type": "secondary"
+        },
+        {
+          "title": "“Four Thousand Years of Concepts Relating to Rabies in Animals and Humans, Its Prevention and Its Cure”, Tropical Medicine and Infectious Disease (২০১৭) — আগের দুই রোগী ও জুপিয়ের বিবরণসহ, pmc.ncbi.nlm.nih.gov",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6082082/",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, “Louis Pasteur”, britannica.com",
+          "url": "https://www.britannica.com/biography/Louis-Pasteur",
+          "type": "secondary"
+        },
+        {
+          "title": "Institut Pasteur, “Rabies: symptoms, treatment, prevention” — আজকের মৃত্যুসংখ্যা ও কামড়-পরবর্তী চিকিৎসা, pasteur.fr",
+          "url": "https://www.pasteur.fr/en/your-health/understanding-diseases/diseases-z/rabies",
+          "type": "secondary"
+        },
+        {
+          "title": "Héloïse Dufour ও Sean B. Carroll, “Great myths”, Nature ৫০২ (৩ অক্টোবর ২০১৩) — মেইস্টারের মৃত্যু নিয়ে প্রচলিত গল্পের যাচাই।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Gerald L. Geison, The Private Science of Louis Pasteur (Princeton University Press, ১৯৯৫) — গবেষণা-নোটবুকের ভিত্তিতে পঞ্চাশ কুকুরের দাবি ও আগের দুই রোগীর যাচাই।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "বিশ্ব স্বাস্থ্য সংস্থা (WHO), জলাতঙ্কের বৈশ্বিক বোঝা — বছরে প্রায় ৫৯,০০০ মৃত্যুর অনুমান, who.int",
+          "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/rabies/epidemiology-and-burden",
+          "type": "secondary"
+        },
+        {
+          "title": "বাংলাদেশে সরকারি হাসপাতালে বিনামূল্যে কামড়-পরবর্তী টিকা: জাতীয় নির্দেশিকা (স্বাস্থ্য মন্ত্রণালয়, ২০২১) ও PLOS Global Public Health (২০২৩), journals.plos.org",
+          "url": "https://journals.plos.org/globalpublichealth/article?id=10.1371/journal.pgph.0002506",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: আলবার্ট এডেলফেল্টের পাস্তুর-চিত্রকর্ম (১৮৮৫), জোসেফ মেইস্টারের ছবি (১৮৮৫) ও ‘La vaccination de la rage’ ফলক — সব পাবলিক ডোমেইন, Wikimedia Commons।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -335,15 +688,18 @@
       "labels": [
         "ইতিহাসের অজানা অধ্যায়"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
-        "মিখাইল গর্বাচেভ"
+        "মিখাইল গর্বাচেভ",
+        ":মিখাইল গর্বাচেভ"
       ],
       "places": [
         {
           "name": "ক্রেমলিন",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -356,19 +712,83 @@
       "sources": [
         {
           "title": "Agreement on the Establishment of the Commonwealth of Independent States, 8 December 1991",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Alma-Ata Declaration, 21 December 1991",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Declaration No. 142-N of the Council of Republics, 26 December 1991",
+          "url": "",
           "type": "official"
         },
         {
           "title": "UN document A/46/771",
+          "url": "",
           "type": "official"
+        },
+        {
+          "title": "স্বাধীন রাষ্ট্রসমূহের কমনওয়েলথ প্রতিষ্ঠার চুক্তি, মিনস্ক, ৮ ডিসেম্বর ১৯৯১, CIS নির্বাহী কমিটির পাঠ। eccis.org",
+          "url": "https://eccis.org/en/page/176",
+          "type": "secondary"
+        },
+        {
+          "title": "আলমা-আতা ঘোষণা, ২১ ডিসেম্বর ১৯৯১, CIS নির্বাহী কমিটির পাঠ। eccis.org",
+          "url": "https://eccis.org/en/page/178",
+          "type": "secondary"
+        },
+        {
+          "title": "জাতিসংঘের নথি A/46/771, ১৩ ডিসেম্বর ১৯৯১, বেলোভেজা দলিলের ইংরেজি পাঠসহ। documents.un.org",
+          "url": "https://documents.un.org/doc/UNDOC/GEN/N91/491/00/PDF/N9149100.PDF",
+          "type": "secondary"
+        },
+        {
+          "title": "সুপ্রিম সোভিয়েতের প্রজাতন্ত্র-পরিষদের ঘোষণা নং ১৪২-N, ২৬ ডিসেম্বর ১৯৯১, পাঠের বিবরণ। consultant.ru",
+          "url": "https://www.consultant.ru/law/podborki/deklaraciya_o_prekraschenii_suschestvovaniya_sssr/",
+          "type": "secondary"
+        },
+        {
+          "title": "জাতিসংঘ গ্রন্থাগার, ২৪ ডিসেম্বর ১৯৯১-এর চিঠি ও রাশিয়ার সদস্যপদ চালিয়ে যাওয়ার বিবরণ। ask.un.org",
+          "url": "https://ask.un.org/faq/378083",
+          "type": "secondary"
+        },
+        {
+          "title": "ব্রিটানিকা, সোভিয়েত ইউনিয়নের পতন, গর্বাচেভের পদত্যাগ ও পতাকা নামানোর সময়সহ। britannica.com",
+          "url": "https://www.britannica.com/event/the-collapse-of-the-Soviet-Union/The-rise-of-Yeltsin-and-the-foundation-of-post-Soviet-Russia",
+          "type": "secondary"
+        },
+        {
+          "title": "ইন্টারফ্যাক্স, ক্রেমলিনে সোভিয়েত পতাকা নামানোর সময় নিয়ে প্রতিবেদন, ২৫ ডিসেম্বর ২০২১। interfax.com",
+          "url": "https://interfax.com/newsroom/top-stories/73450/",
+          "type": "secondary"
+        },
+        {
+          "title": "উকরিনফর্ম, ১ ডিসেম্বর ১৯৯১-এর ইউক্রেন গণভোটের ফল, ৯০.৩২ শতাংশ সমর্থন। ukrinform.net",
+          "url": "https://www.ukrinform.net/rubric-society/4190284-ukraine-marks-35th-anniversary-of-independence-referendum.html",
+          "type": "secondary"
+        },
+        {
+          "title": "মিশিগান স্টেট ইউনিভার্সিটি, Seventeen Moments in Soviet History: ১৭ মার্চ ১৯৯১-এর গণভোট, ছয় প্রজাতন্ত্রের বয়কট ও ফল। soviethistory.msu.edu",
+          "url": "https://soviethistory.msu.edu/1991/march-referendum/",
+          "type": "secondary"
+        },
+        {
+          "title": "কাজাখস্তানের রাষ্ট্রীয় স্বাধীনতা বিষয়ক সাংবিধানিক আইন, ১৬ ডিসেম্বর ১৯৯১; শেষ প্রজাতন্ত্র হিসেবে স্বাধীনতা ঘোষণার বিবরণ। en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/On_the_State_Independence_of_the_Republic_of_Kazakhstan",
+          "type": "secondary"
+        },
+        {
+          "title": "TASS, বেলোভেজা চুক্তির ছয় সইকারী ও তাঁদের পদবির বিবরণ। tass.news",
+          "url": "https://tass.news/en/who-signed-the-belovezha-agreement/",
+          "type": "secondary"
+        },
+        {
+          "title": "GlobalSecurity, জর্জিয়ার সংঘাত: ৯ এপ্রিল ১৯৮৯ তিবিলিসি ও দক্ষিণ ওসেটিয়া যুদ্ধের বিবরণ। globalsecurity.org",
+          "url": "https://www.globalsecurity.org/military/world/georgia/conflicts.htm",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -388,13 +808,15 @@
       "labels": [
         "অজানা বাংলাদেশ"
       ],
-      "era": null,
+      "era": "একবিংশ শতক",
       "people": [],
       "places": [
         {
           "name": "বঙ্গোপসাগর",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -407,19 +829,78 @@
       "sources": [
         {
           "title": "Indian Ocean Tsunami 2004, UNESCO-IOC ITIC",
+          "url": "",
           "type": "official"
         },
         {
           "title": "On the weak impact of the 26 December Indian Ocean tsunami on the Bangladesh coast, NHESS 2007",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "Shallow sea floor saved Bangladesh, The Daily Star, 31 Dec 2004",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Kim & Son, Lagrangian-like Volume Tracking Paradigm for Nearshore Tsunamis, Scientific Reports 8:14183, 2018",
+          "url": "",
           "type": "paper"
+        },
+        {
+          "title": "UNESCO-IOC, International Tsunami Information Center, Indian Ocean Tsunami 2004 (দশ বছর পূর্তির হিসাব: মাত্রা, মৃত বা নিখোঁজের দেশভিত্তিক সংখ্যা, IOTWS-এর ধাপ)। সূত্র খুলুন",
+          "url": "https://legacy.itic.ioc-unesco.org/legacy.itic.ioc-unesco.org/index50c4.html?Itemid=1373&amp;id=1136&amp;option=com_content&amp;view=category",
+          "type": "secondary"
+        },
+        {
+          "title": "Ioualalen, M. ও অন্যান্য, On the weak impact of the 26 December Indian Ocean tsunami on the Bangladesh coast , Natural Hazards and Earth System Sciences, ৭, ১৪১–১৪৭, ২০০৭ (মহীসোপানের ডিফোকাসিং ও গিরিখাতের ভূমিকা)। সূত্র খুলুন",
+          "url": "https://nhess.copernicus.org/articles/7/141/2007/",
+          "type": "secondary"
+        },
+        {
+          "title": "Kim, D.-H. ও Son, S., Lagrangian-like Volume Tracking Paradigm for Mass, Momentum and Energy of Nearshore Tsunamis and Damping Mechanism , Scientific Reports, ৮, ১৪১৮৩, ২০১৮, DOI: 10.1038/s41598-018-32439-6 (মৃদু ঢালের মহীসোপান ধাক্কা কমায়, গিরিখাতের দিকে ঢাল",
+          "url": "https://doi.org/10.1038/s41598-018-32439-6",
+          "type": "secondary"
+        },
+        {
+          "title": "UNESCO-IOC, Operational Users Guide for the Pacific Tsunami Warning and Mitigation System , IOC Technical Series 87, ২০০৯ (PTWC চালু ১৯৪৯; ICG/PTWS প্রতিষ্ঠা ১৯৬৫)। সূত্র খুলুন",
+          "url": "https://www.unisdr.org/files/9505_180097e.pdf",
+          "type": "secondary"
+        },
+        {
+          "title": "UNESCO, Indian Ocean Tsunami Warning and Mitigation System functioning autonomously , ২০১৩ (RTSP তিন দেশ ১২ অক্টোবর ২০১১ থেকে প্রধান উৎস; অন্তর্বর্তী সেবা ৩১ মার্চ ২০১৩ পর্যন্ত)। সূত্র খুলুন",
+          "url": "https://www.unesco.org/en/articles/indian-ocean-tsunami-warning-and-mitigation-system-functioning-autonomously",
+          "type": "secondary"
+        },
+        {
+          "title": "PreventionWeb, Hazard: Tsunami (আচেহতে প্রায় ১৫ মিনিটে ঢেউ ও ৩০ মিটার পর্যন্ত উচ্চতা; শ্রীলঙ্কা, ভারত ও থাইল্যান্ডে প্রায় দুই ঘণ্টায় পৌঁছানো)। সূত্র খুলুন",
+          "url": "https://www.preventionweb.net/knowledge-base/hazards/tsunami?page=229",
+          "type": "secondary"
+        },
+        {
+          "title": "Dasgupta, S. ও অন্যান্য, Quantifying the protective capacity of mangroves from storm surges in coastal Bangladesh , PLoS ONE, ১৪(৩), e0214079, ২০১৯ (ম্যানগ্রোভ জলোচ্ছ্বাসের গতি কমালেও উচ্চতা কমে সামান্য; সুনামির ক্ষেত্রে সুরক্ষা নিয়ে সংশয়)। সূত্র খুলুন",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6428389/",
+          "type": "secondary"
+        },
+        {
+          "title": "Shallow sea floor saved Bangladesh , The Daily Star, ৩১ ডিসেম্বর ২০০৪ (বাংলাদেশ ভূতাত্ত্বিক জরিপ অধিদপ্তরের মীর ফজলুল করিমের বরাতে মহীসোপানের প্রাথমিক দাবি)। সূত্র খুলুন",
+          "url": "https://www.thedailystar.net/2004/12/31/d41231011010.html",
+          "type": "secondary"
+        },
+        {
+          "title": "UNESCO, Ten years after the 2004 tsunami, the Indian Ocean is better prepared to avert disaster , ২০১৪ (IOTWS চালু ২০০৫, সদস্য দেশের তালিকায় বাংলাদেশ)। সূত্র খুলুন",
+          "url": "http://reliefweb.int/report/world/ten-years-after-2004-tsunami-indian-ocean-better-prepared-avert-disaster",
+          "type": "secondary"
+        },
+        {
+          "title": "UNESCO-IOC Tsunami Programme, Bangladesh (জাতীয় সুনামি সতর্কীকরণ কেন্দ্র ও ফোকাল পয়েন্ট: বাংলাদেশ আবহাওয়া অধিদপ্তর)। সূত্র খুলুন",
+          "url": "https://tsunami.ioc.unesco.org/en/member-states/bd",
+          "type": "secondary"
+        },
+        {
+          "title": "USGS, Today in Earthquake History: ২ এপ্রিল ১৭৬২, বাংলাদেশ (চট্টগ্রাম ও ঢাকার সমসাময়িক বিবরণ)। সূত্র খুলুন",
+          "url": "https://earthquake.usgs.gov/learn/today/index.php?month=4&amp;day=2",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -439,16 +920,20 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "ঊনবিংশ শতক",
       "people": [
         "মারি কুরি",
-        "পিয়ের কুরি"
+        "পিয়ের কুরি",
+        ":পিয়ের কুরি",
+        ":মারি কুরি"
       ],
       "places": [
         {
           "name": "প্যারিস",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -461,19 +946,63 @@
       "sources": [
         {
           "title": "Comptes rendus de l'Académie des Sciences, vol. 127, 26 December 1898",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "Marie Curie Nobel Lecture 1911",
+          "url": "",
           "type": "official"
         },
         {
           "title": "NobelPrize.org Marie Curie biography",
+          "url": "",
           "type": "official"
         },
         {
           "title": "American Physical Society, The Curies Discover Radium",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "পিয়ের কুরি, মারি কুরি ও গুস্তাভ বেমোঁ, “Sur une nouvelle substance fortement radio-active, contenue dans la pechblende”, Comptes rendus de l'Académie des Sciences , খণ্ড ১২৭, ২৬ ডিসেম্বর ১৮৯৮, পৃষ্ঠা ১২১৫–১২১৭। ইংরেজি অনুবাদ: American Institute of Physics, hi",
+          "url": "https://history.aip.org/exhibits/curie/discover.htm",
+          "type": "secondary"
+        },
+        {
+          "title": "মারি কুরি, “Radium and the New Concepts in Chemistry”, নোবেল বক্তৃতা, ১১ ডিসেম্বর ১৯১১, NobelPrize.org।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "NobelPrize.org, “Marie Curie” জীবনী ও ১৯১১ সালের রসায়ন নোবেলের উপস্থাপনা বক্তৃতা, nobelprize.org",
+          "url": "https://www.nobelprize.org/prizes/chemistry/1911/ceremony-speech/",
+          "type": "secondary"
+        },
+        {
+          "title": "American Physical Society, “December 1898: The Curies Discover Radium”, aps.org",
+          "url": "https://www.aps.org/apsnews/2004/12/curies-1898-discover-radium",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, “Radium” ও “Marie Curie” নিবন্ধ, britannica.com",
+          "url": "https://www.britannica.com/science/radium",
+          "type": "secondary"
+        },
+        {
+          "title": "মারি কুরি, Pierre Curie (১৯২৩) — ছাউনি-গবেষণাগার, কাজের বিবরণ ও পেটেন্ট না নেওয়ার কথা; ছবি Wikimedia Commons, পাবলিক ডোমেইন।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "American Institute of Physics, “Marie Curie: Research Breakthroughs (1897–1904)” — থোরিয়াম ও পোলোনিয়ামের অর্ধায়ু, history.aip.org",
+          "url": "https://history.aip.org/exhibits/curie/resbr2.htm",
+          "type": "secondary"
+        },
+        {
+          "title": "NobelPrize.org, “Marie Curie – Facts” ও Bibliothèque nationale de France (BnF), কুরি-পাণ্ডুলিপি সংগ্রহ — আজও তেজস্ক্রিয় নোটবুক ও সীসার বাক্সে সংরক্ষণ।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -493,7 +1022,7 @@
       "labels": [
         "মহাকাশ ও স্পেস রেস"
       ],
-      "era": null,
+      "era": "একবিংশ শতক",
       "people": [],
       "places": [],
       "series": null,
@@ -506,19 +1035,53 @@
       "sources": [
         {
           "title": "NASA Science — Webb first images",
+          "url": "",
           "type": "official"
         },
         {
           "title": "NASA — Most distant known galaxy",
+          "url": "",
           "type": "official"
         },
         {
           "title": "NASA Science — MoM-z14 most distant confirmed galaxy",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Sky & Telescope — Webb arrives at L2",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "NASA Science, \"NASA Reveals Webb Telescope's First Images of Unseen Universe\" (১২ জুলাই ২০২২) — SMACS 0723 গভীরতম ইনফ্রারেড ছবি সাড়ে ১২ ঘণ্টায়, WASP-96b-তে পানির চিহ্ন, উৎক্ষেপণ ২৫ ডিসেম্বর ২০২১ আরিয়ান ৫-এ ফরাসি গায়ানা থেকে। science.nasa.gov",
+          "url": "https://science.nasa.gov/missions/webb/nasa-reveals-webb-telescopes-first-images-of-unseen-universe",
+          "type": "secondary"
+        },
+        {
+          "title": "NASA, \"NASA's James Webb Space Telescope Finds Most Distant Known Galaxy\" (৩০ মে ২০২৪) — JADES-GS-z14-0, রেডশিফট ১৪.৩২, বিগ ব্যাংয়ের ৩০ কোটি বছরের কম সময় পরের, আকার ১৬০০ আলোকবর্ষের বেশি। science.nasa.gov",
+          "url": "https://science.nasa.gov/blogs/webb/2024/05/30/nasas-james-webb-space-telescope-finds-most-distant-known-galaxy",
+          "type": "secondary"
+        },
+        {
+          "title": "NASA Science, MoM-z14 — সবচেয়ে দূরের নিশ্চিত ছায়াপথ, বিগ ব্যাংয়ের ২৮ কোটি বছর পরের, রেডশিফট ১৪.৪৪, NIRSpec-নিশ্চিত; গবেষণাপত্র Open Journal of Astrophysics, জানুয়ারি ২০২৬ (Naidu ও সহকর্মীরা, Mirage or Miracle জরিপ)। science.nasa.gov",
+          "url": "https://science.nasa.gov/missions/webb/nasa-webb-pushes-boundaries-of-observable-universe-closer-to-big-bang",
+          "type": "secondary"
+        },
+        {
+          "title": "Sky & Telescope, \"The James Webb Space Telescope Has Arrived at Its Destination\" (২৪ জানুয়ারি ২০২২) — L2 কক্ষপথে পৌঁছানো, ১৫ লাখ কিলোমিটার দূরত্ব, সানশিল্ড ও আয়না খোলার ধাপ। skyandtelescope.org",
+          "url": "https://skyandtelescope.org/astronomy-blogs/the-james-webb-space-telescope-has-arrived-at-its-destination/",
+          "type": "secondary"
+        },
+        {
+          "title": "সমকাল, \"পৃথিবীর জন্মের আগের মহাবিশ্ব\" (১২ জুলাই ২০২২) — বাংলায় প্রথম ছবির প্রতিবেদন, SMACS 0723 ও ৪৬০ কোটি বছরের হিসাব। samakal.com",
+          "url": "https://samakal.com/technology/article/121476/%E0%A6%AA%E0%A7%83%E0%A6%A5%E0%A6%BF%E0%A6%AC%E0%A7%80%E0%A6%B0-%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AE%E0%A7%87%E0%A6%B0-%E0%A6%86%E0%A6%97%E0%A7%87%E0%A6%B0-%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: NASA, ESA, CSA ও STScI (প্রথম গভীর ক্ষেত্র, পাবলিক ডোমেইন, Wikimedia Commons); NASA Goddard Space Flight Center (আয়না ও সানশিল্ড পরীক্ষা, পাবলিক ডোমেইন); NASA/Bill Ingalls (উৎক্ষেপণ, NHQ202112250011, পাবলিক ডোমেইন)।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [],
@@ -533,20 +1096,20 @@
       "labels": [
         "বিখ্যাত মানুষের অজানা দিক"
       ],
-      "era": null,
+      "era": "মধ্যযুগ",
       "people": [
-        {
-          "name": "শার্লমেন"
-        },
-        {
-          "name": "পোপ তৃতীয় লিও"
-        }
+        "শার্লমেন",
+        "পোপ তৃতীয় লিও",
+        ":পোপ তৃতীয় লিও",
+        ":শার্লমেন"
       ],
       "places": [
         {
           "name": "রোম",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -559,27 +1122,63 @@
       "sources": [
         {
           "title": "Royal Frankish Annals",
+          "url": "",
           "type": "primary"
         },
         {
           "title": "Liber Pontificalis — Life of Leo III",
+          "url": "",
           "type": "primary"
         },
         {
           "title": "Einhard — Life of Charlemagne",
+          "url": "",
           "type": "primary"
         },
         {
           "title": "Annals of Lorsch",
+          "url": "",
           "type": "primary"
         },
         {
           "title": "Theophanes — Chronographia",
+          "url": "",
           "type": "primary"
         },
         {
           "title": "Encyclopaedia Britannica — Charlemagne",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "Royal Frankish Annals — রাজদরবারের সরকারি বিবরণী: ৭৯৯-এর হামলা ও পোপের পলায়ন, রোমে সভা ও শপথ, বড়দিনে মুকুট ও পোপের adoratio; চমকের কোনো উল্লেখ নেই।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Liber Pontificalis, Life of Leo III — পোপের পক্ষের বিবরণী: হামলা, শার্লমেনের কাছে আশ্রয়, মুকুট পরানো এবং উত্তরাধিকারী Charles the Younger-এর অভিষেক; কৃতিত্ব পোপের দিকে।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Einhard, Life of Charlemagne, অধ্যায় ২৮ — ৮২০-এর দশকে লেখা জীবনী: \"আগে জানলে সেদিন গির্জায় ঢুকতেন না\" — চমকের গল্পের একমাত্র ভিত্তি।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Annals of Lorsch — আনুষ্ঠানিক সভা, শূন্য সিংহাসনের আইনি যুক্তি আর জনতার অনুরোধের ব্যাখ্যা।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Theophanes, Chronographia — আইরিনের প্রতি ক্ষোভ, ৮০২-এর বিয়ের প্রস্তাবের একমাত্র সূত্র। Encyclopaedia Britannica, Charlemagne — আইরিন ও শূন্য সিংহাসনের যুক্তি, ৮১২-র আখেন চুক্তির শর্ত (ভেনিস-ডালমেশিয়া ফেরত, ইস্ত্রিয়া ফ্রাংকদের), Carolingian minuscule ও পরিণ",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: Raphael workshop-এর Coronation of Charlemagne ফ্রেস্কো, Vatican, পাবলিক ডোমেইন; দেনিয়ের মুদ্রা Bibliothèque nationale de France (CAR-1557), পাবলিক ডোমেইন; আখেন ক্যাথেড্রাল Photo by CEphoto, Uwe Aranas, CC BY-SA 3.0; ক্যারোলিঞ্জিয়ান মানচিত্র Alphathon, C",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -599,13 +1198,15 @@
       "labels": [
         "যুদ্ধের নেপথ্য"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [],
       "places": [
         {
           "name": "পশ্চিম ফ্রন্ট",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -618,19 +1219,53 @@
       "sources": [
         {
           "title": "Imperial War Museums — The Real Story Of The Christmas Truce Of 1914",
+          "url": "",
           "type": "official"
         },
         {
           "title": "National Army Museum — A First World War Christmas",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Encyclopaedia Britannica — Christmas Truce",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Peter Doyle — The Christmas truce football match (The Conversation)",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "Imperial War Museums, \"The Real Story Of The Christmas Truce Of 1914\" — বড়দিনের আগের রাতে ক্যারল, লণ্ঠন ও ফার গাছ, পরদিন নো ম্যানস ল্যান্ডে দেখা, উপহার বদল, ছবি তোলা, হঠাৎ শুরু হওয়া ফুটবল, মৃতদের কবর, সব জায়গায় বিরতি মানা হয়নি। iwm.org.uk",
+          "url": "https://www.iwm.org.uk/history/first-world-war/christmas-truce",
+          "type": "secondary"
+        },
+        {
+          "title": "National Army Museum, \"A First World War Christmas\" — আলাদা আলাদা অনানুষ্ঠানিক যুদ্ধবিরতি, উপহারের তালিকা, ফুটবল খেলা ও নথিভুক্ত একমাত্র ফলাফল হিসেবে ৩–২, মেজর হেনরিকেসের বিবরণ, বক্সিং ডেতে লড়াই ফেরা। nam.ac.uk",
+          "url": "https://www.nam.ac.uk/explore/christmas-ww1",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, \"Christmas Truce\" — ২৪–২৫ ডিসেম্বর ১৯১৪, ব্রিটিশ ফ্রন্টের দুই-তৃতীয়াংশে নীরবতা, পোপের ৭ ডিসেম্বরের আবেদন, স্যাক্সন রেজিমেন্টের ভূমিকা, ফরাসি সেক্টরে বিরতি প্রায় না হওয়া, পূর্ব ফ্রন্টে বড় আকারে বিরতি না হওয়া, ১৯১৪-এর ঘটনায় কোর্ট-",
+          "url": "https://www.britannica.com/event/The-Christmas-Truce",
+          "type": "secondary"
+        },
+        {
+          "title": "আর্নি উইলিয়ামসের সাক্ষাৎকার (Imperial War Museums সংগ্রহ) — বল জার্মানদের দিক থেকে আসা, প্রায় দুইশো জনের কিকঅ্যাবাউট, রেফারি ও স্কোর না থাকা। তারিখ নিয়ে মাইক ড্যাশের সতর্কতা: বর্ণনাটা হয়তো নববর্ষের আগের রাতের খেলার।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Peter Doyle, \"The Christmas truce football match – a picture of a Greek kickabout is misappropriated yearly\" (The Conversation, ১৪ ডিসেম্বর ২০২১) — বিখ্যাত ছবিটা ১৯১৫ সালে সালোনিকার, ব্রিটিশ ২৬তম ডিভিশনের, IWM-এর নির্ভরযোগ্য ট্রুস-ছবিতে বল পায়ে কেউ নেই।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: Wikimedia Commons — নো ম্যানস ল্যান্ডে দেখা, হ্যারল্ড বার্জ রবসন, IWM Q 50719 (পাবলিক ডোমেইন); কবর দেওয়া, অজ্ঞাত আলোকচিত্রী, IWM Q 50720 (পাবলিক ডোমেইন); সালোনিকায় ফুটবল ১৯১৫, আরিয়েল ভার্জেস, IWM Q 31576 (পাবলিক ডোমেইন); প্লুগস্টার্ট UEFA স্মৃতিস্তম্ভ,",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -650,15 +1285,18 @@
       "labels": [
         "বিখ্যাত মানুষের অজানা দিক"
       ],
-      "era": null,
+      "era": "ঊনবিংশ শতক",
       "people": [
-        "কাজী নজরুল ইসলাম"
+        "কাজী নজরুল ইসলাম",
+        ":কাজী নজরুল ইসলাম"
       ],
       "places": [
         {
           "name": "চুরুলিয়া",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -671,19 +1309,68 @@
       "sources": [
         {
           "title": "বাংলাপিডিয়া — Islam, Kazi Nazrul",
+          "url": "",
           "type": "official"
         },
         {
           "title": "রফিকুল ইসলাম — নজরুল-জীবনী",
+          "url": "",
           "type": "book"
         },
         {
           "title": "প্রথম আলো — সাম্যবাদী কাব্যগ্রন্থের শতবর্ষ",
+          "url": "",
           "type": "web"
         },
         {
           "title": "দৈনিক ইত্তেফাক — জাতীয় কবি গেজেট অনুমোদন",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "বাংলাপিডিয়া (এশিয়াটিক সোসাইটি অব বাংলাদেশ), \"Islam, Kazi Nazrul\" (রফিকুল ইসলাম) — জন্ম ২৪ মে ১৮৯৯ চুরুলিয়া, বাবার মৃত্যু ১৯০৮, লেটো দল, সিয়ারসোল-মাথরুন-ত্রিশালের পড়াশোনা, ৪৯ বেঙ্গল রেজিমেন্ট ও করাচি, নবযুগ, ধূমকেতু ১২ আগস্ট ১৯২২, গ্রেপ্তার ও রাজবন্দীর জবা",
+          "url": "https://en.banglapedia.org/index.php/Islam,_Kazi_Nazrul",
+          "type": "secondary"
+        },
+        {
+          "title": "রফিকুল ইসলাম, নজরুল-জীবনী (নজরুল ইনস্টিটিউট; প্রথম সংস্করণ ১৯৭২, পরিবর্ধিত সংস্করণ ২০১২) — নজরুলের জীবনের কালানুক্রমিক প্রামাণ্য জীবনী।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "প্রথম আলো, \"কাজী নজরুলের সাম্যবাদী কাব্যগ্রন্থের শতবর্ষে ‘গাহি সাম্যের গান’ গ্রন্থ প্রকাশ\" — সাম্যবাদী প্রকাশ ১৯২৫, এগারোটি কবিতা, শতবর্ষ ২০২৫। prothomalo.com",
+          "url": "https://www.prothomalo.com/bangladesh/57e9zfoxqf",
+          "type": "secondary"
+        },
+        {
+          "title": "দৈনিক ইত্তেফাক, \"কাজী নজরুল ইসলামকে ‘জাতীয় কবি’ ঘোষণার গেজেট প্রকাশের অনুমোদন\" (৫ ডিসেম্বর ২০২৪) — উপদেষ্টা পরিষদে গেজেট প্রস্তাব অনুমোদন, জগত্তারিণী স্বর্ণপদক, পদ্মভূষণ ও একুশে পদকের উল্লেখ। ittefaq.com.bd",
+          "url": "https://www.ittefaq.com.bd/709637/%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80-%E0%A6%A8%E0%A6%9C%E0%A6%B0%E0%A7%81%E0%A6%B2-%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%95%E0%A7%87-%E2%80%98%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%95%E0%A6%AC%E0%A6%BF%E2%80%99-%E0%A6%98%E0%A7%8B%E0%A6%B7%E0%A6%A3%E0%A6%BE%E0%A6%B0-%E0%A6%97%E0%A7%87%E0%A6%9C%E0%A7%87%E0%A6%9F",
+          "type": "secondary"
+        },
+        {
+          "title": "প্রথম আলো, \"নজরুল–জীবন ও উপন্যাস লেখার অন্তরায়\" — নার্গিসের সঙ্গে বিয়ে হয়েছিল কি না, তা নিয়ে জীবনীকারদের মতভেদ; অনশন ভাঙায় বিরজাসুন্দরীর স্নেহানুরোধের বিবরণ (অচিন্ত্যকুমার সেনগুপ্তের কল্লোল যুগ ধরে)। বাসস-এর বিবরণে অনশন ভাঙা ডা. আবদুল্লাহ সোহরাওয়ার্দীর আ",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "প্রথম আলো, \"যে কারণে নির্বাচনে ভরাডুবি ঘটেছিল কবি কাজী নজরুল ইসলামের\" — ১৯২৬ সালের নির্বাচনে ঢাকা বিভাগের আসনে পরাজয় ও জামানত বাজেয়াপ্ত (সূত্র: গোলাম মুরশিদ, বিদ্রোহী রণক্লান্ত)। prothomalo.com",
+          "url": "https://www.prothomalo.com/onnoalo/v2mm7mqg2e",
+          "type": "secondary"
+        },
+        {
+          "title": "The Daily Star, \"Govt officially declares Nazrul national poet\" (২ জানুয়ারি ২০২৫) — গেজেট প্রকাশ ২৪ ডিসেম্বর ২০২৪, প্রস্তাব অনুমোদন ৫ ডিসেম্বর, কার্যকর ৪ মে ১৯৭২ থেকে, আনুষ্ঠানিক ঘোষণা ২ জানুয়ারি ২০২৫। thedailystar.net",
+          "url": "https://www.thedailystar.net/news/bangladesh/news/govt-officially-declares-nazrul-national-poet-3790471",
+          "type": "secondary"
+        },
+        {
+          "title": "bdnews24, \"‘ধ্রুব’ ও নজরুল\" — ১৯৩৪ সালের ধ্রুব চলচ্চিত্রে যৌথ পরিচালনা, সুর ও নারদ চরিত্রে অভিনয়, আঠারো গানের সতেরোটি নজরুলের। bangla.bdnews24.com",
+          "url": "https://bangla.bdnews24.com/glitz/article1017384.bdnews",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: Wikimedia Commons — ১৯২৬ সালে চট্টগ্রামে বাঁশি হাতে নজরুল, তরুণ বয়সের পূর্ণাঙ্গ ছবি ও ১৯২৯ সালে সীতাকুণ্ডে নজরুল (পাবলিক ডোমেইন); ঢাকা বিশ্ববিদ্যালয়ে সমাধি, Tarunsamanta, CC BY-SA 4.0।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [],
@@ -698,15 +1385,18 @@
       "labels": [
         "ভুলে যাওয়া নারীরা"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
-        "হেনরিয়েটা ল্যাকস"
+        "হেনরিয়েটা ল্যাকস",
+        ":হেনরিয়েটা ল্যাকস"
       ],
       "places": [
         {
           "name": "জনস হপকিন্স হাসপাতাল",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -719,39 +1409,118 @@
       "sources": [
         {
           "title": "Johns Hopkins Medicine, The Legacy of Henrietta Lacks",
+          "url": "",
           "type": "official"
         },
         {
           "title": "NIH, The NIH-Lacks Family Agreement",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Hudson and Collins, Family matters, Nature 2013",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "Archives of Maryland, Henrietta Lacks biography",
+          "url": "",
           "type": "archive"
         },
         {
           "title": "Rebecca Skloot, The Immortal Life of Henrietta Lacks (2010)",
+          "url": "",
           "type": "book"
         },
         {
           "title": "NIH, HeLa Cells (110,000+ publications 1953-2018)",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Reuters via Medscape, Viatris settlement, 12 March 2026",
+          "url": "",
           "type": "news"
         },
         {
           "title": "WHO, Henrietta Lacks award event, 13 October 2021",
+          "url": "",
           "type": "official"
         },
         {
           "title": "University of Bristol, Henrietta Lacks statue, 2021",
+          "url": "",
           "type": "official"
+        },
+        {
+          "title": "Johns Hopkins Medicine, The Legacy of Henrietta Lacks — চিকিৎসা, নমুনা সংগ্রহ, ২০–২৪ ঘণ্টায় দ্বিগুণ হওয়া, পোলিও ও কোভিড টিকা গবেষণায় ভূমিকা, বিক্রি বা লাভ না করার বিবৃতি ও পরিবারকে জানানো নিয়ে স্বীকারোক্তি।",
+          "url": "https://www.hopkinsmedicine.org/henrietta-lacks",
+          "type": "secondary"
+        },
+        {
+          "title": "Johns Hopkins Medicine, ভবনের নামকরণের ঘোষণা, ২০১৮ — হেনরিয়েটা ল্যাকসের নামে গবেষণা ভবন ও স্ক্লুটের বইয়ের প্রসঙ্গ।",
+          "url": "https://www.hopkinsmedicine.org/news/newsroom/news-releases/2018/10/johns-hopkins-university-johns-hopkins-medicine-and-family-of-henrietta-lacks-announce-plans-to-name-a-research-building-in-honor-of-henrietta-lacks",
+          "type": "secondary"
+        },
+        {
+          "title": "National Institutes of Health (NIH), The NIH-Lacks Family Agreement — ৭ আগস্ট ২০১৩-এর চুক্তি, dbGaP-তে নিয়ন্ত্রিত প্রবেশাধিকার ও পরিবারের গোপনীয়তার শর্ত।",
+          "url": "https://grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/dms/privacy/nih-lacks-family-agreement",
+          "type": "secondary"
+        },
+        {
+          "title": "Hudson ও Collins, Family matters, Nature 2013 — জিনোম প্রকাশের বিতর্ক ও পরিবারের সঙ্গে চুক্তির পেছনের আলোচনা।",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5101952/",
+          "type": "secondary"
+        },
+        {
+          "title": "Archives of Maryland, Henrietta Lacks, Biographical Series — জন্ম, পরিবার, বিয়ে, চিকিৎসা ও মৃত্যুর জীবনীমূলক তথ্য।",
+          "url": "https://msa.maryland.gov/megafile/msa/speccol/sc3500/sc3520/016800/016887/html/16887bio.html",
+          "type": "secondary"
+        },
+        {
+          "title": "Rebecca Skloot, The Immortal Life of Henrietta Lacks , Crown, ২০১০ — পরিবারের অভিজ্ঞতা, ১৯৭৩ সালের রক্তের নমুনা ও ডেবোরা ল্যাকসের অনুসন্ধানের প্রধান বিবরণ।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "The Business Standard, এ রোগীর কোষ ‘চুরি’ করে বিপ্লব এসেছিল চিকিৎসাবিজ্ঞানে — নোভারটিসের সঙ্গে সমঝোতার বাংলা প্রতিবেদন।",
+          "url": "https://www.tbsnews.net/bangla/international/news-details-461076",
+          "type": "secondary"
+        },
+        {
+          "title": "Reuters, Novartis settles Henrietta Lacks suit, 2026 — গোপন শর্তে সমঝোতা ও চলমান মামলার প্রসঙ্গ।",
+          "url": "https://www.reuters.com/legal/litigation/novartis-quietly-settles-henrietta-lacks-suit-familys-legal-push-gains-steam-2026-02-24/",
+          "type": "secondary"
+        },
+        {
+          "title": "National Institutes of Health (NIH), HeLa Cells — ১৯৫৩–২০১৮ সালে এক লাখ দশ হাজারের বেশি প্রকাশনায় HeLa ব্যবহারের উল্লেখের হিসাব।",
+          "url": "https://osp.od.nih.gov/hela-cells/",
+          "type": "secondary"
+        },
+        {
+          "title": "Reuters via Medscape, Viatris settles lawsuit over use of woman's 'immortal' cells, 12 March 2026 — ভায়াট্রিস-মাইলানের সঙ্গে গোপন শর্তে সমঝোতা; ফেব্রুয়ারিতে নোভারটিসের সঙ্গে সমঝোতার উল্লেখসহ।",
+          "url": "https://www.medscape.com/s/viewarticle/viatris-settles-lawsuit-over-use-womans-immortal-cells-power-2026a10007p1",
+          "type": "secondary"
+        },
+        {
+          "title": "World Health Organization (WHO), Henrietta Lacks: Recognizing Her Legacy Across the World, 13 October 2021 — মহাপরিচালকের মরণোত্তর পুরস্কারের অনুষ্ঠান।",
+          "url": "https://www.who.int/news-room/events/detail/2021/10/13/default-calendar/henrietta-lacks-recognizing-her-legacy-across-the-world",
+          "type": "secondary"
+        },
+        {
+          "title": "University of Bristol, Henrietta Lacks statue, 4 October 2021 — ব্রিস্টল বিশ্ববিদ্যালয়ে পরিবারের উপস্থিতিতে মূর্তি উন্মোচন।",
+          "url": "https://www.bristol.ac.uk/news/2021/october/henrietta-lacks-statue.html",
+          "type": "secondary"
+        },
+        {
+          "title": "Turner, Development of the Polio Vaccine: Tuskegee University's Role in Mass Production and Distribution of HeLa Cells — ১৯৫৪ সালে Microbiological Associates-এর বেথেসডায় বড় আকারে HeLa উৎপাদন ও বৈশ্বিক সরবরাহ শুরু।",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4458465/",
+          "type": "secondary"
+        },
+        {
+          "title": "Congressional Record, 28 May 2010, Honoring Henrietta Pleasant-Lacks — ক্লোভারে নামফলক উৎসর্গের অনুষ্ঠান ও রোল্যান্ড প্যাটিলোর সহায়তা।",
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2010-05-28/html/CREC-2010-05-28-pt1-PgE1008-3.htm",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -775,15 +1544,18 @@
       "labels": [
         "বিখ্যাত মানুষের অজানা দিক"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
-        "কাজী নজরুল ইসলাম"
+        "কাজী নজরুল ইসলাম",
+        ":কাজী নজরুল ইসলাম"
       ],
       "places": [
         {
           "name": "ঢাকা",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -796,23 +1568,63 @@
       "sources": [
         {
           "title": "বাংলাপিডিয়া — Islam, Kazi Nazrul",
+          "url": "",
           "type": "official"
         },
         {
           "title": "The Daily Star — The Life of a Rebel",
+          "url": "",
           "type": "web"
         },
         {
           "title": "ঢাকা ট্রিবিউন বাংলা (বাসস) — নজরুলের ৩৪ বছরের নির্বাক জীবন",
+          "url": "",
           "type": "web"
         },
         {
           "title": "দ্য ডেইলি স্টার বাংলা — অসুস্থতা, ভাতা ও চিকিৎসা",
+          "url": "",
           "type": "web"
         },
         {
           "title": "রফিকুল ইসলাম — নজরুল-জীবনী",
+          "url": "",
           "type": "book"
+        },
+        {
+          "title": "বাংলাপিডিয়া (এশিয়াটিক সোসাইটি অব বাংলাদেশ), \"Islam, Kazi Nazrul\" — জন্ম, বেতারজীবন, ১৯৪২–১৯৭৬ নীরব জীবন, ২৪ মে ১৯৭২ ঢাকায় আগমন, ডিলিট ১৯৭৪, নাগরিকত্ব ও একুশে পদক ১৯৭৬, মৃত্যু ২৯ আগস্ট ১৯৭৬। en.banglapedia.org",
+          "url": "https://en.banglapedia.org/index.php/Islam,_Kazi_Nazrul",
+          "type": "secondary"
+        },
+        {
+          "title": "The Daily Star, \"The Life of a Rebel\" ও \"Nazrul's death anniversary today\" — ১৯৪২ সালের জুলাইয়ে অসুস্থতা, লন্ডন-ভিয়েনা চিকিৎসা, ডা. হানস হফের পিকস ডিজিজ শনাক্তকরণ, প্রমীলা দেবীর মৃত্যু ৩০ জুন ১৯৬২, ঢাকায় আগমন ও মৃত্যু। thedailystar.net",
+          "url": "https://www.thedailystar.net/news/the-life-of-a-rebel",
+          "type": "secondary"
+        },
+        {
+          "title": "ঢাকা ট্রিবিউন বাংলা, \"নজরুলের ৩৪ বছরের নির্বাক জীবন: ভুল রোগ নির্ণয় ও ইসিটি চিকিৎসার নেপথ্য ট্র্যাজেডি\" (বাংলাদেশ সংবাদ সংস্থা, বাসস) — ৯ জুলাই ১৯৪২ রেডিও অনুষ্ঠান, ৭ অক্টোবর ১৯৪২ লুম্বিনী পার্কে ভর্তি ও ইসিটি, ১৯৫৩ সালে লন্ডন-ভিয়েনায় পিকস ডিজিজ শনাক্তকরণ।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "দ্য ডেইলি স্টার বাংলা, \"কাজী নজরুল ইসলাম: অসুস্থতা, ভাতা ও চিকিৎসা\" (২৬ মে ২০২৩) — মে ১৯৪২-এ কথা জড়িয়ে যাওয়া, ৯ জুলাইয়ের রাত, জুলফিকার হায়দারকে চিঠি, নজরুল এইড ফান্ড ও মাসিক ২০০ টাকা সাহিত্যিক ভাতা, ১৯৫২ সালের নজরুল নিরাময় সমিতির সদস্যরা। bangla.thedaily",
+          "url": "https://bangla.thedailystar.net/literature/history-tradition/history/news-482011",
+          "type": "secondary"
+        },
+        {
+          "title": "রফিকুল ইসলাম, নজরুল-জীবনী (নজরুল ইনস্টিটিউট; প্রথম সংস্করণ ১৯৭২, পরিবর্ধিত সংস্করণ ২০১২) — নজরুলের জীবনের কালানুক্রমিক প্রামাণ্য জীবনী।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "প্রথম আলো, \"হারানো হিয়ার নিকুঞ্জ পথে\" — উমা কাজীর লেডি ডাফরিন মেডিকেল হাসপাতাল থেকে নার্স প্রশিক্ষণ ও কবির সেবায় আসা। prothomalo.com",
+          "url": "https://www.prothomalo.com/onnoalo/e696uw64q1",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: Wikimedia Commons — সেতার হাতে নজরুল ও ১৯২৬ সালে সিলেটে নজরুল (পাবলিক ডোমেইন); ঢাকা বিশ্ববিদ্যালয়ে সমাধি, Tarunsamanta, CC BY-SA 4.0।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [],
@@ -827,20 +1639,25 @@
       "labels": [
         "অজানা বাংলাদেশ"
       ],
-      "era": null,
+      "era": "মধ্যযুগ",
       "people": [
-        "ধর্মপাল"
+        "ধর্মপাল",
+        ":ধর্মপাল"
       ],
       "places": [
         {
           "name": "সোমপুর মহাবিহার",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         },
         {
           "name": "পাহাড়পুর",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -853,15 +1670,38 @@
       "sources": [
         {
           "title": "UNESCO, Ruins of the Buddhist Vihara at Paharpur",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Banglapedia, Paharpur",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Somapura Mahavihara, Wikipedia",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "UNESCO World Heritage Centre, Ruins of the Buddhist Vihara at Paharpur — ধর্মপাল ও সিলমোহর, ৯২০ ফুট চতুষ্কোণ, ১৭৭ কক্ষ, কেন্দ্রীয় মন্দির, তালিকাভুক্তির মানদণ্ড ও লবণাক্ততার ঝুঁকি।",
+          "url": "https://whc.unesco.org/en/list/322/",
+          "type": "secondary"
+        },
+        {
+          "title": "Banglapedia, Paharpur — মাপ (২৭৪.১৫ × ২৭৩.৭০ মি.), কক্ষের হিসাব, খননের ইতিহাস, টেরাকোটা, তাম্রলিপি ও সংরক্ষণ।",
+          "url": "https://en.banglapedia.org/index.php/Paharpur",
+          "type": "secondary"
+        },
+        {
+          "title": "Somapura Mahavihara, Wikipedia — তিব্বতি সূত্রে দেবপাল, পাঁচ মহাবিহার, রত্নাকরশান্তি ও অতীশ-ঐতিহ্য, আয়তনের দুই হিসাব।",
+          "url": "https://en.wikipedia.org/wiki/Sompur_Bihara",
+          "type": "secondary"
+        },
+        {
+          "title": "Beautiful Bangladesh (জাতীয় পোর্টাল), Paharpur Buddhist Monastery — পাঁচ মহাবিহার ও পণ্ডিতদের বিবরণের সরকারি সারসংক্ষেপ।",
+          "url": "https://beautifulbangladesh.gov.bd/cat/summer/94",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -889,17 +1729,20 @@
       "labels": [
         "ইতিহাসের অজানা অধ্যায়"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
         "ফের্নান্দো পাররাদো",
         "রোবের্তো কানেসা",
-        "সের্হিও কাতালান"
+        "সের্হিও কাতালান",
+        ":ফের্নান্দো পাররাদো"
       ],
       "places": [
         {
           "name": "আন্দেস",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -912,19 +1755,63 @@
       "sources": [
         {
           "title": "Encyclopaedia Britannica: Uruguayan Air Force flight 571",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Alive: The Story of the Andes Survivors",
+          "url": "",
           "type": "book"
         },
         {
           "title": "Miracle in the Andes",
+          "url": "",
           "type": "book"
         },
         {
           "title": "I Had to Survive",
+          "url": "",
           "type": "book"
+        },
+        {
+          "title": "Encyclopaedia Britannica, Uruguayan Air Force flight 571 ।",
+          "url": "https://www.britannica.com/event/Uruguayan-Air-Force-flight-571",
+          "type": "secondary"
+        },
+        {
+          "title": "HISTORY, Uruguayan Air Force Flight 571 crashes in the Andes ।",
+          "url": "https://www.history.com/this-day-in-history/uruguayan-air-force-flight-571-crashes-in-the-andes",
+          "type": "secondary"
+        },
+        {
+          "title": "National Geographic, ‘Society of the Snow’ is based on a true story ।",
+          "url": "https://www.nationalgeographic.com/premium/article/flight-571-andes-crash-true-story",
+          "type": "secondary"
+        },
+        {
+          "title": "বিবিসির সাক্ষাৎকারসমূহে বেঁচে যাওয়া মানুষদের নিজের বক্তব্য (Everyman, ১৯৯৩; Witness History, ২০০৯; পরবর্তী সাক্ষাৎকার)।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Piers Paul Read, Alive: The Story of the Andes Survivors , 1974।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Nando Parrado ও Vince Rause, Miracle in the Andes: 72 Days on the Mountain and My Long Trek Home , 2006।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Roberto Canessa ও Pablo Vierci, I Had to Survive: How a Plane Crash in the Andes Inspired My Calling to Save Lives , 2016।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Pablo Vierci, La sociedad de la nieve (Society of the Snow), 2008।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [],
@@ -939,17 +1826,21 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
         "জন বার্ডিন",
         "ওয়াল্টার ব্র্যাটেইন",
-        "উইলিয়াম শকলে"
+        "উইলিয়াম শকলে",
+        ":ওয়াল্টার ব্র্যাটেইন",
+        ":জন বার্ডিন"
       ],
       "places": [
         {
           "name": "মারে হিল",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -962,27 +1853,78 @@
       "sources": [
         {
           "title": "Nobel Prize in Physics 1956, NobelPrize.org",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Computer History Museum, 1947: Invention of the Point-Contact Transistor",
+          "url": "",
           "type": "official"
         },
         {
           "title": "American Physical Society, November 17 - December 23, 1947: Invention of the First Transistor",
+          "url": "",
           "type": "official"
         },
         {
           "title": "IEEE Spectrum, Honoring the Trailblazing Transistor",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Computer History Museum, 1948: The European Transistor Invention",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Bletchley Park, 10 things to know about Alan Turing",
+          "url": "",
           "type": "official"
+        },
+        {
+          "title": "NobelPrize.org, The Nobel Prize in Physics 1956 — পুরস্কারের কারণ ও তিন বিজ্ঞানীর নাম।",
+          "url": "https://www.nobelprize.org/prizes/physics/1956/summary/",
+          "type": "secondary"
+        },
+        {
+          "title": "Computer History Museum, 1947: Invention of the Point-Contact Transistor — ১৬ ও ২৩ ডিসেম্বরের ঘটনা, নামকরণ ও ঘোষণা।",
+          "url": "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+          "type": "secondary"
+        },
+        {
+          "title": "American Physical Society, November 17 – December 23, 1947: Invention of the First Transistor — অলৌকিক মাসের পরীক্ষাগুলো।",
+          "url": "https://www.aps.org/apsnews/2000/11/this-month-in-physics-history",
+          "type": "secondary"
+        },
+        {
+          "title": "IEEE Spectrum, Honoring the Trailblazing Transistor — মারে হিলের কক্ষ, তারিখ ও নোবেল।",
+          "url": "https://spectrum.ieee.org/honoring-the-trailblazing-transistor",
+          "type": "secondary"
+        },
+        {
+          "title": "Computer History Museum, The Surface State Job — পেটেন্ট, প্রচারের ছবি ও কৃতিত্বের টানাপোড়েন।",
+          "url": "https://computerhistory.org/blog/the-surface-state-job/",
+          "type": "secondary"
+        },
+        {
+          "title": "Computer History Museum, 1948: The European Transistor Invention — মাতারে-ভেলকারের জুন ১৯৪৮-এর ফল ও ‘ট্রান্সিস্ট্রন’ নামকরণের সময়।",
+          "url": "https://www.computerhistory.org/siliconengine/the-european-transistor-invention/",
+          "type": "secondary"
+        },
+        {
+          "title": "Bletchley Park, 10 things to know about Alan Turing — বোম্ব যন্ত্র ইলেকট্রোমেকানিক্যাল ছিল।",
+          "url": "https://www.bletchleypark.org.uk/our-story/10-things-to-know-about-alan-turing/",
+          "type": "secondary"
+        },
+        {
+          "title": "Science Museum Group Collection, Valve from Colossus project — টমি ফ্লাওয়ার্সের নকশা করা টিউব-ভিত্তিক কলোসাস।",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8440792",
+          "type": "secondary"
+        },
+        {
+          "title": "Walter Isaacson, The Innovators , 2014 — পেটেন্ট আবেদন, ছবি ও দলের ভাঙনের বিবরণ।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1012,17 +1954,20 @@
         "ফ্র্যাংক বোরম্যান",
         "মহাকাশ ও স্পেস রেস"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
         "উইলিয়াম অ্যান্ডার্স",
         "ফ্র্যাংক বোরম্যান",
-        "জিম লাভেল"
+        "জিম লাভেল",
+        ":বিল অ্যান্ডার্স"
       ],
       "places": [
         {
           "name": "লঞ্চ কমপ্লেক্স ৩৯এ",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1035,15 +1980,38 @@
       "sources": [
         {
           "title": "NASA Apollo 8 Mission Details",
+          "url": "",
           "type": "official"
         },
         {
           "title": "NASA History: A Bold Step Apollo 8",
+          "url": "",
           "type": "official"
         },
         {
           "title": "NASA Scientific Visualization Studio Earthrise",
+          "url": "",
           "type": "official"
+        },
+        {
+          "title": "NASA, Apollo 8: Mission Details — nasa.gov",
+          "url": "https://www.nasa.gov/missions/apollo/apollo-8-mission-details/",
+          "type": "secondary"
+        },
+        {
+          "title": "NASA History, A Bold Step: Apollo 8 Sends First Human Flight Beyond Earth — nasa.gov",
+          "url": "https://www.nasa.gov/history/a-bold-step-apollo-8-sends-first-human-flight-beyond-earth/",
+          "type": "secondary"
+        },
+        {
+          "title": "NASA Scientific Visualization Studio, Earthrise — science.nasa.gov",
+          "url": "https://science.nasa.gov/svs/earthrise/",
+          "type": "secondary"
+        },
+        {
+          "title": "ছবি: NASA AS08-14-2383 (আর্থরাইজ), NASA S69-15545 (উৎক্ষেপণ), NASA (নভোচারীদের ছবি)",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1063,20 +2031,25 @@
       "labels": [
         "অজানা বাংলাদেশ"
       ],
-      "era": null,
+      "era": "মধ্যযুগ",
       "people": [
-        "খান জাহান আলী"
+        "খান জাহান আলী",
+        ":খান জাহান আলী"
       ],
       "places": [
         {
           "name": "ষাট গম্বুজ মসজিদ",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         },
         {
           "name": "বাগেরহাট",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1089,19 +2062,48 @@
       "sources": [
         {
           "title": "Banglapedia, Shatgumbad Mosque",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Banglapedia, Khan Jahan",
+          "url": "",
           "type": "web"
         },
         {
           "title": "UNESCO, Historic Mosque City of Bagerhat",
+          "url": "",
           "type": "official"
         },
         {
           "title": "প্রত্নতত্ত্ব অধিদপ্তর, বাগেরহাট জাদুঘর",
+          "url": "",
           "type": "official"
+        },
+        {
+          "title": "Banglapedia, Shatgumbad Mosque — মাপ, গম্বুজের হিসাব (৭০ গোল + ৭ চৌচালা + ৪ বুরুজ = ৮১), স্তম্ভ, মিহরাব, চৌচালা ভল্ট ও তিন কাজের ধারণা; এই ভুক্তিতে নির্দিষ্ট নির্মাণসাল দেওয়া হয়নি।",
+          "url": "https://en.banglapedia.org/index.php/Shatgumbad_Mosque",
+          "type": "secondary"
+        },
+        {
+          "title": "Banglapedia, Khan Jahan — মসজিদের আনুমানিক সাল প্রায় ১৪৫০ (c. 1450) ও খান জাহানের মৃত্যু ২৫ অক্টোবর ১৪৫৯।",
+          "url": "https://en.banglapedia.org/index.php/Khan_Jahan",
+          "type": "secondary"
+        },
+        {
+          "title": "UNESCO World Heritage Centre, Historic Mosque City of Bagerhat — ১৯৮৫ সালের তালিকাভুক্তি, নগরীর বিস্তার ও লবণাক্ততার ঝুঁকি।",
+          "url": "https://whc.unesco.org/en/list/321",
+          "type": "secondary"
+        },
+        {
+          "title": "প্রত্নতত্ত্ব অধিদপ্তর, খুলনা বিভাগ, বাগেরহাট জাদুঘর, ষাটগম্বুজ — জাদুঘর প্রকল্প (১৯৯১–৯২), টিকিট ও ঋতুভিত্তিক খোলার সময়সূচি (রোববার ছুটি, শুক্রবার জুমার বিরতি)।",
+          "url": "https://archaeology.khulnadiv.gov.bd/pages/static-pages/6981414435ce18e1c0700a3c",
+          "type": "secondary"
+        },
+        {
+          "title": "প্রথম আলো, ‘ষাটগম্বুজ’ মসজিদ ও UNB, তুঘলক স্থাপত্য ‘ছাদগম্বুজ’ থেকে ‘ষাটগম্বুজ’ — নামের উৎপত্তি নিয়ে জনশ্রুতি (ষাটখাম্বাজ/স্তম্ভ, ছাদগম্বুজ, সাতগম্বুজ); প্রমাণিত নয়।",
+          "url": "https://www.prothomalo.com/bangladesh/%E2%80%98%E0%A6%B7%E0%A6%BE%E0%A6%9F%E0%A6%97%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A7%81%E0%A6%9C%E2%80%99-%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1129,15 +2131,18 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "ঊনবিংশ শতক",
       "people": [
-        "শ্রীনিবাস রামানুজন"
+        "শ্রীনিবাস রামানুজন",
+        ":শ্রীনিবাস রামানুজন"
       ],
       "places": [
         {
           "name": "কেমব্রিজ",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1150,23 +2155,68 @@
       "sources": [
         {
           "title": "Encyclopaedia Britannica, Srinivasa Ramanujan",
+          "url": "",
           "type": "web"
         },
         {
           "title": "MacTutor History of Mathematics, Srinivasa Aiyangar Ramanujan",
+          "url": "",
           "type": "official"
         },
         {
           "title": "G. H. Hardy, Ramanujan: Twelve Lectures (1940)",
+          "url": "",
           "type": "book"
         },
         {
           "title": "The Royal Society, Head of steam (first and second Indian Fellows)",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Emory University, Math formula gives new glimpse into the magical mind of Ramanujan (2012)",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "Encyclopaedia Britannica, Srinivasa Ramanujan ।",
+          "url": "https://www.britannica.com/biography/Srinivasa-Ramanujan",
+          "type": "secondary"
+        },
+        {
+          "title": "J. J. O'Connor ও E. F. Robertson, MacTutor History of Mathematics, University of St Andrews, Srinivasa Aiyangar Ramanujan ।",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/",
+          "type": "secondary"
+        },
+        {
+          "title": "G. H. Hardy, Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work , Cambridge University Press, 1940।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Robert Kanigel, The Man Who Knew Infinity: A Life of the Genius Ramanujan , 1991।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Robert P. Schneider, “Uncovering Ramanujan's ‘Lost’ Notebook: an oral history”, The Ramanujan Journal , 2012।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "The Royal Society, Head of steam — প্রথম (১৮৪১) ও দ্বিতীয় ভারতীয় ফেলো।",
+          "url": "https://royalsociety.org/blog/2021/06/head-of-steam/",
+          "type": "secondary"
+        },
+        {
+          "title": "Emory University, Math formula gives new glimpse into the magical mind of Ramanujan , ১৭ ডিসেম্বর ২০১২ — ফলসম, ওনো ও রোডসের সূত্র; Griffin ও সহকর্মী, PNAS , ২০১৩।",
+          "url": "https://phys.org/news/2012-12-math-formula-glimpse-magical-mind.pdf",
+          "type": "secondary"
+        },
+        {
+          "title": "D. A. B. Young, রামানুজনের অসুস্থতা নিয়ে নথি-পর্যালোচনা, Notes and Records of the Royal Society , 1994।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1186,20 +2236,25 @@
       "labels": [
         "অজানা বাংলাদেশ"
       ],
-      "era": null,
+      "era": "মধ্যযুগ",
       "people": [
-        "শ্রীভবদেব"
+        "শ্রীভবদেব",
+        ":শ্রীভবদেব"
       ],
       "places": [
         {
           "name": "শালবন বিহার",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         },
         {
           "name": "ময়নামতি",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1212,15 +2267,43 @@
       "sources": [
         {
           "title": "Banglapedia, Shalvan Vihara",
+          "url": "",
           "type": "web"
         },
         {
           "title": "প্রত্নতত্ত্ব অধিদপ্তর, ময়নামতি জাদুঘর",
+          "url": "",
           "type": "official"
         },
         {
           "title": "UNESCO Tentative List, Lalmai-Mainamati",
+          "url": "",
           "type": "official"
+        },
+        {
+          "title": "Banglapedia, Shalvan Vihara (এম হারুনুর রশিদ)।",
+          "url": "https://en.banglapedia.org/index.php?title=Shalvan_Vihara",
+          "type": "secondary"
+        },
+        {
+          "title": "Banglapedia, Mainamati — আবিষ্কার, জরিপ ও খননের ইতিহাস।",
+          "url": "https://en.banglapedia.org/index.php/Mainamati",
+          "type": "secondary"
+        },
+        {
+          "title": "প্রত্নতত্ত্ব অধিদপ্তর, ময়নামতি জাদুঘর, কুমিল্লা — ইতিহাস ও কার্যাবলি ।",
+          "url": "https://mainamati.archaeology.gov.bd/pages/static-pages/6922e0c1933eb65569e2876c",
+          "type": "secondary"
+        },
+        {
+          "title": "UNESCO World Heritage Centre, Archaeological sites of Lalmai-Mainamati (Tentative List, ২০২৩)।",
+          "url": "https://whc.unesco.org/en/tentativelists/6670",
+          "type": "secondary"
+        },
+        {
+          "title": "এ কে এম শামসুল আলম, ময়নামতি (১৯৭৬), প্রত্নতত্ত্ব ও জাদুঘর বিভাগ, ঢাকা।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1240,13 +2323,15 @@
       "labels": [
         "রহস্য ও অমীমাংসিত ঘটনা"
       ],
-      "era": null,
+      "era": "প্রাচীন যুগ",
       "people": [],
       "places": [
         {
           "name": "মহেঞ্জোদারো",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1259,15 +2344,43 @@
       "sources": [
         {
           "title": "Encyclopaedia Britannica, Indus script",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Rao et al., Entropic Evidence for Linguistic Structure in the Indus Script, Science 2009",
+          "url": "",
           "type": "paper"
         },
         {
           "title": "British Museum, stamp-seal Mohenjo-daro 1947,0416.1",
+          "url": "",
           "type": "archive"
+        },
+        {
+          "title": "Encyclopaedia Britannica, Indus script ।",
+          "url": "https://www.britannica.com/topic/Harappan-script",
+          "type": "secondary"
+        },
+        {
+          "title": "British Museum, stamp-seal, Mohenjo-daro (1947,0416.1) — শিলালিপি অপঠিত বলে উল্লেখসহ।",
+          "url": "https://www.britishmuseum.org/collection/object/A_1947-0416-1",
+          "type": "secondary"
+        },
+        {
+          "title": "Rajesh P. N. Rao et al., Entropic Evidence for Linguistic Structure in the Indus Script , Science, 2009।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Steve Farmer, Richard Sproat & Michael Witzel, The Collapse of the Indus-Script Thesis , Electronic Journal of Vedic Studies, 2004।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "The Hindu, Tamil Nadu CM Stalin announces $1 million prize for deciphering Indus Valley script , ৫ জানুয়ারি ২০২৫।",
+          "url": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-cm-stalin-announces-1-million-prize-for-deciphering-indus-valley-script/article69064187.ece",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1287,15 +2400,18 @@
       "labels": [
         "ভুলে যাওয়া নারীরা"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
-        "সিসিলিয়া পেইন-গাপোশকিন"
+        "সিসিলিয়া পেইন-গাপোশকিন",
+        ":সিসিলিয়া পেইন-গাপোশকিন"
       ],
       "places": [
         {
           "name": "হার্ভার্ড",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1308,15 +2424,48 @@
       "sources": [
         {
           "title": "Harvard University, Department of Astronomy, History",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Smithsonian Magazine, Cecilia Payne-Gaposchkin",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Cecilia Payne, Stellar Atmospheres (1925)",
+          "url": "",
           "type": "paper"
+        },
+        {
+          "title": "Harvard University, Department of Astronomy, History ।",
+          "url": "https://astronomy.fas.harvard.edu/history",
+          "type": "secondary"
+        },
+        {
+          "title": "Smithsonian Magazine, A Century Ago, Pioneering Astrophysicist Cecilia Payne-Gaposchkin Showed Us What Stars Are Made Of ।",
+          "url": "https://www.smithsonianmag.com/science-nature/a-century-ago-pioneering-astrophysicist-cecilia-payne-gaposchkin-showed-us-what-stars-are-made-of-180986193/",
+          "type": "secondary"
+        },
+        {
+          "title": "Smithsonian National Air and Space Museum, Cecilia Payne-Gaposchkin: She Discovered What Stars Are Made Of ।",
+          "url": "https://airandspace.si.edu/stories/editorial/cecilia-payne-gaposchkin-she-discovered-what-stars-are-made",
+          "type": "secondary"
+        },
+        {
+          "title": "American Physical Society, January 1, 1925: Cecilia Payne Gaposchkin and the day the universe changed , ২০১৫।",
+          "url": "https://www.aps.org/apsnews/2015/01/cecilia-payne-gaposchkin-universe-changed",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, Cecilia Payne-Gaposchkin জীবনী।",
+          "url": "https://www.britannica.com/biography/cecilia-payne-gaposchkin",
+          "type": "secondary"
+        },
+        {
+          "title": "Cecilia Payne, Stellar Atmospheres: A Contribution to the Observational Study of High Temperature in the Reversing Layers of Stars (1925)।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1336,16 +2485,20 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "প্রাচীন যুগ",
       "people": [
         "জঁ-ফ্রাঁসোয়া শ্যাম্পোলিয়ন",
-        "টমাস ইয়ং"
+        "টমাস ইয়ং",
+        ":জঁ-ফ্রাঁসোয়া শ্যাম্পোলিয়ন",
+        ":টমাস ইয়ং"
       ],
       "places": [
         {
           "name": "রশিদ",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1358,15 +2511,38 @@
       "sources": [
         {
           "title": "British Museum EA 24",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Encyclopaedia Britannica Rosetta Stone",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Lettre à M. Dacier",
+          "url": "",
           "type": "book"
+        },
+        {
+          "title": "British Museum, Rosetta Stone (EA 24) — সংগ্রহের বিবরণ: উপাদান, মাপ ও প্রদর্শনীর ইতিহাস।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, “Rosetta Stone” — ফরমান, তিন লিপি ও পাঠোদ্ধারে ইয়ং–শ্যাম্পোলিয়নের ভূমিকা।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "National Geographic, “How the Rosetta Stone unlocked the secrets of ancient civilizations” — আবিষ্কার ও পাঠোদ্ধারের বিবরণ।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Jean-François Champollion, Lettre à M. Dacier (১৮২২) ও Précis du système hiéroglyphique (১৮২৪)।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [],
@@ -1381,20 +2557,25 @@
       "labels": [
         "ভুলে যাওয়া নারীরা"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
-        "কাঁকন বিবি"
+        "কাঁকন বিবি",
+        ":কাঁকন বিবি"
       ],
       "places": [
         {
           "name": "দোয়ারাবাজার",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         },
         {
           "name": "টেংরাটিলা",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1407,23 +2588,53 @@
       "sources": [
         {
           "title": "বাংলাদেশ সংবাদ সংস্থা (বাসস): ‘Muktibeti’ Kakon Bibi প্রতিবেদন",
+          "url": "",
           "type": "web"
         },
         {
           "title": "অনন্যা: গরম লোহার ছ্যাঁকা ও বুলেটও দমাতে পারেনি মুক্তিবেটি কাঁকন বিবির সাহস",
+          "url": "",
           "type": "web"
         },
         {
           "title": "প্রথম আলো: Freedom fighter Kakon Bibi laid to rest with state honour",
+          "url": "",
           "type": "web"
         },
         {
           "title": "সুনামকণ্ঠ: মৃত্যুর আট বছরেও গেজেট হয়নি কাঁকন বিবির বীর প্রতীক খেতাব",
+          "url": "",
           "type": "web"
         },
         {
           "title": "ডেইলি সান: কাঁকন বিবির নিজের যুদ্ধস্মৃতি",
+          "url": "",
           "type": "web"
+        },
+        {
+          "title": "বাংলাদেশ সংবাদ সংস্থা (বাসস), ‘Muktibeti’ Kakon Bibi প্রতিবেদন , ৯ ডিসেম্বর ২০২৬।",
+          "url": "https://www.bssnews.net/news/454914",
+          "type": "secondary"
+        },
+        {
+          "title": "অনন্যা, গরম লোহার ছ্যাঁকা ও বুলেটও দমাতে পারেনি মুক্তিবেটি কাঁকন বিবির সাহস ।",
+          "url": "https://anannya.com.bd/article/83673",
+          "type": "secondary"
+        },
+        {
+          "title": "প্রথম আলো, Freedom fighter Kakon Bibi laid to rest with state honour , ২২ মার্চ ২০১৮।",
+          "url": "https://en.prothomalo.com/bangladesh/Freedom-fighter-Kakon-Bibi-laid-to-rest-with-state",
+          "type": "secondary"
+        },
+        {
+          "title": "সুনামকণ্ঠ, মৃত্যুর আট বছরেও গেজেট হয়নি কাঁকন বিবির বীর প্রতীক খেতাব , ১৮ ডিসেম্বর ২০২৬।",
+          "url": "https://www.sunamkantha.com/12915",
+          "type": "secondary"
+        },
+        {
+          "title": "ডেইলি সান, কাঁকন বিবির নিজের যুদ্ধস্মৃতি , ১১ ডিসেম্বর ২০২৬।",
+          "url": "https://www.daily-sun.com/front-page/914170",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1443,16 +2654,20 @@
       "labels": [
         "ভুলে যাওয়া নারীরা"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
         "ক্যাথরিন জনসন",
-        "জন গ্লেন"
+        "জন গ্লেন",
+        ":ক্যাথরিন জনসন",
+        ":জন গ্লেন"
       ],
       "places": [
         {
           "name": "ল্যাংলি রিসার্চ সেন্টার",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1465,15 +2680,43 @@
       "sources": [
         {
           "title": "NASA, Celebrating the Life and Career of Katherine Johnson",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Encyclopaedia Britannica, Katherine Johnson",
+          "url": "",
           "type": "web"
         },
         {
           "title": "Margot Lee Shetterly, Hidden Figures",
+          "url": "",
           "type": "book"
+        },
+        {
+          "title": "NASA, Celebrating the Life and Career of Katherine Johnson , ২৪ ফেব্রুয়ারি ২০২০।",
+          "url": "https://www.nasa.gov/image-article/celebrating-life-career-of-katherine-johnson/",
+          "type": "secondary"
+        },
+        {
+          "title": "NASA, Katherine G. Johnson জীবনী পাতা, Langley Research Center।",
+          "url": "https://www.nasa.gov/people-of-nasa/katherine-g-johnson/",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, Katherine Johnson জীবনী।",
+          "url": "https://www.britannica.com/biography/Katherine-Johnson",
+          "type": "secondary"
+        },
+        {
+          "title": "Smithsonian Magazine, Smithsonian Curators Remember Katherine Johnson , ২০২০।",
+          "url": "https://www.smithsonianmag.com/smart-news/smithsonian-curators-remember-katherine-johnson-nasa-mathematician-dies-101-180974262/",
+          "type": "secondary"
+        },
+        {
+          "title": "Margot Lee Shetterly, Hidden Figures: The American Dream and the Untold Story of the Black Women Mathematicians Who Helped Win the Space Race (2016)।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1493,15 +2736,18 @@
       "labels": [
         "বিজ্ঞানের ইতিহাস"
       ],
-      "era": null,
+      "era": "বিংশ শতক",
       "people": [
-        "জোনাস সল্ক"
+        "জোনাস সল্ক",
+        ":জোনাস সল্ক"
       ],
       "places": [
         {
           "name": "পিটসবার্গ",
+          "modernName": "",
           "lat": null,
-          "lng": null
+          "lng": null,
+          "approxLocation": false
         }
       ],
       "series": null,
@@ -1514,15 +2760,48 @@
       "sources": [
         {
           "title": "University of Michigan Polio Vaccine Evaluation Results 1955",
+          "url": "",
           "type": "official"
         },
         {
           "title": "Jane S. Smith, Patenting the Sun",
+          "url": "",
           "type": "book"
         },
         {
           "title": "WHO Bangladesh National Polio Transition Plan",
+          "url": "",
           "type": "official"
+        },
+        {
+          "title": "University of Michigan School of Public Health, Polio Vaccine Evaluation Results, ১২ এপ্রিল ১৯৫৫।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Smithsonian National Museum of American History, Clinical Trials ও Salk Polio Vaccine সংগ্রহ নথি।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Jane S. Smith, Patenting the Sun: Polio and the Salk Vaccine (1990)।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "CDC, Historical Vaccine Safety Concerns: The Cutter Incident।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "WHO, Bangladesh National Polio Transition Plan (2018) ও দক্ষিণ-পূর্ব এশিয়া polio-free ঘোষণা, ২০১৪।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Encyclopaedia Britannica, Jonas Salk জীবনী।",
+          "url": "",
+          "type": "secondary"
         }
       ],
       "claims": [
@@ -1544,7 +2823,8 @@
       ],
       "era": null,
       "people": [
-        "আলবার্ট আইনস্টাইন"
+        "আলবার্ট আইনস্টাইন",
+        ":আলবার্ট আইনস্টাইন"
       ],
       "places": [],
       "series": null,
@@ -1554,7 +2834,63 @@
       "approx": false,
       "evidenceLevel": null,
       "keyFacts": [],
-      "sources": [],
+      "sources": [
+        {
+          "title": "Nobel Prize Outreach, “Albert Einstein – Facts”। পুরস্কারের আনুষ্ঠানিক কারণ ও ১৯২২ সালে পাওয়ার তথ্য। nobelprize.org/prizes/physics/1921/einstein/facts",
+          "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/facts/",
+          "type": "secondary"
+        },
+        {
+          "title": "Nobel Prize Outreach, “Albert Einstein – Questions and answers”। সংরক্ষিত পুরস্কার, ঘোষণার তারিখ, বক্তৃতার তারিখ ও ব্যবহার। nobelprize.org/prizes/physics/1921/einstein/questions-and-answers",
+          "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/questions-and-answers/",
+          "type": "secondary"
+        },
+        {
+          "title": "Albert Einstein, “Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt”, Annalen der Physik ১৭, ১৩২–১৪৮ (১৯০৫)। আলোর কোয়ান্টা ও আলোক-তড়িৎ সূত্রের মূল প্রবন্ধ। doi.org/10.1002/andp.19053220607",
+          "url": "https://doi.org/10.1002/andp.19053220607",
+          "type": "secondary"
+        },
+        {
+          "title": "R. A. Millikan, “A Direct Photoelectric Determination of Planck's h”, Physical Review ৭, ৩৫৫–৩৮৮ (১৯১৬)। “বেপরোয়া অনুমান” মন্তব্য ও সূত্রের পরীক্ষামূলক যাচাই।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "American Physical Society, “Millikan's Measurement of Planck's Constant”। মিলিকানের যন্ত্র, নির্ভুলতা ও ফোটন নিয়ে তাঁর সন্দেহের বিবরণ। physics.aps.org/story/v3/st23",
+          "url": "https://physics.aps.org/story/v3/st23",
+          "type": "secondary"
+        },
+        {
+          "title": "Robert Marc Friedman, The Politics of Excellence: Behind the Nobel Prize in Science (২০০১) এবং “How Nobel favorites have fared”, Physics Today (২০১৭)। কমিটির পরীক্ষা-ঝোঁক, গুলস্ট্রান্ড ও ওসেনের ভূমিকা। doi.org/10.1063/PT.6.4.20170926a",
+          "url": "https://doi.org/10.1063/PT.6.4.20170926a",
+          "type": "secondary"
+        },
+        {
+          "title": "Svante Arrhenius, ১৯২১ সালের পদার্থবিজ্ঞান পুরস্কারের উপস্থাপনা বক্তৃতা, ১০ ডিসেম্বর ১৯২২। আপেক্ষিকতা ও মিলিকানের পরীক্ষা নিয়ে মন্তব্য।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Nobel Prize Nomination Archive, Albert Einstein। ১৯১০ সাল থেকে মনোনয়নের নথি। nobelprize.org/prizes/physics/1921/einstein/nominations",
+          "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/nominations/",
+          "type": "secondary"
+        },
+        {
+          "title": "Roger H. Stuewer, “Einstein's Revolutionary Light-Quantum Hypothesis”, Acta Physica Polonica B ৩৭ (২০০৬)। “খুব বিপ্লবী” মন্তব্য, প্রবন্ধের তারিখ ও গ্রহণযোগ্যতার ইতিহাস।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "Einstein Website, “What happened to the Nobel Prize money?”। ১৯১৮ সালের চিঠি, বিবাহবিচ্ছেদের শর্ত ও অর্থের পরিমাণ। einstein-website.de/en/what-happened-to-the-nobel-prize-money",
+          "url": "https://einstein-website.de/en/what-happened-to-the-nobel-prize-money/",
+          "type": "secondary"
+        },
+        {
+          "title": "Nobel Prize Outreach, “Why we should thank Einstein for our smartphone cameras”। সৌর প্যানেল, ক্যামেরা ও আলোক-তড়িৎ ক্রিয়ার আধুনিক ব্যবহার। nobelprize.org/stories/photoelectric-effect",
+          "url": "https://www.nobelprize.org/stories/photoelectric-effect",
+          "type": "secondary"
+        }
+      ],
       "claims": [],
       "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj-w-n4FI_jiYGfBBPskeikrFsjWNneyYyuVjAquOVMjAWS4xcy8CMwYDdMiu462Xhd5gPISf-EI7qzNF6xpZ05P7icAeiwWyXtn04gHAxa5gBWBzeaAw_9yJIqzgRdqfdDe7a0Oy3qPoYW5roisJkYNHcRyHRlmRJ3FyN8cVyiU7PDJtr7M9jM5d27Gfo/s72-c/hero-einstein-1921-2048x1152.webp",
       "summary": "১৯২১ সালে ভিয়েনায় বক্তৃতার সময় আলবার্ট আইনস্টাইন। ঠিক এই বছরটির পদার্থবিজ্ঞানের নোবেলই পরে তাঁর নামে ঘোষণা হয়, তবে আপেক্ষিকতার জন্য নয়। ছবি: Ferdinand Schmutzer, Wikimedia Com",
@@ -1572,7 +2908,7 @@
       "places": [
         {
           "name": "আইসল্যান্ড",
-          "modernName": null,
+          "modernName": "",
           "lat": null,
           "lng": null,
           "approxLocation": false
@@ -1585,7 +2921,53 @@
       "approx": false,
       "evidenceLevel": null,
       "keyFacts": [],
-      "sources": [],
+      "sources": [
+        {
+          "title": "Smithsonian Magazine, Lauren Oster, \"Iceland's Christmas Book Flood Is a Force of Nature\", ১৫ ডিসেম্বর ২০২২। ১৯৪৪ সাল, কাগজে রেশন না থাকা, ক্যাটালগ, বিক্রির ৪০ শতাংশ আর পাঠক জরিপের মূল সূত্র। www.smithsonianmag.com/travel/icelands-christmas-book-flood-is-a-for",
+          "url": "https://www.smithsonianmag.com/travel/icelands-christmas-book-flood-is-a-force-of-nature-180981293/",
+          "type": "secondary"
+        },
+        {
+          "title": "Visit Iceland, \"The Christmas Book Flood\"। নামের অর্থ, ২৪ ডিসেম্বর সন্ধ্যায় বই বিনিময় আর প্রবাদটির সূত্র। www.visiticeland.com/article/book-flood/",
+          "url": "https://www.visiticeland.com/article/book-flood/",
+          "type": "secondary"
+        },
+        {
+          "title": "AFP, Taipei Times, \"Christmas Book Flood a much-loved Icelandic tradition\", ১১ ডিসেম্বর ২০১৯। ২০১৯ ক্যাটালগে ৮৪২ শিরোনাম, ১০ জনে ৭ জন বই কেনেন, বিক্রি ও ভ্যাটের হিসাব। www.taipeitimes.com/News/world/archives/2019/12/11/2003727376",
+          "url": "https://www.taipeitimes.com/News/world/archives/2019/12/11/2003727376",
+          "type": "secondary"
+        },
+        {
+          "title": "BBC News, \"Iceland: Where one in 10 people will publish a book\", ১৩ অক্টোবর ২০১৩ (আর্কাইভ কপি)। জনপ্রিয় দাবিটির উৎস। www.webcitation.org:443/getfile.php?fileid=db80c4ff143a4b81d8b90568aee0f32cc424a682",
+          "url": "https://www.webcitation.org:443/getfile.php?fileid=db80c4ff143a4b81d8b90568aee0f32cc424a682",
+          "type": "secondary"
+        },
+        {
+          "title": "Laken Brooks, \"A Not So Competitive Publishing Culture\", english.org। প্রকাশক সমিতির ব্রিনদিস লোফটসদোতিরের বক্তব্য — বছরে প্রায় প্রতি ৫০০ জনে ১ জন। english.org/wordy-by-nature/not-competitive-publishing-culture/",
+          "url": "https://english.org/wordy-by-nature/not-competitive-publishing-culture/",
+          "type": "secondary"
+        },
+        {
+          "title": "Icelandic Publishing Association সাক্ষাৎকার, icelandliteraturetour.weebly.com। ২০১০–২০১৫ সালে পেশাদার শিরোনামের সংখ্যা আর অনুবাদের অনুপাত। icelandliteraturetour.weebly.com/icelandic-publishing-association.html",
+          "url": "https://icelandliteraturetour.weebly.com/icelandic-publishing-association.html",
+          "type": "secondary"
+        },
+        {
+          "title": "Minneapolis Public Library, \"Jólabókaflóð and Cozy Reading\"। ক্যাটালগের নামের ইতিহাস — অন্য নামে আগের রূপ, Bókatíðindi নাম ১৯৯৫ সাল থেকে। www.mpl.org/blog/now/jolabokaflod-and-cozy-reading",
+          "url": "https://www.mpl.org/blog/now/jolabokaflod-and-cozy-reading",
+          "type": "secondary"
+        },
+        {
+          "title": "University of Wisconsin Digital Collections, kvöldvaka বিবরণ। শীতের সন্ধ্যায় পড়ে শোনানোর আসরের বর্ণনা। digicoll.library.wisc.edu/Jonas/Biography/Bio-Schiott.html",
+          "url": "https://digicoll.library.wisc.edu/Jonas/Biography/Bio-Schiott.html",
+          "type": "secondary"
+        },
+        {
+          "title": "bdnews24 মতামত, \"আইসল্যান্ডের পুস্তক-বন্যা ও বাংলাদেশের পুস্তক-খরা\"। বাংলায় বিষয়টি নিয়ে আগের লেখা। bangla.bdnews24.com/opinion/59087",
+          "url": "https://bangla.bdnews24.com/opinion/59087",
+          "type": "secondary"
+        }
+      ],
       "claims": [],
       "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_XIrv1Mtvs1zUS_MkpPP_14XZboi95BOwHonYe-nhleQazmCrnHAKuQyH6rVPqE38hp8DRdWjAiykUTXOG9iMbgHeSI12N9clpC4X9wre-R3YqOqekoAR4IHd3-aAUazQ7vhbaxAGzqwiJCrwJxSVqhpd_oQ4xnUX-x-jqiHc69TyCGOd5_7JY_O7gck/s72-c/42-1-hero-bookstore-reykjavik.jpg",
       "summary": "রেইকিয়াভিকের একটি বইয়ের দোকানের ভেতর। বই-বন্যার মৌসুমে এমন দোকানগুলোতেই জমে ওঠে উপহার কেনার ভিড়। ছবি: Helgi Halldórsson, Wikimedia Commons, CC BY 2.0। যুদ্ধের অভাব থেকে জন্ম নেও",
@@ -1600,7 +2982,8 @@
       ],
       "era": null,
       "people": [
-        "লিজে মাইটনার"
+        "লিজে মাইটনার",
+        ":লিজে মাইটনার"
       ],
       "places": [],
       "series": null,
@@ -1610,7 +2993,33 @@
       "approx": false,
       "evidenceLevel": null,
       "keyFacts": [],
-      "sources": [],
+      "sources": [
+        {
+          "title": "Sime, Ruth Lewin. Lise Meitner: A Life in Physics (1996)।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "নোবেল পুরস্কার মনোনয়ন আর্কাইভ, nobelprize.org। nobelprize.org/prizes/chemistry/1944/hahn/facts",
+          "url": "https://www.nobelprize.org/prizes/chemistry/1944/hahn/facts/",
+          "type": "secondary"
+        },
+        {
+          "title": "Meitner, L. & Frisch, O.R. \"Disintegration of Uranium by Neutrons.\" Nature (1939)। doi.org/10.1038/143239a0",
+          "url": "https://doi.org/10.1038/143239a0",
+          "type": "secondary"
+        },
+        {
+          "title": "আমেরিকান ইনস্টিটিউট অব ফিজিক্স, মাইটনার জীবনী।",
+          "url": "",
+          "type": "secondary"
+        },
+        {
+          "title": "উইকিমিডিয়া কমন্স, ছবিসমূহ, পাবলিক ডোমেইন।",
+          "url": "",
+          "type": "secondary"
+        }
+      ],
       "claims": [],
       "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjczRyFU6gGAcaXVds2K0b1rIMq4szRHNRXF4HJNsu9KF-o0c0OEM0LgkuEPujwwnCGBQ0IfhvLFsy7ZBh61YxBWx37fAyoBCATR0PyQTbK8eOaO1T3uFINwe1VJott_uGFRCrT0M3qsnpdCjJc1kMgk_zhWeatrWKtEGUzB6WOCP59C8Nf2Ni6o9O4_h8/s72-c/meitner-hero-fix.jpg",
       "summary": "১৯১২ সালে বার্লিনে হান ও মাইটনার। তখন তাঁরা কাইজার ভিলহেল্ম ইনস্টিটিউটে একসঙ্গে তেজস্ক্রিয়তা নিয়ে কাজ করছিলেন। ছবি: উইকিমিডিয়া কমন্স, পাবলিক ডোমেইন। ✍️ নিরব ও আড্ডার দল 🕐 পড়তে",
@@ -1618,9 +3027,998 @@
       "updatedIso": "2026-12-20T19:43:53.432+06:00"
     }
   ],
-  "glossary": [],
+  "quotes": [
+    {
+      "text": "এই আট মিনিটকে উপেক্ষা করা যায়নি বলেই, এই আট মিনিট একাই পুরো জ্যোতির্বিদ্যা সংস্কারের পথ দেখিয়েছে, আর এই কাজের বড় অংশের উপাদান হয়েছে।",
+      "cite": "— ইয়োহানেস কেপলার, Astronomia Nova (১৬০৯), ১৯ নম্বর অধ্যায় (বাংলা অনুবাদ)",
+      "postTitle": "কেপলারের গ্রহের সূত্র: বৃত্ত ভেঙে উপবৃত্ত আঁকলেন কীভাবে?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/johannes-kepler-planetary-laws-ellipse.html",
+      "labels": [
+        "বিজ্ঞানের ইতিহাস"
+      ]
+    },
+    {
+      "text": "বুদ্ধিমান কোনো মানুষ যদি তোমাকে যাওয়ার পরামর্শ দেন, আমি সম্মতি দেব।",
+      "cite": "— বাবা রবার্ট ডারউইনের কথা, চার্লস ডারউইনের আত্মজীবনী অনুযায়ী (বাংলা অনুবাদ)",
+      "postTitle": "ডারউইনের বিগল যাত্রা: ২২ বছরের ছেলেটা জাহাজে উঠতে পারছিল না কেন?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/darwin-hms-beagle-voyage-1831.html",
+      "labels": [
+        "বিজ্ঞানের ইতিহাস"
+      ]
+    },
+    {
+      "text": "এই শিশুটির মৃত্যু অনিবার্য মনে হওয়ায়, তীব্র ও যন্ত্রণাদায়ক উদ্বেগ নিয়েই আমি সিদ্ধান্ত নিলাম — কুকুরের ওপর বারবার সফল হওয়া পদ্ধতিটা জোসেফ মেইস্টারের ওপর প্রয়োগ করব।",
+      "cite": "— লুই পাস্তুর, বিজ্ঞান একাডেমিতে প্রতিবেদন, ২৬ অক্টোবর ১৮৮৫ (বাংলা অনুবাদ)",
+      "postTitle": "লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html",
+      "labels": [
+        "বিজ্ঞানের ইতিহাস"
+      ]
+    },
+    {
+      "text": "আমি পদ ছাড়ছি উদ্বেগ নিয়ে, কিন্তু আশা নিয়েও, আপনাদের প্রজ্ঞা আর মনের জোরের ওপর বিশ্বাস রেখে।",
+      "cite": "— মিখাইল গর্বাচেভ, পদত্যাগের টেলিভিশন ভাষণ, ২৫ ডিসেম্বর ১৯৯১ (বাংলা অনুবাদ)",
+      "postTitle": "সোভিয়েত ইউনিয়নের পতন: শেষ দিন আসলে কোনটা, ৮ না ২৬ ডিসেম্বর?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/soviet-union-dissolution-which-day-1991.html",
+      "labels": [
+        "ইতিহাসের অজানা অধ্যায়"
+      ]
+    },
+    {
+      "text": "নতুন তেজস্ক্রিয় পদার্থটিতে নিশ্চিতভাবেই বেরিয়ামের পরিমাণ অনেক বেশি। তার পরেও তেজস্ক্রিয়তা যথেষ্ট। তাহলে রেডিয়ামের নিজের তেজস্ক্রিয়তা হতে হবে বিপুল।",
+      "cite": "— পিয়ের কুরি, মারি কুরি ও গুস্তাভ বেমোঁ, ২৬ ডিসেম্বর ১৮৯৮ (বাংলা অনুবাদ)",
+      "postTitle": "মারি কুরি রেডিয়াম আবিষ্কার: ঘোষণার দিন হাতে ছিল না কেন?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/marie-curie-radium-discovery-1898.html",
+      "labels": [
+        "বিজ্ঞানের ইতিহাস"
+      ]
+    },
+    {
+      "text": "ঈশ্বরের মুকুট পরানো Charles Augustus, মহান ও শান্তিপ্রিয় রোমানদের সম্রাটের জীবন ও বিজয় হোক",
+      "cite": "— বড়দিনে পুরনো সেন্ট পিটার্সে জনতার তিনবারের অভিনন্দন-ধ্বনি, ২৫ ডিসেম্বর ৮০০",
+      "postTitle": "শার্লমেনের সম্রাট অভিষেক: বড়দিনের প্রার্থনায় হঠাৎ মুকুট, নাকি সাজানো নাটক?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/charlemagne-crowned-emperor-christmas-800.html",
+      "labels": [
+        "বিখ্যাত মানুষের অজানা দিক"
+      ]
+    },
+    {
+      "text": "good morning Englishman, a merry xmas, you no shoot, we no shoot",
+      "cite": "— মেজর জে কিউ হেনরিকেসের বিবরণে জার্মান সৈন্যদের শুভেচ্ছা, ২৪–২৫ ডিসেম্বর ১৯১৪ (National Army Museum)",
+      "postTitle": "১৯১৪-এর ক্রিসমাস ট্রুস: ফুটবল ম্যাচের গল্পটা কতটা সত্যি?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/christmas-truce-1914-football-match-myth.html",
+      "labels": [
+        "যুদ্ধের নেপথ্য"
+      ]
+    },
+    {
+      "text": "There was no referee and no score, no tally at all. It was simply a melee.",
+      "cite": "— আর্নি উইলিয়ামস, ৬ষ্ঠ চেশায়ার রেজিমেন্ট, পরবর্তী সাক্ষাৎকার (Imperial War Museums)",
+      "postTitle": "১৯১৪-এর ক্রিসমাস ট্রুস: ফুটবল ম্যাচের গল্পটা কতটা সত্যি?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/christmas-truce-1914-football-match-myth.html",
+      "labels": [
+        "যুদ্ধের নেপথ্য"
+      ]
+    },
+    {
+      "text": "আয় চলে আয় রে ধূমকেতু, আঁধারে বাঁধ অগ্নিসেতু, দুর্দিনের এই দুর্গশিরে উড়িয়ে দে তোর বিজয়কেতন।",
+      "cite": "— রবীন্দ্রনাথ ঠাকুর, ধূমকেতু পত্রিকার জন্য আশীর্বাণী, ১৯২২",
+      "postTitle": "কাজী নজরুল ইসলামের জীবনী: দুখু মিয়া থেকে জাতীয় কবি",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/kazi-nazrul-islam-jiboni.html",
+      "labels": [
+        "বিখ্যাত মানুষের অজানা দিক"
+      ]
+    },
+    {
+      "text": "আমি ভেবেছিলাম, আমি যদি মৃতদেহগুলোর একজন হতাম? আর সত্যি বলতে, আমার দেহ যদি বন্ধুদের বাঁচিয়ে রাখার কাজে ব্যবহৃত হতো, আমি গর্বিত হতাম। পাহাড়ে আমাদের একটা আলাদা সমাজ গড়ে তুলতে হয়েছিল — সভ্য সমাজগুলোর সমাজ থেকে আলাদা একটা সমাজ। “I thought, what if I would be one of the dead bodies? And let me tell you, I would be proud that my body had been used by my friends as a life project. We had to develop a different society there in the mountains, from the society of the civilised communities.” — ২০১৬ সালে বিবিসিকে বলা — রোবের্তো কানেসা বেঁচে যাওয়া ১৬ জনের একজন, তখন ১৯ বছর বয়সী মেডিকেল ছাত্র",
+      "cite": "",
+      "postTitle": "আন্দেসের ৭২ দিন: ফ্লাইট ৫৭১-এর ১৬ জন কীভাবে ফিরলেন",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/andes-flight-571-72-days-survivors.html",
+      "labels": [
+        "ইতিহাসের অজানা অধ্যায়"
+      ]
+    },
+    {
+      "text": "অসাধারণ ক্রিসমাস উপহার। “a magnificent Christmas present” — ট্রানজিস্টর আবিষ্কার সম্পর্কে উইলিয়াম শকলের পরবর্তী মন্তব্য — উইলিয়াম শকলে বেল ল্যাবসের সলিড-স্টেট দলের নেতা, ১৯৪৭ সালের ডিসেম্বরের আবিষ্কার প্রসঙ্গে",
+      "cite": "",
+      "postTitle": "ট্রানজিস্টর আবিষ্কার: সোনার ফয়েলে বদলে গেল বিশ্ব",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/transistor-bell-labs-1947-invention.html",
+      "labels": [
+        "বিজ্ঞানের ইতিহাস"
+      ]
+    },
+    {
+      "text": "আমরা এত দূর এসেছিলাম চাঁদ খুঁজতে, আর সবচেয়ে গুরুত্বপূর্ণ যা আবিষ্কার করলাম তা হলো পৃথিবী। \"We came all this way to explore the Moon, and the most important thing is that we discovered the Earth.\" — বিল অ্যান্ডার্স অ্যাপোলো ৮, পরে বলা; NASA-র ইতিহাস পাতায় উদ্ধৃত",
+      "cite": "",
+      "postTitle": "অ্যাপোলো ৮ ও আর্থরাইজ ছবি: চাঁদে গিয়ে পৃথিবী আবিষ্কার",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/apollo-8-earthrise-photo-history.html",
+      "labels": [
+        "জিম লাভেল",
+        "ফ্র্যাংক বোরম্যান",
+        "মহাকাশ ও স্পেস রেস"
+      ]
+    },
+    {
+      "text": "নাক্ষত্রিক বায়ুমণ্ডলে এই মৌলগুলোর যে বিপুল পরিমাণ পাওয়া গেছে, তা প্রায় নিশ্চিতভাবেই বাস্তব নয়। “The enormous abundance derived for these elements in the stellar atmosphere is almost certainly not real.” — Stellar Atmospheres থিসিস, ১৯২৫ — সিসিলিয়া পেইন রাসেলের আপত্তির পর থিসিসে যোগ করা লাইন",
+      "cite": "",
+      "postTitle": "সিসিলিয়া পেইন-গাপোশকিন: তারার ভেতরে হাইড্রোজেনের গল্প",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/cecilia-payne-gaposchkin-stars-hydrogen.html",
+      "labels": [
+        "ভুলে যাওয়া নারীরা"
+      ]
+    },
+    {
+      "text": "তিনি যদি বলেন এগুলো ঠিক আছে, তাহলেই আমি যেতে প্রস্তুত। “If she says they're good, then I'm ready to go.” — ক্যাথরিন জনসনের স্মৃতিচারণে জন গ্লেনের কথা, NASA-র বিবরণ অনুযায়ী — জন গ্লেন Friendship 7 যাত্রার আগে, ১৯৬২",
+      "cite": "",
+      "postTitle": "ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html",
+      "labels": [
+        "ভুলে যাওয়া নারীরা"
+      ]
+    },
+    {
+      "text": "মানুষই, আমি বলব। কোনো পেটেন্ট নেই। সূর্যকে কি পেটেন্ট করা যায়? “Well, the people, I would say. There is no patent. Could you patent the sun?” জোনাস সল্ক, Edward R. Murrow-এর সাক্ষাৎকারে, ১২ এপ্রিল ১৯৫৫",
+      "cite": "",
+      "postTitle": "জোনাস সল্ক পোলিও টিকার পেটেন্ট করেননি কেন?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/jonas-salk-polio-vaccine-patent-why-not.html",
+      "labels": [
+        "বিজ্ঞানের ইতিহাস"
+      ]
+    },
+    {
+      "text": "সাহসী, এমনকি বেপরোয়া অনুমান",
+      "cite": "— রবার্ট অ্যান্ড্রুজ মিলিকান, আইনস্টাইনের আলোক-কণা ধারণা সম্পর্কে, ১৯১৬",
+      "postTitle": "আইনস্টাইন আপেক্ষিকতার জন্য নোবেল পাননি কেন?",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/einstein-nobel-relativity-why-not.html",
+      "labels": [
+        "বিজ্ঞানের ইতিহাস"
+      ]
+    },
+    {
+      "text": "সবাই পেটে বই নিয়ে ঘোরে।",
+      "cite": "— আইসল্যান্ডীয় প্রবাদ (að ganga með bók í maganum)",
+      "postTitle": "আইসল্যান্ডের বই-বন্যা: যে দেশে বড়দিনের উপহার মানেই বই",
+      "postUrl": "https://pratnalap.blogspot.com/2026/12/iceland-book-flood.html",
+      "labels": [
+        "এক দেশ এক গল্প"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "অত্যন্ত যৌগিক সংখ্যা",
+      "definition": "যে সংখ্যার ভাজক তার আগের সব সংখ্যার চেয়ে বেশি, যেমন ১২ — এর ভাজক ১, ২, ৩, ৪, ৬, ১২",
+      "postTitle": "শ্রীনিবাস রামানুজন: ডিগ্রি ছাড়া কেরানির চিঠি কেমব্রিজে",
+      "url": "https://pratnalap.blogspot.com/2026/12/srinivasa-ramanujan-hardy-letter-1729.html"
+    },
+    {
+      "term": "অনুসূর",
+      "definition": "কক্ষপথে সূর্যের সবচেয়ে কাছের বিন্দু; এখানে গ্রহের গতি সবচেয়ে বেশি।",
+      "postTitle": "কেপলারের গ্রহের সূত্র: বৃত্ত ভেঙে উপবৃত্ত আঁকলেন কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/johannes-kepler-planetary-laws-ellipse.html"
+    },
+    {
+      "term": "অপসূর",
+      "definition": "কক্ষপথে সূর্যের সবচেয়ে দূরের বিন্দু; এখানে গ্রহের গতি সবচেয়ে কম।",
+      "postTitle": "কেপলারের গ্রহের সূত্র: বৃত্ত ভেঙে উপবৃত্ত আঁকলেন কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/johannes-kepler-planetary-laws-ellipse.html"
+    },
+    {
+      "term": "অবিচ্ছিন্ন ভগ্নাংশ",
+      "definition": "ভগ্নাংশের ভেতরে ভগ্নাংশ, তার ভেতরে আবার ভগ্নাংশ — এমন অসীম কাঠামো, যার মান বের করাই ছিল রামানুজনের বিশেষ দক্ষতা",
+      "postTitle": "শ্রীনিবাস রামানুজন: ডিগ্রি ছাড়া কেরানির চিঠি কেমব্রিজে",
+      "url": "https://pratnalap.blogspot.com/2026/12/srinivasa-ramanujan-hardy-letter-1729.html"
+    },
+    {
+      "term": "অভিনন্দন-ধ্বনি",
+      "definition": "জনতার সম্মিলিত অভিনন্দন-ধ্বনি; রোমান যুগে সম্রাট ঘোষণার সময় এই ধ্বনি দেওয়ার রীতি ছিল",
+      "postTitle": "শার্লমেনের সম্রাট অভিষেক: বড়দিনের প্রার্থনায় হঠাৎ মুকুট, নাকি সাজানো নাটক?",
+      "url": "https://pratnalap.blogspot.com/2026/12/charlemagne-crowned-emperor-christmas-800.html"
+    },
+    {
+      "term": "অর্ধপরিবাহী",
+      "definition": "যে পদার্থ বিদ্যুৎ পরিবহণে ধাতু আর অন্তরকের মাঝামাঝি, আর যার পরিবহণ ক্ষমতা নিয়ন্ত্রণ করা যায়",
+      "postTitle": "ট্রানজিস্টর আবিষ্কার: সোনার ফয়েলে বদলে গেল বিশ্ব",
+      "url": "https://pratnalap.blogspot.com/2026/12/transistor-bell-labs-1947-invention.html"
+    },
+    {
+      "term": "আংশিক কেলাসন",
+      "definition": "মিশ্রণকে বারবার দ্রবীভূত ও কেলাসিত করে সামান্য ধর্মের পার্থক্যের ভিত্তিতে দুটি কাছাকাছি পদার্থ আলাদা করা।",
+      "postTitle": "মারি কুরি রেডিয়াম আবিষ্কার: ঘোষণার দিন হাতে ছিল না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/marie-curie-radium-discovery-1898.html"
+    },
+    {
+      "term": "আন্তর্জাতিক আইনের সত্তা",
+      "definition": "আন্তর্জাতিক আইনে অধিকার ও দায় বহন করতে পারে এমন রাষ্ট্র বা সংস্থা",
+      "postTitle": "সোভিয়েত ইউনিয়নের পতন: শেষ দিন আসলে কোনটা, ৮ না ২৬ ডিসেম্বর?",
+      "url": "https://pratnalap.blogspot.com/2026/12/soviet-union-dissolution-which-day-1991.html"
+    },
+    {
+      "term": "আয়নীকরণ",
+      "definition": "পরমাণু থেকে ইলেকট্রন ছিটকে গিয়ে আয়ন তৈরি হওয়ার প্রক্রিয়া।",
+      "postTitle": "সিসিলিয়া পেইন-গাপোশকিন: তারার ভেতরে হাইড্রোজেনের গল্প",
+      "url": "https://pratnalap.blogspot.com/2026/12/cecilia-payne-gaposchkin-stars-hydrogen.html"
+    },
+    {
+      "term": "আরিয়েরো",
+      "definition": "পাহাড়ি এলাকায় পশু চরানো ও মাল বহনের কাজ করা স্থানীয় মানুষ; স্প্যানিশে আরিয়েরো",
+      "postTitle": "আন্দেসের ৭২ দিন: ফ্লাইট ৫৭১-এর ১৬ জন কীভাবে ফিরলেন",
+      "url": "https://pratnalap.blogspot.com/2026/12/andes-flight-571-72-days-survivors.html"
+    },
+    {
+      "term": "ইনফ্রারেড",
+      "definition": "দৃশ্যমান আলোর চেয়ে লম্বা তরঙ্গের আলো; আমাদের চোখ দেখে না, তাপ হিসেবে টের পাই",
+      "postTitle": "জেমস ওয়েব টেলিস্কোপের ৫ বছর: প্রথম ছবি থেকে আজ",
+      "url": "https://pratnalap.blogspot.com/2026/12/james-webb-telescope-5-years-first-images.html"
+    },
+    {
+      "term": "ইলেকট্রন",
+      "definition": "পরমাণুর ঋণাত্মক আধানযুক্ত ক্ষুদ্র কণা। ধাতুর ভেতরে অনেক ইলেকট্রন তুলনামূলকভাবে মুক্তভাবে চলাচল করতে পারে।",
+      "postTitle": "আইনস্টাইন আপেক্ষিকতার জন্য নোবেল পাননি কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/einstein-nobel-relativity-why-not.html"
+    },
+    {
+      "term": "উত্তরাধিকারের প্রশ্ন",
+      "definition": "এক রাষ্ট্র শেষ হলে তার চুক্তি, সম্পদ ও দায় কার কাছে যাবে, সেই প্রশ্ন",
+      "postTitle": "সোভিয়েত ইউনিয়নের পতন: শেষ দিন আসলে কোনটা, ৮ না ২৬ ডিসেম্বর?",
+      "url": "https://pratnalap.blogspot.com/2026/12/soviet-union-dissolution-which-day-1991.html"
+    },
+    {
+      "term": "উপবৃত্তের",
+      "definition": "চ্যাপ্টা বৃত্তের মতো বক্ররেখা, যার দুটি বিশেষ বিন্দু থাকে, নাম ফোকাস।",
+      "postTitle": "কেপলারের গ্রহের সূত্র: বৃত্ত ভেঙে উপবৃত্ত আঁকলেন কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/johannes-kepler-planetary-laws-ellipse.html"
+    },
+    {
+      "term": "ওপাশটা",
+      "definition": "চাঁদের যে দিকটা পৃথিবী থেকে কখনো দেখা যায় না, কারণ চাঁদ নিজের অক্ষে ঘোরে পৃথিবীকে প্রদক্ষিণের সমান সময়ে।",
+      "postTitle": "অ্যাপোলো ৮ ও আর্থরাইজ ছবি: চাঁদে গিয়ে পৃথিবী আবিষ্কার",
+      "url": "https://pratnalap.blogspot.com/2026/12/apollo-8-earthrise-photo-history.html"
+    },
+    {
+      "term": "কপটিক",
+      "definition": "প্রাচীন মিসরীয় ভাষার শেষ রূপ, গ্রিক হরফে লেখা হতো। মিসরের খ্রিষ্টানদের ধর্মীয় ভাষা হিসেবে টিকে ছিল।",
+      "postTitle": "রোজেটা পাথর: হায়ারোগ্লিফ পড়া গেল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/rosetta-stone-hieroglyphs-deciphered-how.html"
+    },
+    {
+      "term": "কম্পাঙ্ক",
+      "definition": "প্রতি সেকেন্ডে তরঙ্গের কতগুলো পূর্ণ দোলন হয়। দৃশ্যমান আলোয় কম্পাঙ্ক বাড়লে রং লাল দিক থেকে বেগুনি দিকে যায়।",
+      "postTitle": "আইনস্টাইন আপেক্ষিকতার জন্য নোবেল পাননি কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/einstein-nobel-relativity-why-not.html"
+    },
+    {
+      "term": "কাইনেটোস্কোপ",
+      "definition": "এডিসনের কোম্পানির বাক্সের মতো যন্ত্র; ছোট্ট ছিদ্রে চোখ রেখে একবারে একজনই চলন্ত ছবি দেখতে পারত।",
+      "postTitle": "লুমিয়ের ভাইদের প্রথম সিনেমা প্রদর্শনী: ট্রেন-পালানোর গল্প সত্যি?",
+      "url": "https://pratnalap.blogspot.com/2026/12/lumiere-brothers-first-cinema-screening-1895-train-myth.html"
+    },
+    {
+      "term": "কার্টুশ",
+      "definition": "রাজার নাম ঘিরে থাকা ডিম্বাকার বলয়। ফরাসি শব্দের অর্থ ছোট কার্তুজ।",
+      "postTitle": "রোজেটা পাথর: হায়ারোগ্লিফ পড়া গেল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/rosetta-stone-hieroglyphs-deciphered-how.html"
+    },
+    {
+      "term": "কার্য-অপেক্ষক",
+      "definition": "ধাতুর পৃষ্ঠ থেকে একটি ইলেকট্রন বের করতে ন্যূনতম যে শক্তি লাগে। প্রতিটি ধাতুর জন্য এর মান আলাদা।",
+      "postTitle": "আইনস্টাইন আপেক্ষিকতার জন্য নোবেল পাননি কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/einstein-nobel-relativity-why-not.html"
+    },
+    {
+      "term": "কিকঅ্যাবাউট",
+      "definition": "দল-রেফারি-স্কোর ছাড়া সবাই মিলে বল নিয়ে ছোটাছুটি; সাজানো ম্যাচের উল্টো ছবি",
+      "postTitle": "১৯১৪-এর ক্রিসমাস ট্রুস: ফুটবল ম্যাচের গল্পটা কতটা সত্যি?",
+      "url": "https://pratnalap.blogspot.com/2026/12/christmas-truce-1914-football-match-myth.html"
+    },
+    {
+      "term": "কুলুঙ্গি",
+      "definition": "দেয়ালের গায়ে বানানো ছোট খোপ, যেখানে মূর্তি, প্রদীপ বা বইপত্র রাখা হতো।",
+      "postTitle": "শালবন বিহার: রাজার বাড়ি ভেবে খোঁড়া মাটির নিচে বৌদ্ধ নগরী",
+      "url": "https://pratnalap.blogspot.com/2026/12/shalban-vihara-mainamati-buddhist-monastery.html"
+    },
+    {
+      "term": "কোরাম",
+      "definition": "সভা বৈধভাবে বসার জন্য প্রয়োজনীয় ন্যূনতম সদস্য উপস্থিতি",
+      "postTitle": "সোভিয়েত ইউনিয়নের পতন: শেষ দিন আসলে কোনটা, ৮ না ২৬ ডিসেম্বর?",
+      "url": "https://pratnalap.blogspot.com/2026/12/soviet-union-dissolution-which-day-1991.html"
+    },
+    {
+      "term": "ক্রুশ-আকৃতির মন্দির",
+      "definition": "মাটির নকশায় গ্রিক ক্রুশের মতো আকৃতির মন্দির, যার চার বাহুতে ছোট ছোট উপাসনাকক্ষ থাকে।",
+      "postTitle": "শালবন বিহার: রাজার বাড়ি ভেবে খোঁড়া মাটির নিচে বৌদ্ধ নগরী",
+      "url": "https://pratnalap.blogspot.com/2026/12/shalban-vihara-mainamati-buddhist-monastery.html"
+    },
+    {
+      "term": "গজল",
+      "definition": "ফারসি-উর্দু প্রেমের গানের ধারা; বাংলায় এর প্রধান প্রবর্তক নজরুল, তালে বা তাল ছাড়া গাওয়া যায়",
+      "postTitle": "কাজী নজরুল ইসলামের জীবনী: দুখু মিয়া থেকে জাতীয় কবি",
+      "url": "https://pratnalap.blogspot.com/2026/12/kazi-nazrul-islam-jiboni.html"
+    },
+    {
+      "term": "গুপ্তচর",
+      "definition": "শত্রুপক্ষের ভেতরে ঢুকে গোপনে তথ্য সংগ্রহ করে নিজের পক্ষকে জানানো ব্যক্তি।",
+      "postTitle": "কাঁকন বিবি বীর প্রতীক: ভিক্ষুকের ছদ্মবেশে শত্রুশিবিরে",
+      "url": "https://pratnalap.blogspot.com/2026/12/kakon-bibi-bir-protik.html"
+    },
+    {
+      "term": "গেম থিওরি",
+      "definition": "প্রতিপক্ষের সিদ্ধান্তের ওপর ফল নির্ভর করে এমন পরিস্থিতির গাণিতিক বিশ্লেষণ; অর্থনীতি, রাজনীতি ও কৌশলে ব্যবহৃত হয়।",
+      "postTitle": "ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?",
+      "url": "https://pratnalap.blogspot.com/2026/12/john-von-neumann-architecture-edvac-credit.html"
+    },
+    {
+      "term": "গ্রানোডায়োরাইট",
+      "definition": "গ্রানাইটের আত্মীয় এক আগ্নেয় শিলা। পুরোনো বইয়ে রোজেটা পাথরকে কালো ব্যাসল্ট বলা হলেও পরীক্ষায় তা গ্রানোডায়োরাইট।",
+      "postTitle": "রোজেটা পাথর: হায়ারোগ্লিফ পড়া গেল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/rosetta-stone-hieroglyphs-deciphered-how.html"
+    },
+    {
+      "term": "চৌচালা",
+      "definition": "চারদিকে ঢালু ছাদওয়ালা বাংলার ঐতিহ্যবাহী ঘর; বাঁকানো চাল বৃষ্টির পানি গড়িয়ে ফেলে।",
+      "postTitle": "ষাট গম্বুজ মসজিদ: নামে ষাট, গম্বুজের হিসাব মেলে না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/shat-gombuj-mosque-bagerhat-sixty-dom.html"
+    },
+    {
+      "term": "জংশন ট্রানজিস্টর",
+      "definition": "ভিন্ন ধরনের অর্ধপরিবাহীর তিনটি স্তর জোড়া দেওয়া ট্রানজিস্টর নকশা, কারখানায় বানানোর উপযোগী",
+      "postTitle": "ট্রানজিস্টর আবিষ্কার: সোনার ফয়েলে বদলে গেল বিশ্ব",
+      "url": "https://pratnalap.blogspot.com/2026/12/transistor-bell-labs-1947-invention.html"
+    },
+    {
+      "term": "জলাতঙ্ক",
+      "definition": "রেবিস ভাইরাসের সংক্রমণ; লক্ষণ দেখা দিলে প্রায় সব ক্ষেত্রেই মৃত্যু ঘটে, তাই কামড়ের পরপরই টিকা নেওয়াই একমাত্র ভরসা।",
+      "postTitle": "লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html"
+    },
+    {
+      "term": "জীবাশ্ম",
+      "definition": "পাথরে পরিণত হওয়া প্রাচীন প্রাণী বা উদ্ভিদের অবশেষ বা ছাপ।",
+      "postTitle": "ডারউইনের বিগল যাত্রা: ২২ বছরের ছেলেটা জাহাজে উঠতে পারছিল না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/darwin-hms-beagle-voyage-1831.html"
+    },
+    {
+      "term": "ঝুলি",
+      "definition": "ভিক্ষুকের কাঁধে ঝোলানো কাপড়ের থলে।",
+      "postTitle": "কাঁকন বিবি বীর প্রতীক: ভিক্ষুকের ছদ্মবেশে শত্রুশিবিরে",
+      "url": "https://pratnalap.blogspot.com/2026/12/kakon-bibi-bir-protik.html"
+    },
+    {
+      "term": "টেরাকোটা",
+      "definition": "পোড়ামাটির ফলক, যার গায়ে মানুষ, পশুপাখি আর দেবদেবীর ছবি খোদাই করা থাকত।",
+      "postTitle": "সোমপুর মহাবিহার: ১৭৭ কক্ষের পাহাড়পুরে কারা থাকতেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/somapura-mahavihara-paharpur-177-cells.html"
+    },
+    {
+      "term": "ট্রান্স-আর্থ ইনজেকশন",
+      "definition": "চাঁদের কক্ষপথ ছেড়ে পৃথিবীর দিকে ফেরার পথে ঢোকার ইঞ্জিন-ধাক্কা; ইংরেজিতে trans-Earth injection।",
+      "postTitle": "অ্যাপোলো ৮ ও আর্থরাইজ ছবি: চাঁদে গিয়ে পৃথিবী আবিষ্কার",
+      "url": "https://pratnalap.blogspot.com/2026/12/apollo-8-earthrise-photo-history.html"
+    },
+    {
+      "term": "ট্রান্স-লুনার ইনজেকশন",
+      "definition": "পৃথিবীর কক্ষপথ থেকে চাঁদের দিকে যাওয়ার পথে ঢোকার জন্য দেওয়া ইঞ্জিন-ধাক্কা; ইংরেজিতে trans-lunar injection বা TLI।",
+      "postTitle": "অ্যাপোলো ৮ ও আর্থরাইজ ছবি: চাঁদে গিয়ে পৃথিবী আবিষ্কার",
+      "url": "https://pratnalap.blogspot.com/2026/12/apollo-8-earthrise-photo-history.html"
+    },
+    {
+      "term": "ট্রেঞ্চ",
+      "definition": "মাটি খুঁড়ে বানানো লম্বা পরিখা, যেখানে সৈন্যরা আশ্রয় নিয়ে যুদ্ধ করত",
+      "postTitle": "১৯১৪-এর ক্রিসমাস ট্রুস: ফুটবল ম্যাচের গল্পটা কতটা সত্যি?",
+      "url": "https://pratnalap.blogspot.com/2026/12/christmas-truce-1914-football-match-myth.html"
+    },
+    {
+      "term": "ট্র্যাজেক্টরি",
+      "definition": "কোন পথ ধরে মহাকাশযান উঠবে, ঘুরবে ও নামবে — তার হিসাব করা রেখা।",
+      "postTitle": "ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি",
+      "url": "https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html"
+    },
+    {
+      "term": "ডেড রেকনিং",
+      "definition": "শেষ জানা অবস্থান থেকে গতি, দিক আর সময়ের হিসাব করে বর্তমান অবস্থান অনুমান করা; বাতাসের হিসাব ভুল হলে অবস্থানও ভুল হয়",
+      "postTitle": "আন্দেসের ৭২ দিন: ফ্লাইট ৫৭১-এর ১৬ জন কীভাবে ফিরলেন",
+      "url": "https://pratnalap.blogspot.com/2026/12/andes-flight-571-72-days-survivors.html"
+    },
+    {
+      "term": "ডেমোটিক",
+      "definition": "প্রাচীন মিসরীয় ভাষার দৈনন্দিন কাজে ব্যবহৃত টানা হাতের লেখার মতো লিপি।",
+      "postTitle": "রোজেটা পাথর: হায়ারোগ্লিফ পড়া গেল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/rosetta-stone-hieroglyphs-deciphered-how.html"
+    },
+    {
+      "term": "তাম্রলিপি",
+      "definition": "তামার পাতে খোদাই করা রাজকীয় দানপত্র বা ঘোষণা, যাতে জমি দান, রাজার নাম ও বংশের তথ্য লেখা থাকত।",
+      "postTitle": "শালবন বিহার: রাজার বাড়ি ভেবে খোঁড়া মাটির নিচে বৌদ্ধ নগরী",
+      "url": "https://pratnalap.blogspot.com/2026/12/shalban-vihara-mainamati-buddhist-monastery.html"
+    },
+    {
+      "term": "তুষারধস",
+      "definition": "পাহাড়ের ঢাল বেয়ে হঠাৎ নেমে আসা বিশাল বরফের স্তূপ; এর চাপে ও শ্বাসরোধে মানুষ মারা যায়",
+      "postTitle": "আন্দেসের ৭২ দিন: ফ্লাইট ৫৭১-এর ১৬ জন কীভাবে ফিরলেন",
+      "url": "https://pratnalap.blogspot.com/2026/12/andes-flight-571-72-days-survivors.html"
+    },
+    {
+      "term": "তেজস্ক্রিয়তা",
+      "definition": "কিছু মৌলের পরমাণু নিজে নিজে ভেঙে রশ্মি বা কণা ছড়ানোর ধর্ম।",
+      "postTitle": "মারি কুরি রেডিয়াম আবিষ্কার: ঘোষণার দিন হাতে ছিল না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/marie-curie-radium-discovery-1898.html"
+    },
+    {
+      "term": "দুর্বলীকরণের",
+      "definition": "জীবাণু বা ভাইরাসের রোগ করার ক্ষমতা কমিয়ে ফেলা, যাতে শরীরে দিলে রোগ না হয়ে প্রতিরোধ গড়ে ওঠে।",
+      "postTitle": "লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html"
+    },
+    {
+      "term": "দ্বিভাষিক পাঠ",
+      "definition": "একই লেখা দুই ভাষা বা দুই লিপিতে পাশাপাশি থাকা শিলালিপি; অজানা লিপি পড়ার সবচেয়ে শক্ত সেতু।",
+      "postTitle": "সিন্ধু সভ্যতার লিপি: চার হাজার বছরেও পড়া যায়নি কেন",
+      "url": "https://pratnalap.blogspot.com/2026/12/indus-script-why-undeciphered.html"
+    },
+    {
+      "term": "দ্রাবিড়",
+      "definition": "তামিল, তেলুগু, কন্নড়, মালয়ালমসহ দক্ষিণ ভারতের ভাষাগুলোর পরিবার।",
+      "postTitle": "সিন্ধু সভ্যতার লিপি: চার হাজার বছরেও পড়া যায়নি কেন",
+      "url": "https://pratnalap.blogspot.com/2026/12/indus-script-why-undeciphered.html"
+    },
+    {
+      "term": "নরমাল ফল্ট",
+      "definition": "নরমাল ফল্ট বা স্বাভাবিক চ্যুতিতে ভূত্বকের এক পাশ অন্য পাশের তুলনায় নিচে নেমে যায়। এমন চ্যুতি সাধারণত বড় সুনামি তৈরির জন্য অনুকূল নয় বলেই মেসিনার ঢেউ নিয়ে বিতর্ক।",
+      "postTitle": "মেসিনা ভূমিকম্প ১৯০৮: ভোরের কম্পন, কোথাও ১৩ মিটার পর্যন্ত সুনামি",
+      "url": "https://pratnalap.blogspot.com/2026/12/messina-earthquake-tsunami-1908-death-toll.html"
+    },
+    {
+      "term": "নাসিরউদ্দিন মাহমুদ শাহের",
+      "definition": "বাংলার সুলতান, রাজত্বকাল ১৪৩৫–১৪৫৯ সাল; তাঁর আমলেই খান জাহান দক্ষিণ বাংলায় খলিফাতাবাদ গড়েন।",
+      "postTitle": "ষাট গম্বুজ মসজিদ: নামে ষাট, গম্বুজের হিসাব মেলে না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/shat-gombuj-mosque-bagerhat-sixty-dom.html"
+    },
+    {
+      "term": "নিষ্ক্রিয়",
+      "definition": "ভাইরাসকে রাসায়নিক প্রক্রিয়ায় রোগ ঘটাতে অক্ষম করা, যাতে শরীর তাকে চিনে অ্যান্টিবডি তৈরি করতে পারে।",
+      "postTitle": "জোনাস সল্ক পোলিও টিকার পেটেন্ট করেননি কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/jonas-salk-polio-vaccine-patent-why-not.html"
+    },
+    {
+      "term": "নো ম্যানস ল্যান্ড",
+      "definition": "দুই পক্ষের ট্রেঞ্চের মাঝখানের ফাঁকা জমি, যেখানে পা রাখা মানেই গুলির মুখে পড়া",
+      "postTitle": "১৯১৪-এর ক্রিসমাস ট্রুস: ফুটবল ম্যাচের গল্পটা কতটা সত্যি?",
+      "url": "https://pratnalap.blogspot.com/2026/12/christmas-truce-1914-football-match-myth.html"
+    },
+    {
+      "term": "পয়েন্ট-কন্টাক্ট",
+      "definition": "অর্ধপরিবাহীর পৃষ্ঠে দুটি ধাতব বিন্দু-সংস্পর্শ চেপে বসানো প্রথম ট্রানজিস্টর নকশা",
+      "postTitle": "ট্রানজিস্টর আবিষ্কার: সোনার ফয়েলে বদলে গেল বিশ্ব",
+      "url": "https://pratnalap.blogspot.com/2026/12/transistor-bell-labs-1947-invention.html"
+    },
+    {
+      "term": "পরিবর্তনশীল তারা",
+      "definition": "যেসব তারার উজ্জ্বলতা সময়ের সঙ্গে বাড়ে-কমে।",
+      "postTitle": "সিসিলিয়া পেইন-গাপোশকিন: তারার ভেতরে হাইড্রোজেনের গল্প",
+      "url": "https://pratnalap.blogspot.com/2026/12/cecilia-payne-gaposchkin-stars-hydrogen.html"
+    },
+    {
+      "term": "পিকস ডিজিজ",
+      "definition": "মস্তিষ্কের সম্মুখ ও পার্শ্বভাগের স্নায়ুকোষ ধীরে ধীরে ক্ষয়ে যাওয়া বিরল রোগ; এখন ফ্রন্টোটেম্পোরাল ডিমেনশিয়ার অন্তর্ভুক্ত ধরা হয়",
+      "postTitle": "নজরুলের নীরব বছর: ৪৩ বছর বয়সে কেন থেমে গেল বিদ্রোহী কণ্ঠ?",
+      "url": "https://pratnalap.blogspot.com/2026/12/nazruler-nirob-bochor-bakshakti-harano.html"
+    },
+    {
+      "term": "পিচব্লেন্ড",
+      "definition": "ইউরেনিয়ামসমৃদ্ধ কালো খনিজ আকরিক; ইংরেজিতে pitchblende, আজকের নাম ইউরানিনাইট।",
+      "postTitle": "মারি কুরি রেডিয়াম আবিষ্কার: ঘোষণার দিন হাতে ছিল না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/marie-curie-radium-discovery-1898.html"
+    },
+    {
+      "term": "পোস্ট-এক্সপোজার প্রোফিল্যাক্সিস",
+      "definition": "কামড় বা সংস্পর্শের পর রোগ ঠেকাতে দেওয়া চিকিৎসা — ক্ষত ধোয়া, টিকার কোর্স, প্রয়োজনে ইমিউনোগ্লোবুলিন।",
+      "postTitle": "লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html"
+    },
+    {
+      "term": "প্রকৃতিবিদ",
+      "definition": "গাছপালা, প্রাণী ও পাথর পর্যবেক্ষণ ও সংগ্রহ করে প্রকৃতি নিয়ে গবেষণা করেন যিনি।",
+      "postTitle": "ডারউইনের বিগল যাত্রা: ২২ বছরের ছেলেটা জাহাজে উঠতে পারছিল না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/darwin-hms-beagle-voyage-1831.html"
+    },
+    {
+      "term": "প্রাকৃতিক নির্বাচন",
+      "definition": "পরিবেশে টিকে থাকতে সাহায্য করা বংশগত বৈশিষ্ট্য প্রজন্মের পর প্রজন্মে ছড়িয়ে পড়ার প্রক্রিয়া।",
+      "postTitle": "ডারউইনের বিগল যাত্রা: ২২ বছরের ছেলেটা জাহাজে উঠতে পারছিল না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/darwin-hms-beagle-voyage-1831.html"
+    },
+    {
+      "term": "প্লাসিবো",
+      "definition": "দেখতে টিকার মতো হলেও যাতে আসল ওষুধ থাকে না; তুলনার জন্য ব্যবহার করা হয়।",
+      "postTitle": "জোনাস সল্ক পোলিও টিকার পেটেন্ট করেননি কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/jonas-salk-polio-vaccine-patent-why-not.html"
+    },
+    {
+      "term": "ফিউজলাজ",
+      "definition": "বিমানের মূল কাঠামো, যেখানে যাত্রীরা বসেন",
+      "postTitle": "আন্দেসের ৭২ দিন: ফ্লাইট ৫৭১-এর ১৬ জন কীভাবে ফিরলেন",
+      "url": "https://pratnalap.blogspot.com/2026/12/andes-flight-571-72-days-survivors.html"
+    },
+    {
+      "term": "ফোকাসের",
+      "definition": "উপবৃত্তের ভেতরের দুটি বিশেষ বিন্দু; গ্রহের কক্ষপথে সূর্য থাকে এক ফোকাসে, অন্য ফোকাস ফাঁকা।",
+      "postTitle": "কেপলারের গ্রহের সূত্র: বৃত্ত ভেঙে উপবৃত্ত আঁকলেন কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/johannes-kepler-planetary-laws-ellipse.html"
+    },
+    {
+      "term": "ফোটন",
+      "definition": "আলোর শক্তির ক্ষুদ্রতম প্যাকেট। একটি ফোটনের শক্তি তার কম্পাঙ্কের সমানুপাতিক।",
+      "postTitle": "আইনস্টাইন আপেক্ষিকতার জন্য নোবেল পাননি কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/einstein-nobel-relativity-why-not.html"
+    },
+    {
+      "term": "ফ্রেম",
+      "definition": "ফিল্মের একেকটা স্থির ছবি; সেকেন্ডে অনেকগুলো ফ্রেম পরপর দেখালে চোখে চলার ভ্রম তৈরি হয়।",
+      "postTitle": "লুমিয়ের ভাইদের প্রথম সিনেমা প্রদর্শনী: ট্রেন-পালানোর গল্প সত্যি?",
+      "url": "https://pratnalap.blogspot.com/2026/12/lumiere-brothers-first-cinema-screening-1895-train-myth.html"
+    },
+    {
+      "term": "বজ্রযান",
+      "definition": "মহাযান বৌদ্ধধর্মের একটি ধারা, যেখানে মন্ত্র ও তন্ত্রের চর্চা গুরুত্বপূর্ণ ছিল।",
+      "postTitle": "সোমপুর মহাবিহার: ১৭৭ কক্ষের পাহাড়পুরে কারা থাকতেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/somapura-mahavihara-paharpur-177-cells.html"
+    },
+    {
+      "term": "বরেন্দ্র",
+      "definition": "উত্তর বাংলার প্রাচীন জনপদ, আজকের রাজশাহী-রংপুর অঞ্চলের বড় অংশ।",
+      "postTitle": "সোমপুর মহাবিহার: ১৭৭ কক্ষের পাহাড়পুরে কারা থাকতেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/somapura-mahavihara-paharpur-177-cells.html"
+    },
+    {
+      "term": "বর্ণালি",
+      "definition": "কোনো পদার্থের আলো ভেঙে পাওয়া রেখার সারি; প্রতিটি মৌলের রেখার ছাপ আলাদা।",
+      "postTitle": "মারি কুরি রেডিয়াম আবিষ্কার: ঘোষণার দিন হাতে ছিল না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/marie-curie-radium-discovery-1898.html"
+    },
+    {
+      "term": "বাংকার",
+      "definition": "মাটির নিচে বা আড়ালে তৈরি সুরক্ষিত গুলি ছোড়ার অবস্থান।",
+      "postTitle": "কাঁকন বিবি বীর প্রতীক: ভিক্ষুকের ছদ্মবেশে শত্রুশিবিরে",
+      "url": "https://pratnalap.blogspot.com/2026/12/kakon-bibi-bir-protik.html"
+    },
+    {
+      "term": "বায়োস্কোপ",
+      "definition": "সেকালে চলন্ত ছবি দেখার যন্ত্র ও প্রদর্শনীর চলতি নাম; ঢাকায় প্রথম প্রদর্শনীও এই নামেই হয়েছিল।",
+      "postTitle": "লুমিয়ের ভাইদের প্রথম সিনেমা প্রদর্শনী: ট্রেন-পালানোর গল্প সত্যি?",
+      "url": "https://pratnalap.blogspot.com/2026/12/lumiere-brothers-first-cinema-screening-1895-train-myth.html"
+    },
+    {
+      "term": "বিভাজন",
+      "definition": "একটি সংখ্যাকে ধনাত্মক পূর্ণসংখ্যার যোগফল হিসেবে কতভাবে লেখা যায়, ক্রম না ধরে; যেমন ৪ = ৪, ৩+১, ২+২, ২+১+১, ১+১+১+১ — মোট ৫ভাবে",
+      "postTitle": "শ্রীনিবাস রামানুজন: ডিগ্রি ছাড়া কেরানির চিঠি কেমব্রিজে",
+      "url": "https://pratnalap.blogspot.com/2026/12/srinivasa-ramanujan-hardy-letter-1729.html"
+    },
+    {
+      "term": "বিস্ফোরক লেন্সের",
+      "definition": "বিভিন্ন গতির বিস্ফোরক সাজিয়ে বিস্ফোরণের ঢেউকে গোলাকারভাবে ভেতরের দিকে কেন্দ্রীভূত করার ব্যবস্থা।",
+      "postTitle": "ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?",
+      "url": "https://pratnalap.blogspot.com/2026/12/john-von-neumann-architecture-edvac-credit.html"
+    },
+    {
+      "term": "বেরিলিয়াম",
+      "definition": "হালকা ধাতু, প্রচণ্ড ঠান্ডায়ও আকার বদলায় না বলে ওয়েবের আয়নায় ব্যবহৃত",
+      "postTitle": "জেমস ওয়েব টেলিস্কোপের ৫ বছর: প্রথম ছবি থেকে আজ",
+      "url": "https://pratnalap.blogspot.com/2026/12/james-webb-telescope-5-years-first-images.html"
+    },
+    {
+      "term": "ভোটিভ স্তূপ",
+      "definition": "মানত বা স্মরণে বানানো ছোট স্তূপ, সাধারণত ধর্মীয় নিবেদনের অংশ হিসেবে তৈরি।",
+      "postTitle": "শালবন বিহার: রাজার বাড়ি ভেবে খোঁড়া মাটির নিচে বৌদ্ধ নগরী",
+      "url": "https://pratnalap.blogspot.com/2026/12/shalban-vihara-mainamati-buddhist-monastery.html"
+    },
+    {
+      "term": "ভ্যাকুয়াম টিউব",
+      "definition": "কাচের নলের ভেতরে গরম ফিলামেন্ট থেকে ইলেকট্রন ছুটিয়ে সংকেত বিবর্ধিত করা যন্ত্র; বড়, গরম ও ভঙ্গুর",
+      "postTitle": "ট্রানজিস্টর আবিষ্কার: সোনার ফয়েলে বদলে গেল বিশ্ব",
+      "url": "https://pratnalap.blogspot.com/2026/12/transistor-bell-labs-1947-invention.html"
+    },
+    {
+      "term": "মক থিটা ফাংশন",
+      "definition": "রামানুজনের ১২ জানুয়ারি ১৯২০-এর শেষ চিঠিতে ১৭টি উদাহরণসহ বর্ণিত নতুন ধরনের ফাংশন; আধুনিক কাঠামোতে এদের জায়গা স্পষ্ট হয় ২০০২ সালের পর",
+      "postTitle": "শ্রীনিবাস রামানুজন: ডিগ্রি ছাড়া কেরানির চিঠি কেমব্রিজে",
+      "url": "https://pratnalap.blogspot.com/2026/12/srinivasa-ramanujan-hardy-letter-1729.html"
+    },
+    {
+      "term": "মন্টে কার্লো পদ্ধতি",
+      "definition": "এলোমেলো নমুনা বারবার চালিয়ে কঠিন হিসাবের আনুমানিক উত্তর বের করার পদ্ধতি।",
+      "postTitle": "ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?",
+      "url": "https://pratnalap.blogspot.com/2026/12/john-von-neumann-architecture-edvac-credit.html"
+    },
+    {
+      "term": "মহাবিহার",
+      "definition": "বড় বৌদ্ধ বিহার, যেখানে ভিক্ষুরা থাকতেন, পড়াশোনা ও ধ্যান করতেন — সে যুগের আবাসিক বিশ্ববিদ্যালয়ের মতো।",
+      "postTitle": "সোমপুর মহাবিহার: ১৭৭ কক্ষের পাহাড়পুরে কারা থাকতেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/somapura-mahavihara-paharpur-177-cells.html"
+    },
+    {
+      "term": "মানব কম্পিউটার",
+      "definition": "ইলেকট্রনিক কম্পিউটার ব্যাপক হওয়ার আগে জটিল হিসাব হাতে করা পেশাদার গণিতবিদদের এ নামে ডাকা হতো।",
+      "postTitle": "ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি",
+      "url": "https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html"
+    },
+    {
+      "term": "মিনিম্যাক্স উপপাদ্য",
+      "definition": "দুই খেলোয়াড়ের শূন্য-যোগ খেলায় দুজনেই সেরা কৌশল নিলে ফলের একটা নির্দিষ্ট মান থাকে, যা কেউ একা বদলাতে পারে না।",
+      "postTitle": "ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?",
+      "url": "https://pratnalap.blogspot.com/2026/12/john-von-neumann-architecture-edvac-credit.html"
+    },
+    {
+      "term": "মিহরাবের",
+      "definition": "মসজিদের কিবলা দেয়ালে বানানো অর্ধবৃত্তাকার খোপ, যার সামনে দাঁড়িয়ে ইমাম নামাজ পড়ান।",
+      "postTitle": "ষাট গম্বুজ মসজিদ: নামে ষাট, গম্বুজের হিসাব মেলে না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/shat-gombuj-mosque-bagerhat-sixty-dom.html"
+    },
+    {
+      "term": "মেঘনাদ সাহার",
+      "definition": "মেঘনাদ সাহার ১৯২০ সালের তত্ত্ব: তাপমাত্রা বদলালে পরমাণু কতটা আয়নিত হবে, তা হিসাব করা যায়।",
+      "postTitle": "সিসিলিয়া পেইন-গাপোশকিন: তারার ভেতরে হাইড্রোজেনের গল্প",
+      "url": "https://pratnalap.blogspot.com/2026/12/cecilia-payne-gaposchkin-stars-hydrogen.html"
+    },
+    {
+      "term": "মেরুরজ্জু",
+      "definition": "মেরুদণ্ডের ভেতরে থাকা স্নায়ুর মোটা দড়ির মতো অংশ, যা মস্তিষ্কের সঙ্গে শরীরের যোগাযোগ রাখে।",
+      "postTitle": "লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html"
+    },
+    {
+      "term": "মোসফেট",
+      "definition": "ধাতব গেটের বৈদ্যুতিক ক্ষেত্র দিয়ে প্রবাহ নিয়ন্ত্রণ করা ট্রানজিস্টর; আজকের চিপের মূল উপাদান",
+      "postTitle": "ট্রানজিস্টর আবিষ্কার: সোনার ফয়েলে বদলে গেল বিশ্ব",
+      "url": "https://pratnalap.blogspot.com/2026/12/transistor-bell-labs-1947-invention.html"
+    },
+    {
+      "term": "রঁদেভু",
+      "definition": "দুটি মহাকাশযানের কক্ষপথে কাছাকাছি এসে মিলিত হওয়ার প্রক্রিয়া।",
+      "postTitle": "ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি",
+      "url": "https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html"
+    },
+    {
+      "term": "রান-আপ",
+      "definition": "রান-আপ হলো সমুদ্রপৃষ্ঠ থেকে মাপা সেই সর্বোচ্চ উচ্চতা, যেখানে পর্যন্ত সুনামির পানি ডাঙায় উঠেছিল। রাস্তায় পানির গভীরতা আর রান-আপ এক জিনিস নয়।",
+      "postTitle": "মেসিনা ভূমিকম্প ১৯০৮: ভোরের কম্পন, কোথাও ১৩ মিটার পর্যন্ত সুনামি",
+      "url": "https://pratnalap.blogspot.com/2026/12/messina-earthquake-tsunami-1908-death-toll.html"
+    },
+    {
+      "term": "লুনার অরবিট ইনসারশন",
+      "definition": "চাঁদের মাধ্যাকর্ষণে ধরা পড়ে তার চারপাশে ঘুরতে শুরু করার জন্য গতি কমানোর ইঞ্জিন-ধাক্কা; ইংরেজিতে lunar orbit insertion।",
+      "postTitle": "অ্যাপোলো ৮ ও আর্থরাইজ ছবি: চাঁদে গিয়ে পৃথিবী আবিষ্কার",
+      "url": "https://pratnalap.blogspot.com/2026/12/apollo-8-earthrise-photo-history.html"
+    },
+    {
+      "term": "লেটো দল",
+      "definition": "গান, নাচ আর অভিনয় মেশানো গ্রামবাংলার লোকনাট্যের দল; আসরে বসেই গান বাঁধতে হতো",
+      "postTitle": "কাজী নজরুল ইসলামের জীবনী: দুখু মিয়া থেকে জাতীয় কবি",
+      "url": "https://pratnalap.blogspot.com/2026/12/kazi-nazrul-islam-jiboni.html"
+    },
+    {
+      "term": "শর্তসাপেক্ষ এনট্রপি",
+      "definition": "আগের চিহ্ন জানা থাকলে পরের চিহ্ন কতটা অনিশ্চিত থাকে, তার পরিসংখ্যানগত মাপ।",
+      "postTitle": "সিন্ধু সভ্যতার লিপি: চার হাজার বছরেও পড়া যায়নি কেন",
+      "url": "https://pratnalap.blogspot.com/2026/12/indus-script-why-undeciphered.html"
+    },
+    {
+      "term": "শারীরলক্ষণবিদ্যা",
+      "definition": "মুখের গড়ন দেখে মানুষের চরিত্র বিচার করার পুরনো ধারণা; আজ বিজ্ঞানসম্মত বলে ধরা হয় না।",
+      "postTitle": "ডারউইনের বিগল যাত্রা: ২২ বছরের ছেলেটা জাহাজে উঠতে পারছিল না কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/darwin-hms-beagle-voyage-1831.html"
+    },
+    {
+      "term": "শ্রীভবদেব মহাবিহার",
+      "definition": "মহাবিহার মানে বড় বিহার — বৌদ্ধ ভিক্ষুদের আবাস, ধর্মচর্চা ও শিক্ষার বড় কেন্দ্র।",
+      "postTitle": "শালবন বিহার: রাজার বাড়ি ভেবে খোঁড়া মাটির নিচে বৌদ্ধ নগরী",
+      "url": "https://pratnalap.blogspot.com/2026/12/shalban-vihara-mainamati-buddhist-monastery.html"
+    },
+    {
+      "term": "সমতট",
+      "definition": "দক্ষিণ-পূর্ব বাংলার প্রাচীন জনপদ, বর্তমান কুমিল্লা-নোয়াখালী অঞ্চল যার অংশ ছিল।",
+      "postTitle": "শালবন বিহার: রাজার বাড়ি ভেবে খোঁড়া মাটির নিচে বৌদ্ধ নগরী",
+      "url": "https://pratnalap.blogspot.com/2026/12/shalban-vihara-mainamati-buddhist-monastery.html"
+    },
+    {
+      "term": "সানশিল্ড",
+      "definition": "সূর্যের তাপ আটকাতে ওয়েবের নিচে টানানো পাঁচ স্তরের পাতলা পর্দা",
+      "postTitle": "জেমস ওয়েব টেলিস্কোপের ৫ বছর: প্রথম ছবি থেকে আজ",
+      "url": "https://pratnalap.blogspot.com/2026/12/james-webb-telescope-5-years-first-images.html"
+    },
+    {
+      "term": "সাব-অরবিটাল",
+      "definition": "পৃথিবীর পূর্ণ কক্ষপথ না ঘুরে বাঁকা পথে উঠে আবার নেমে আসা যাত্রা।",
+      "postTitle": "ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি",
+      "url": "https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html"
+    },
+    {
+      "term": "সিনেমাটোগ্রাফ",
+      "definition": "লুমিয়েরদের যন্ত্র; একই বাক্সে ক্যামেরা, ফিল্ম ছাপার যন্ত্র আর পর্দায় দেখানোর প্রোজেক্টর — হাতে হাতল ঘুরিয়ে চলত।",
+      "postTitle": "লুমিয়ের ভাইদের প্রথম সিনেমা প্রদর্শনী: ট্রেন-পালানোর গল্প সত্যি?",
+      "url": "https://pratnalap.blogspot.com/2026/12/lumiere-brothers-first-cinema-screening-1895-train-myth.html"
+    },
+    {
+      "term": "সুপ্তিকাল",
+      "definition": "সংক্রমণের পর লক্ষণ দেখা দিতে যে সময় লাগে; জলাতঙ্কে এটা সাধারণত কয়েক সপ্তাহ থেকে কয়েক মাস হতে পারে।",
+      "postTitle": "লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html"
+    },
+    {
+      "term": "স্টিয়াটাইট সিলে",
+      "definition": "নরম পাথর স্টিয়াটাইট খোদাই করে পুড়িয়ে শক্ত করা ছোট সিল; কাদায় ছাপ দেওয়ার কাজে লাগত।",
+      "postTitle": "সিন্ধু সভ্যতার লিপি: চার হাজার বছরেও পড়া যায়নি কেন",
+      "url": "https://pratnalap.blogspot.com/2026/12/indus-script-why-undeciphered.html"
+    },
+    {
+      "term": "স্তম্ভফলক বা স্টেলে",
+      "definition": "খাড়া করে বসানো খোদাই-করা পাথরের ফলক, সাধারণত স্মারক বা ফরমান জানানোর জন্য।",
+      "postTitle": "রোজেটা পাথর: হায়ারোগ্লিফ পড়া গেল কীভাবে?",
+      "url": "https://pratnalap.blogspot.com/2026/12/rosetta-stone-hieroglyphs-deciphered-how.html"
+    },
+    {
+      "term": "স্বাধীন রাষ্ট্রসমূহের কমনওয়েলথ (CIS)",
+      "definition": "সাবেক সোভিয়েত প্রজাতন্ত্রগুলোর সহযোগিতার জোট; এটি কোনো রাষ্ট্র নয়",
+      "postTitle": "সোভিয়েত ইউনিয়নের পতন: শেষ দিন আসলে কোনটা, ৮ না ২৬ ডিসেম্বর?",
+      "url": "https://pratnalap.blogspot.com/2026/12/soviet-union-dissolution-which-day-1991.html"
+    },
+    {
+      "term": "স্যাক্সন",
+      "definition": "জার্মানির স্যাক্সনি অঞ্চলের সৈন্য; দুই পক্ষই তাঁদের তুলনামূলক বিশ্বাসযোগ্য মনে করত বলে Britannica লিখেছে",
+      "postTitle": "১৯১৪-এর ক্রিসমাস ট্রুস: ফুটবল ম্যাচের গল্পটা কতটা সত্যি?",
+      "url": "https://pratnalap.blogspot.com/2026/12/christmas-truce-1914-football-match-myth.html"
+    },
+    {
+      "term": "হাবিলদার",
+      "definition": "সেনাবাহিনীর একটি পদ, সার্জেন্টের সমমর্যাদার; ব্যাটালিয়নের রসদ ও হিসাবের দায়িত্বে থাকতেন",
+      "postTitle": "কাজী নজরুল ইসলামের জীবনী: দুখু মিয়া থেকে জাতীয় কবি",
+      "url": "https://pratnalap.blogspot.com/2026/12/kazi-nazrul-islam-jiboni.html"
+    },
+    {
+      "term": "হারানো নোটবুক",
+      "definition": "রামানুজনের জীবনের শেষ বছরের প্রায় ১৩৮ পৃষ্ঠার আলগা পাতা, ৬০০-র বেশি সূত্র; ১৯৭৬ সালের বসন্তে ট্রিনিটি কলেজের রেন লাইব্রেরিতে জর্জ অ্যান্ড্রুজ খুঁজে পান",
+      "postTitle": "শ্রীনিবাস রামানুজন: ডিগ্রি ছাড়া কেরানির চিঠি কেমব্রিজে",
+      "url": "https://pratnalap.blogspot.com/2026/12/srinivasa-ramanujan-hardy-letter-1729.html"
+    },
+    {
+      "term": "adoratio",
+      "definition": "সম্রাটের সামনে মাথা নত করে সম্মান জানানোর প্রচলিত রীতি",
+      "postTitle": "শার্লমেনের সম্রাট অভিষেক: বড়দিনের প্রার্থনায় হঠাৎ মুকুট, নাকি সাজানো নাটক?",
+      "url": "https://pratnalap.blogspot.com/2026/12/charlemagne-crowned-emperor-christmas-800.html"
+    },
+    {
+      "term": "Bókatíðindi",
+      "definition": "আইসল্যান্ডের প্রকাশক সমিতির বার্ষিক বইয়ের ক্যাটালগ, যেখানে সে বছরের নতুন বইয়ের তালিকা থাকে।",
+      "postTitle": "আইসল্যান্ডের বই-বন্যা: যে দেশে বড়দিনের উপহার মানেই বই",
+      "url": "https://pratnalap.blogspot.com/2026/12/iceland-book-flood.html"
+    },
+    {
+      "term": "Jólabókaflóð",
+      "definition": "আইসল্যান্ডে বড়দিনের আগে নতুন বই প্রকাশ, উপহার দেওয়া আর পড়ার মৌসুম।",
+      "postTitle": "আইসল্যান্ডের বই-বন্যা: যে দেশে বড়দিনের উপহার মানেই বই",
+      "url": "https://pratnalap.blogspot.com/2026/12/iceland-book-flood.html"
+    },
+    {
+      "term": "kvöldvaka",
+      "definition": "শীতের সন্ধ্যায় কাজের ফাঁকে একজন পড়ে শোনাতেন, বাকিরা শুনতেন — পুরনো আইসল্যান্ডীয় খামারবাড়ির সান্ধ্য আসর।",
+      "postTitle": "আইসল্যান্ডের বই-বন্যা: যে দেশে বড়দিনের উপহার মানেই বই",
+      "url": "https://pratnalap.blogspot.com/2026/12/iceland-book-flood.html"
+    },
+    {
+      "term": "L2 ল্যাগ্রাঞ্জ বিন্দু",
+      "definition": "সূর্য-পৃথিবীর এমন বিন্দু যেখানে দুইয়ের মাধ্যাকর্ষণ মিলে যানটাকে স্থির রাখতে কম জ্বালানি লাগে",
+      "postTitle": "জেমস ওয়েব টেলিস্কোপের ৫ বছর: প্রথম ছবি থেকে আজ",
+      "url": "https://pratnalap.blogspot.com/2026/12/james-webb-telescope-5-years-first-images.html"
+    },
+    {
+      "term": "March of Dimes",
+      "definition": "দশ সেন্টের মুদ্রাকে ডাইম বলা হয়। সাধারণ মানুষের ছোট অনুদান সংগ্রহের অভিযানের নাম ছিল March of Dimes।",
+      "postTitle": "জোনাস সল্ক পোলিও টিকার পেটেন্ট করেননি কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/jonas-salk-polio-vaccine-patent-why-not.html"
+    },
+    {
+      "term": "Mw ৭.১",
+      "definition": "মোমেন্ট ম্যাগনিচিউড (Mw) ভূমিকম্পের উৎসে মুক্ত শক্তির আধুনিক পরিমাপ; একটি ভূমিকম্পের মাত্রা একটাই। তীব্রতা আলাদা: কোনো জায়গায় কম্পন ও ক্ষতি কতটা হলো, তা জায়গাভেদে বদলায়।",
+      "postTitle": "মেসিনা ভূমিকম্প ১৯০৮: ভোরের কম্পন, কোথাও ১৩ মিটার পর্যন্ত সুনামি",
+      "url": "https://pratnalap.blogspot.com/2026/12/messina-earthquake-tsunami-1908-death-toll.html"
+    },
+    {
+      "term": "NACA",
+      "definition": "National Advisory Committee for Aeronautics — ১৯৫৮ সালে এই সংস্থার ভিত্তিতেই NASA গঠিত হয়।",
+      "postTitle": "ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি",
+      "url": "https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html"
+    },
+    {
+      "term": "novelty বা নতুনত্বের শর্ত",
+      "definition": "পেটেন্ট পেতে আবিষ্কারকে আগের জানা পদ্ধতির তুলনায় যথেষ্ট নতুন হতে হয়; এই শর্তকেই novelty বলা হয়।",
+      "postTitle": "জোনাস সল্ক পোলিও টিকার পেটেন্ট করেননি কেন?",
+      "url": "https://pratnalap.blogspot.com/2026/12/jonas-salk-polio-vaccine-patent-why-not.html"
+    }
+  ],
   "collections": [],
-  "paths": [],
+  "paths": [
+    {
+      "id": "cat-বিজ্ঞানের ইতিহাস",
+      "title": "বিজ্ঞানের ইতিহাস",
+      "intro": "‘বিজ্ঞানের ইতিহাস’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
+      "items": [
+        {
+          "title": "আইনস্টাইন আপেক্ষিকতার জন্য নোবেল পাননি কেন?",
+          "url": "https://pratnalap.blogspot.com/2026/12/einstein-nobel-relativity-why-not.html",
+          "eventStart": null
+        },
+        {
+          "title": "রোজেটা পাথর: হায়ারোগ্লিফ পড়া গেল কীভাবে?",
+          "url": "https://pratnalap.blogspot.com/2026/12/rosetta-stone-hieroglyphs-deciphered-how.html",
+          "eventStart": -196
+        },
+        {
+          "title": "কেপলারের গ্রহের সূত্র: বৃত্ত ভেঙে উপবৃত্ত আঁকলেন কীভাবে?",
+          "url": "https://pratnalap.blogspot.com/2026/12/johannes-kepler-planetary-laws-ellipse.html",
+          "eventStart": 1571
+        },
+        {
+          "title": "ডারউইনের বিগল যাত্রা: ২২ বছরের ছেলেটা জাহাজে উঠতে পারছিল না কেন?",
+          "url": "https://pratnalap.blogspot.com/2026/12/darwin-hms-beagle-voyage-1831.html",
+          "eventStart": 1831
+        },
+        {
+          "title": "লুই পাস্তুর ও জলাতঙ্কের টিকা: কুকুরে কামড়ানো ছেলেটা বাঁচল কীভাবে?",
+          "url": "https://pratnalap.blogspot.com/2026/12/louis-pasteur-rabies-vaccine-joseph-meister.html",
+          "eventStart": 1885
+        },
+        {
+          "title": "শ্রীনিবাস রামানুজন: ডিগ্রি ছাড়া কেরানির চিঠি কেমব্রিজে",
+          "url": "https://pratnalap.blogspot.com/2026/12/srinivasa-ramanujan-hardy-letter-1729.html",
+          "eventStart": 1887
+        },
+        {
+          "title": "লুমিয়ের ভাইদের প্রথম সিনেমা প্রদর্শনী: ট্রেন-পালানোর গল্প সত্যি?",
+          "url": "https://pratnalap.blogspot.com/2026/12/lumiere-brothers-first-cinema-screening-1895-train-myth.html",
+          "eventStart": 1895
+        },
+        {
+          "title": "মারি কুরি রেডিয়াম আবিষ্কার: ঘোষণার দিন হাতে ছিল না কেন?",
+          "url": "https://pratnalap.blogspot.com/2026/12/marie-curie-radium-discovery-1898.html",
+          "eventStart": 1898
+        },
+        {
+          "title": "ভন নিউম্যান আর্কিটেকচার: ফোনের ভেতরের নকশায় কার নাম, কার কাজ?",
+          "url": "https://pratnalap.blogspot.com/2026/12/john-von-neumann-architecture-edvac-credit.html",
+          "eventStart": 1903
+        },
+        {
+          "title": "ট্রানজিস্টর আবিষ্কার: সোনার ফয়েলে বদলে গেল বিশ্ব",
+          "url": "https://pratnalap.blogspot.com/2026/12/transistor-bell-labs-1947-invention.html",
+          "eventStart": 1947
+        },
+        {
+          "title": "জোনাস সল্ক পোলিও টিকার পেটেন্ট করেননি কেন?",
+          "url": "https://pratnalap.blogspot.com/2026/12/jonas-salk-polio-vaccine-patent-why-not.html",
+          "eventStart": 1955
+        }
+      ]
+    },
+    {
+      "id": "cat-ভুলে যাওয়া নারীরা",
+      "title": "ভুলে যাওয়া নারীরা",
+      "intro": "‘ভুলে যাওয়া নারীরা’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
+      "items": [
+        {
+          "title": "লিজে মাইটনার: বরফে হাঁটতে হাঁটতে পরমাণু ভাঙার রহস্য",
+          "url": "https://pratnalap.blogspot.com/2026/12/lise-meitner.html",
+          "eventStart": null
+        },
+        {
+          "title": "সিসিলিয়া পেইন-গাপোশকিন: তারার ভেতরে হাইড্রোজেনের গল্প",
+          "url": "https://pratnalap.blogspot.com/2026/12/cecilia-payne-gaposchkin-stars-hydrogen.html",
+          "eventStart": 1900
+        },
+        {
+          "title": "ক্যাথরিন জনসন: কম্পিউটারের হিসাব যাচাই করেছিলেন যিনি",
+          "url": "https://pratnalap.blogspot.com/2026/12/katherine-johnson-john-glenn-check-numbers.html",
+          "eventStart": 1918
+        },
+        {
+          "title": "হেনরিয়েটা ল্যাকস ও HeLa কোষ: অজান্তে নেওয়া টিস্যুর গল্প",
+          "url": "https://pratnalap.blogspot.com/2026/12/henrietta-lacks-hela-cells-immortal.html",
+          "eventStart": 1951
+        },
+        {
+          "title": "কাঁকন বিবি বীর প্রতীক: ভিক্ষুকের ছদ্মবেশে শত্রুশিবিরে",
+          "url": "https://pratnalap.blogspot.com/2026/12/kakon-bibi-bir-protik.html",
+          "eventStart": 1971
+        }
+      ]
+    },
+    {
+      "id": "cat-অজানা বাংলাদেশ",
+      "title": "অজানা বাংলাদেশ",
+      "intro": "‘অজানা বাংলাদেশ’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
+      "items": [
+        {
+          "title": "শালবন বিহার: রাজার বাড়ি ভেবে খোঁড়া মাটির নিচে বৌদ্ধ নগরী",
+          "url": "https://pratnalap.blogspot.com/2026/12/shalban-vihara-mainamati-buddhist-monastery.html",
+          "eventStart": 700
+        },
+        {
+          "title": "সোমপুর মহাবিহার: ১৭৭ কক্ষের পাহাড়পুরে কারা থাকতেন?",
+          "url": "https://pratnalap.blogspot.com/2026/12/somapura-mahavihara-paharpur-177-cells.html",
+          "eventStart": 770
+        },
+        {
+          "title": "ষাট গম্বুজ মসজিদ: নামে ষাট, গম্বুজের হিসাব মেলে না কেন?",
+          "url": "https://pratnalap.blogspot.com/2026/12/shat-gombuj-mosque-bagerhat-sixty-dom.html",
+          "eventStart": 1450
+        },
+        {
+          "title": "২০০৪ সালের সুনামিতে বাংলাদেশ কেন তুলনামূলক বেঁচে গেল?",
+          "url": "https://pratnalap.blogspot.com/2026/12/2004-tsunami-bangladesh-why-spared.html",
+          "eventStart": 2004
+        }
+      ]
+    },
+    {
+      "id": "cat-ইতিহাসের অজানা অধ্যায়",
+      "title": "ইতিহাসের অজানা অধ্যায়",
+      "intro": "‘ইতিহাসের অজানা অধ্যায়’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
+      "items": [
+        {
+          "title": "মেসিনা ভূমিকম্প ১৯০৮: ভোরের কম্পন, কোথাও ১৩ মিটার পর্যন্ত সুনামি",
+          "url": "https://pratnalap.blogspot.com/2026/12/messina-earthquake-tsunami-1908-death-toll.html",
+          "eventStart": 1908
+        },
+        {
+          "title": "আন্দেসের ৭২ দিন: ফ্লাইট ৫৭১-এর ১৬ জন কীভাবে ফিরলেন",
+          "url": "https://pratnalap.blogspot.com/2026/12/andes-flight-571-72-days-survivors.html",
+          "eventStart": 1972
+        },
+        {
+          "title": "সোভিয়েত ইউনিয়নের পতন: শেষ দিন আসলে কোনটা, ৮ না ২৬ ডিসেম্বর?",
+          "url": "https://pratnalap.blogspot.com/2026/12/soviet-union-dissolution-which-day-1991.html",
+          "eventStart": 1991
+        }
+      ]
+    },
+    {
+      "id": "cat-বিখ্যাত মানুষের অজানা দিক",
+      "title": "বিখ্যাত মানুষের অজানা দিক",
+      "intro": "‘বিখ্যাত মানুষের অজানা দিক’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
+      "items": [
+        {
+          "title": "শার্লমেনের সম্রাট অভিষেক: বড়দিনের প্রার্থনায় হঠাৎ মুকুট, নাকি সাজানো নাটক?",
+          "url": "https://pratnalap.blogspot.com/2026/12/charlemagne-crowned-emperor-christmas-800.html",
+          "eventStart": 800
+        },
+        {
+          "title": "কাজী নজরুল ইসলামের জীবনী: দুখু মিয়া থেকে জাতীয় কবি",
+          "url": "https://pratnalap.blogspot.com/2026/12/kazi-nazrul-islam-jiboni.html",
+          "eventStart": 1899
+        },
+        {
+          "title": "নজরুলের নীরব বছর: ৪৩ বছর বয়সে কেন থেমে গেল বিদ্রোহী কণ্ঠ?",
+          "url": "https://pratnalap.blogspot.com/2026/12/nazruler-nirob-bochor-bakshakti-harano.html",
+          "eventStart": 1942
+        }
+      ]
+    },
+    {
+      "id": "cat-মহাকাশ ও স্পেস রেস",
+      "title": "মহাকাশ ও স্পেস রেস",
+      "intro": "‘মহাকাশ ও স্পেস রেস’ বিভাগের নির্বাচিত প্রামাণ্য গল্পগুলো ধারাবাহিক ক্রমে পড়ুন।",
+      "items": [
+        {
+          "title": "অ্যাপোলো ৮ ও আর্থরাইজ ছবি: চাঁদে গিয়ে পৃথিবী আবিষ্কার",
+          "url": "https://pratnalap.blogspot.com/2026/12/apollo-8-earthrise-photo-history.html",
+          "eventStart": 1968
+        },
+        {
+          "title": "জেমস ওয়েব টেলিস্কোপের ৫ বছর: প্রথম ছবি থেকে আজ",
+          "url": "https://pratnalap.blogspot.com/2026/12/james-webb-telescope-5-years-first-images.html",
+          "eventStart": 2021
+        }
+      ]
+    }
+  ],
   "teacherPacks": [],
   "compare": [],
   "quizPool": [],

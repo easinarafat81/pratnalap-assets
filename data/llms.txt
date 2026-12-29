@@ -1,15 +1,30 @@
 # প্রত্নালাপ (Pratnalap)
 
-> বাংলা ভাষায় ইতিহাস, প্রত্নতত্ত্ব, বিজ্ঞান, মহাকাশ অভিযান, যুদ্ধের নেপথ্য এবং অজানা বাংলাদেশের প্রামাণ্য গল্প ও বিশ্লেষণমূলক সম্পাদকীয় প্ল্যাটফর্ম।
+> বাংলা ভাষায় ইতিহাস, প্রত্নতত্ত্ব, বিজ্ঞান, মহাকাশ অভিযান, যুদ্ধের নেপথ্য এবং অজানা বাংলাদেশের প্রামাণ্য গল্প ও বিশ্লেষণমূলক সম্পাদকীয় প্ল্যাটফর্ম। সম্পাদক: Easin Arafat।
 
-## Core Pages
+## Editorial & Policy Pages
 - [হোমপাতা](https://pratnalap.blogspot.com/): সাম্প্রতিক ও নির্বাচিত ঐতিহাসিক নিবন্ধ
-- [আমাদের সম্পর্কে](https://pratnalap.blogspot.com/p/about.html): সম্পাদকীয় দর্শন ও প্রামাণ্যতা নীতি
+- [আমাদের সম্পর্কে](https://pratnalap.blogspot.com/p/about.html): সম্পাদকীয় দর্শন, তথ্য যাচাই ও প্রামাণ্যতা নীতি
+- [লেখক পরিচিতি](https://pratnalap.blogspot.com/p/author.html): লেখক ও সম্পাদক Easin Arafat-এর পরিচিতি
+- [আড্ডার বন্ধুরা](https://pratnalap.blogspot.com/p/addar-bondhura.html): প্রত্নালাপের গল্প বলার সাত চরিত্রের পরিচিতি
+- [যোগাযোগ](https://pratnalap.blogspot.com/p/contact.html): সংশোধনী, পরামর্শ ও সম্পাদকীয় যোগাযোগ
 - [সংশোধনী নীতিমালা](https://pratnalap.blogspot.com/p/correction-policy.html): তথ্য যাচাই ও স্বচ্ছ সংশোধনী পদ্ধতি
-- [টাইমলাইন](https://pratnalap.blogspot.com/p/timeline.html): কালানুক্রমিক ইতিহাস
-- [মানচিত্র](https://pratnalap.blogspot.com/p/atlas.html): স্থানভিত্তিক ঐতিহাসিক মানচিত্র
-- [তথ্যসূত্র](https://pratnalap.blogspot.com/p/sources.html): প্রাথমিক ও মাধ্যমিক রেফারেন্স সূচি
-- [শব্দকোষ](https://pratnalap.blogspot.com/p/glossary.html): ঐতিহাসিক ও বৈজ্ঞানিক পরিভাষা
+- [গোপনীয়তা নীতি](https://pratnalap.blogspot.com/p/privacy-policy.html): পাঠকের গোপনীয়তা ও ব্রাউজার স্টোরেজ নীতি
+- [ব্যবহারের শর্তাবলি](https://pratnalap.blogspot.com/p/terms-and-conditions.html): কপিরাইট ও ব্যবহারের শর্ত
+- [দাবিত্যাগ](https://pratnalap.blogspot.com/p/disclaimer.html): ঐতিহাসিক ও বৈজ্ঞানিক তথ্যসূত্রের সীমাবদ্ধতা
+
+## Interactive Research Hubs & Archives
+- [ঐতিহাসিক টাইমলাইন](https://pratnalap.blogspot.com/p/timeline.html): কালানুক্রমিক ইতিহাস ও শতাব্দীভিত্তিক ঘটনাপঞ্জি
+- [সভ্যতা ও যুগ](https://pratnalap.blogspot.com/p/eras.html): প্রাচীন যুগ থেকে সমকালীন ইতিহাস
+- [ঐতিহাসিক ব্যক্তিত্ব](https://pratnalap.blogspot.com/p/figures.html): ইতিহাস ও বিজ্ঞানের বিস্মৃত ও গুরুত্বপূর্ণ মানুষ
+- [ঐতিহাসিক মানচিত্র](https://pratnalap.blogspot.com/p/atlas.html): স্থান ও স্থানাঙ্কভিত্তিক ঐতিহাসিক মানচিত্র
+- [ঐতিহাসিক শব্দকোষ](https://pratnalap.blogspot.com/p/glossary.html): ঐতিহাসিক ও বৈজ্ঞানিক পরিভাষার বাংলা ব্যাখ্যা
+- [তথ্যসূত্র ও আর্কাইভ](https://pratnalap.blogspot.com/p/sources.html): প্রাথমিক ও মাধ্যমিক রেফারেন্স গ্রন্থপঞ্জি
+- [ঐতিহাসিক পাঠক্রম](https://pratnalap.blogspot.com/p/paths.html): বিষয়ভিত্তিক ধারাবাহিক পাঠতালিকা
+- [ঐতিহাসিক উক্তি সংগ্রহ](https://pratnalap.blogspot.com/p/quotes.html): প্রামাণ্য উক্তি ও মূল প্রবন্ধের সূত্র
+- [সাম্প্রতিক হালনাগাদ](https://pratnalap.blogspot.com/p/updates.html): নতুন প্রকাশিত ও পরিমার্জিত নিবন্ধের তালিকা
+- [ইতিহাস কুইজ](https://pratnalap.blogspot.com/p/quiz.html): ব্যাখ্যা ও সূত্রসহ ইন্টারেক্টিভ ইতিহাস কুইজ
+- [সম্পূর্ণ সাইটম্যাপ](https://pratnalap.blogspot.com/p/sitemap.html): সকল নিবন্ধ ও বিভাগের পূর্ণাঙ্গ সূচি
 
 ## Categories
 - [বিজ্ঞানের ইতিহাস](https://pratnalap.blogspot.com/search/label/%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%87%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8): 11টি নিবন্ধ
