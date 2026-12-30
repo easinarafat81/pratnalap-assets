@@ -59,7 +59,18 @@ jobs:
           git add assets/fonts/*.woff2
           if ! git diff --cached --quiet; then
             git commit -m "perf(fonts): generate Bengali + Latin subsetted Bornomala WOFF2 fonts"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main || true
+              if git push; then break; fi
+              sleep 3
+            done
           else
             echo "Font subsets unchanged."
           fi
+
+      - name: Purge jsDelivr @main font cache
+        run: |
+          for f in Bornomala-Regular-bn.woff2 Bornomala-Regular-latin.woff2 Bornomala-Bold-bn.woff2 Bornomala-Bold-latin.woff2; do
+            curl -fsSL "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/assets/fonts/${f}" || true
+            echo ""
+          done

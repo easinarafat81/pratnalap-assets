@@ -431,11 +431,12 @@ function extractKeyFactsFromHtml(html, meta) {
       .replace(/<figure[\s\S]*?<\/figure>/gi, ' ')
       .replace(/<div[^>]*class=["'][^"']*(?:dp-sources|dp-quiz)[^"']*["'][^>]*>[\s\S]*?<\/div>/gi, ' ');
     const paras = cleanBody.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
+    const ADDA_SCENE_RE = /(?:চায়ের দোকানে|চায়ের দোকানে|আড্ডায়|আড্ডায়|বলল,|বলল—|হাসল,|জিজ্ঞেস করল|মাথা নাড়ল|কাপ নামিয়ে|টেবিলে রেখে)/;
     for (const rp of paras) {
       const txt = stripHtml(rp);
-      if (txt.length < 40 || CAPTION_LEAK_RE.test(txt) || ADDA_SPEAKER_RE.test(txt)) continue;
+      if (txt.length < 40 || CAPTION_LEAK_RE.test(txt) || ADDA_SPEAKER_RE.test(txt) || ADDA_SCENE_RE.test(txt)) continue;
       const firstSent = (txt.match(/[^।!?]+[।!?]?/) || [txt])[0].trim();
-      if (firstSent.length >= 28 && firstSent.length <= 210) push(firstSent);
+      if (firstSent.length >= 28 && firstSent.length <= 210 && !ADDA_SCENE_RE.test(firstSent)) push(firstSent);
       if (out.length >= 4) break;
     }
   }
@@ -846,6 +847,7 @@ function buildLlmsTxt(posts) {
     `- [ঐতিহাসিক উক্তি সংগ্রহ](${BLOG_ORIGIN}/p/quotes.html): প্রামাণ্য উক্তি ও মূল প্রবন্ধের সূত্র`,
     `- [ইতিহাসের এই দিনে](${BLOG_ORIGIN}/p/on-this-day_0633465850.html): তারিখ ও মাসভিত্তিক ঐতিহাসিক ঘটনাপঞ্জি`,
     `- [সাম্প্রতিক হালনাগাদ](${BLOG_ORIGIN}/p/updates.html): নতুন প্রকাশিত ও পরিমার্জিত নিবন্ধের তালিকা`,
+    `- [ঐতিহাসিক তুলনা করুন](${BLOG_ORIGIN}/p/compare.html): ঐতিহাসিক ব্যক্তিত্ব, আবিষ্কার ও ঘটনার পাশাপাশি তুলনামূলক বিশ্লেষণ`,
     `- [ইতিহাস কুইজ](${BLOG_ORIGIN}/p/quiz.html): ব্যাখ্যা ও সূত্রসহ ইন্টারেক্টিভ ইতিহাস কুইজ`,
     `- [সম্পূর্ণ সাইটম্যাপ](${BLOG_ORIGIN}/p/sitemap.html): সকল ${posts.length}টি নিবন্ধ ও বিভাগের পূর্ণাঙ্গ সূচি`,
     '',
@@ -1050,7 +1052,8 @@ async function main() {
     paths: buildAutoPaths(posts),
     teacherPacks: [],
     compare: autoCompare,
-    quizPool: autoQuizPool,
+    quizPoolTotal: autoQuizPool.length,
+    quizPool: [],
     images: [],
     sourceDocs: [],
     corrections: []
@@ -1064,13 +1067,6 @@ async function main() {
       for (const k of ['collections', 'teacherPacks', 'images', 'sourceDocs', 'corrections']) {
         if (Array.isArray(prev[k]) && prev[k].length) centralIndex[k] = prev[k];
       }
-      if (Array.isArray(prev.quizPool) && prev.quizPool.length > autoQuizPool.length) {
-        const mergedQ = new Map(autoQuizPool.map(x => [x.q.slice(0, 90), x]));
-        for (const q of prev.quizPool) {
-          if (q && q.q && !mergedQ.has(q.q.slice(0, 90))) mergedQ.set(q.q.slice(0, 90), q);
-        }
-        centralIndex.quizPool = [...mergedQ.values()];
-      }
       if (Array.isArray(prev.compare) && prev.compare.length > autoCompare.length) {
         centralIndex.compare = prev.compare;
       }
@@ -1083,6 +1079,22 @@ async function main() {
       }
     } catch {}
   }
+
+  // Normalized compact quiz pool JSON (lazy-loaded only on /p/quiz.html so pratnalap-index.json stays fast & lean)
+  const qpPostIdx = new Map();
+  const qpPosts = [];
+  const qpItems = [];
+  for (const qi of autoQuizPool) {
+    const uKey = qi.postUrl || qi.postTitle || '';
+    let pIdx = qpPostIdx.get(uKey);
+    if (pIdx === undefined) {
+      pIdx = qpPosts.length;
+      qpPostIdx.set(uKey, pIdx);
+      qpPosts.push({ t: qi.postTitle || '', u: qi.postUrl || '', c: qi.cat || '', e: qi.era || '' });
+    }
+    qpItems.push({ q: qi.q, o: qi.opts, a: qi.ans, x: qi.explain || '', p: pIdx });
+  }
+  const compactQuizPool = { v: 2, generatedAt: centralIndex.generatedAt, total: qpItems.length, posts: qpPosts, items: qpItems };
 
   // Enriched compact search index (posts + people + places + era for fast client Command Palette)
   const searchIndex = posts.map(p => ({
@@ -1105,9 +1117,9 @@ async function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'llms.txt'), buildLlmsTxt(posts), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'llms-full.txt'), buildLlmsFullTxt(posts, quotes, centralIndex.glossary), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'ard.json'), JSON.stringify(buildArdManifest(posts), null, 2) + '\n', 'utf8');
-  fs.writeFileSync(path.join(OUT_DIR, 'quiz-pool.json'), JSON.stringify(centralIndex.quizPool), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'quiz-pool.json'), JSON.stringify(compactQuizPool), 'utf8');
 
-  console.log(`Wrote pratnalap-index.json (${posts.length} posts, ${quotes.length} quotes, ${centralIndex.glossary.length} glossary, ${centralIndex.quizPool.length} quizQs, ${centralIndex.paths.length} paths, ${centralIndex.compare.length} compare pairs)`);
+  console.log(`Wrote pratnalap-index.json (${posts.length} posts, ${quotes.length} quotes, ${centralIndex.glossary.length} glossary, ${compactQuizPool.total} quizQs in quiz-pool.json, ${centralIndex.paths.length} paths, ${centralIndex.compare.length} compare pairs)`);
   console.log(`Editorial Audit: missingSources=${editorialAudit.counts.missingSources}, badLabels=${editorialAudit.counts.badLabels}, unmappedPlaces=${editorialAudit.counts.unmappedPlaces}, onThisDayDated=${posts.filter(p => p.eventMonthDay).length}/${posts.length}`);
 
   await sendTelegramAudit(editorialAudit);
