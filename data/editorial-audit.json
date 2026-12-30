@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2026-12-30T11:24:22.356Z",
-  "totalPosts": 80,
+  "generatedAt": "2026-12-30T14:53:53.534Z",
+  "totalPosts": 82,
   "counts": {
     "missingSources": 0,
     "missingEventStart": 5,
     "missingMonthDay": 45,
     "missingKeyFacts": 0,
     "badLabels": 0,
-    "unmappedPlaces": 2
+    "unmappedPlaces": 3
   },
   "missingSources": [],
   "badLabels": [],
   "unmappedPlaces": [
+    "বাগদাদ",
     "মস্কো",
     "মাউন্ট উইলসন"
   ]
