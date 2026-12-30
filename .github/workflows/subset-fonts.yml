@@ -1,0 +1,65 @@
+name: Subset Bornomala Webfonts (Bengali + Latin WOFF2)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/subset-fonts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  subset-fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout assets repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install fonttools and brotli
+        run: pip install --quiet fonttools brotli
+
+      - name: Download & subset Bornomala Regular and Bold WOFF2
+        run: |
+          mkdir -p /tmp/fonts assets/fonts
+          BASE="https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-fonts@ab33f0407048b18649b8e0e4dbf986fc0927df4d"
+          for W in Regular Bold; do
+            curl -fsSL "${BASE}/Bornomala-${W}.woff2" -o "/tmp/fonts/Bornomala-${W}.woff2"
+            ORIG=$(stat -c%s "/tmp/fonts/Bornomala-${W}.woff2")
+
+            # Bengali + Devanagari danda + ZWNJ/ZWJ + editorial punctuation & symbols (preserve all Indic OpenType layout features!)
+            pyftsubset "/tmp/fonts/Bornomala-${W}.woff2" \
+              --unicodes="U+0980-09FF,U+0964-0965,U+200C-200D,U+25CC,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+0020-003F,U+00B7,U+00D7,U+2190-2193,U+2212,U+25CB,U+25CF,U+25D0,U+2713,U+2726" \
+              --flavor=woff2 \
+              --layout-features="*" \
+              --output-file="assets/fonts/Bornomala-${W}-bn.woff2"
+
+            # Basic Latin subset (loaded only when English/Latin glyphs appear)
+            pyftsubset "/tmp/fonts/Bornomala-${W}.woff2" \
+              --unicodes="U+0020-007E,U+00A0-00FF" \
+              --flavor=woff2 \
+              --layout-features="kern,liga" \
+              --output-file="assets/fonts/Bornomala-${W}-latin.woff2"
+
+            BN_SZ=$(stat -c%s "assets/fonts/Bornomala-${W}-bn.woff2")
+            LA_SZ=$(stat -c%s "assets/fonts/Bornomala-${W}-latin.woff2")
+            echo "Bornomala-${W}: orig=${ORIG}B -> bn=${BN_SZ}B + latin=${LA_SZ}B"
+          done
+
+      - name: Commit subsetted WOFF2 fonts if changed
+        run: |
+          git config user.name "pratnalap-bot"
+          git config user.email "bot@pratnalap.local"
+          git add assets/fonts/*.woff2
+          if ! git diff --cached --quiet; then
+            git commit -m "perf(fonts): generate Bengali + Latin subsetted Bornomala WOFF2 fonts"
+            git push
+          else
+            echo "Font subsets unchanged."
+          fi

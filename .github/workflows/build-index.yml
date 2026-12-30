@@ -3,6 +3,10 @@ name: Build Pratnalap Index, Search, LLMs.txt, Editorial Linter & Ping IndexNow
 on:
   schedule:
     - cron: '0 */2 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'automation/scripts/build-pratnalap-index.mjs'
   workflow_dispatch:
 
 permissions:
@@ -36,7 +40,7 @@ jobs:
         run: |
           git config user.name "pratnalap-bot"
           git config user.email "bot@pratnalap.local"
-          git add data/pratnalap-index.json data/search-index.json data/quotes.json data/glossary.json data/editorial-audit.json data/llms.txt data/llms-full.txt data/ard.json || true
+          git add data/pratnalap-index.json data/search-index.json data/quotes.json data/glossary.json data/editorial-audit.json data/llms.txt data/llms-full.txt data/ard.json data/quiz-pool.json || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(index): auto-sync all posts index, search, split hubs, audit & llms.txt"
             git push
@@ -49,7 +53,7 @@ jobs:
       - name: Purge jsDelivr @main CDN cache
         if: steps.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
-          for f in pratnalap-index.json search-index.json quotes.json glossary.json editorial-audit.json llms.txt llms-full.txt ard.json; do
+          for f in pratnalap-index.json search-index.json quotes.json glossary.json editorial-audit.json llms.txt llms-full.txt ard.json quiz-pool.json; do
             echo "Purging jsDelivr cache: data/${f}"
             curl -fsSL "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/data/${f}" || true
             echo ""

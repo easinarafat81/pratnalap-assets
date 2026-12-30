@@ -370,18 +370,117 @@ function extractSourcesFromHtml(html, metaSources) {
   return out;
 }
 
-function extractKeyFactsFromHtml(html, metaKeyFacts) {
+function extractFallbackYear(title, plain) {
+  const probe = `${title || ''} ${(plain || '').slice(0, 900)}`;
+  // 1. BCE years: খ্রিস্টপূর্ব ২৬০০ / খ্রি.পূ. ৪৫০
+  const bce = probe.match(/খ্রি(?:স্টপূর্ব|\.পূ\.)\s*([০-৯\d]{2,4})/);
+  if (bce) {
+    const n = parseInt(bnDigitsToEn(bce[1]), 10);
+    if (Number.isFinite(n) && n >= 1 && n <= 10000) return -n;
+  }
+  // 2. Explicit CE year with context or 4-digit year in 1000..2026
+  const ce = probe.match(/(?:^|[^\d০-৯])([১][০-৯]{3}|[২][০][০-২][০-৯]|1\d{3}|20[0-2]\d)(?:\s*(?:সাল|সালে|সালের|খ্রিস্টাব্দ|খ্রি\.|–|-|—|\s|,|।|\)))/);
+  if (ce) {
+    const n = parseInt(bnDigitsToEn(ce[1]), 10);
+    if (Number.isFinite(n) && n >= 1000 && n <= 2026) return n;
+  }
+  return null;
+}
+
+function extractKeyFactsFromHtml(html, meta) {
   const out = [];
   const seen = new Set();
   const push = (t) => {
-    const c = String(t || '').replace(/\s+/g, ' ').trim();
-    if (c.length >= 12 && !seen.has(c)) { seen.add(c); out.push(c.slice(0, 220)); }
+    const c = decodeEntities(String(t || '')).replace(/\s+/g, ' ').trim();
+    if (c.length >= 16 && !CAPTION_LEAK_RE.test(c) && !ADDA_SPEAKER_RE.test(c) && !seen.has(c)) {
+      seen.add(c);
+      out.push(c.slice(0, 220));
+    }
   };
-  if (Array.isArray(metaKeyFacts)) metaKeyFacts.forEach(push);
-  const kfBlocks = String(html || '').match(/<(?:aside|div)[^>]*class=["'][^"']*dp-keyfacts[^"']*["'][^>]*>[\s\S]*?<\/(?:aside|div)>/gi) || [];
-  for (const b of kfBlocks) {
+  if (meta && Array.isArray(meta.keyFacts)) meta.keyFacts.forEach(push);
+  // Balanced div/aside/section .dp-keyfacts extraction
+  const kfBlocks = extractBalancedBlocks(html, 'dp-keyfacts');
+  const asideKf = String(html || '').match(/<(?:aside|section)[^>]*class=["'][^"']*dp-keyfacts[^"']*["'][^>]*>[\s\S]*?<\/(?:aside|section)>/gi) || [];
+  for (const b of [...kfBlocks, ...asideKf]) {
     const lis = b.match(/<li[^>]*>[\s\S]*?<\/li>/gi) || [];
     lis.forEach(li => push(stripHtml(li)));
+  }
+  // Structured dp-meta claims
+  if (out.length < 4 && meta && Array.isArray(meta.claims)) {
+    for (const cl of meta.claims) {
+      const txt = typeof cl === 'string' ? cl : (cl && (cl.claim || cl.fact || cl.text || cl.statement));
+      if (txt) push(txt);
+      if (out.length >= 5) break;
+    }
+  }
+  // Highlighted sentences (<mark class="dp-hl">) & myth-reality facts
+  if (out.length < 4) {
+    const marks = String(html || '').match(/<p\b[^>]*>[\s\S]*?<mark[^>]*class=["'][^"']*dp-hl[^"']*["'][^>]*>[\s\S]*?<\/p>/gi) || [];
+    for (const mp of marks) {
+      const cleanP = stripHtml(mp);
+      const firstSent = (cleanP.match(/[^।!?]+[।!?]?/) || [cleanP])[0].trim();
+      if (firstSent.length >= 24 && firstSent.length <= 210) push(firstSent);
+      if (out.length >= 5) break;
+    }
+  }
+  // Fallback: top concise narrative sentences from body
+  if (out.length < 3) {
+    const cleanBody = String(html || '')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<figure[\s\S]*?<\/figure>/gi, ' ')
+      .replace(/<div[^>]*class=["'][^"']*(?:dp-sources|dp-quiz)[^"']*["'][^>]*>[\s\S]*?<\/div>/gi, ' ');
+    const paras = cleanBody.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
+    for (const rp of paras) {
+      const txt = stripHtml(rp);
+      if (txt.length < 40 || CAPTION_LEAK_RE.test(txt) || ADDA_SPEAKER_RE.test(txt)) continue;
+      const firstSent = (txt.match(/[^।!?]+[।!?]?/) || [txt])[0].trim();
+      if (firstSent.length >= 28 && firstSent.length <= 210) push(firstSent);
+      if (out.length >= 4) break;
+    }
+  }
+  return out.slice(0, 6);
+}
+
+function extractQuizFromHtml(html, post) {
+  const quizBlocks = extractBalancedBlocks(html, 'dp-quiz\\b');
+  const out = [];
+  const seenQ = new Set();
+  for (const qb of quizBlocks) {
+    const qItems = extractBalancedBlocks(qb, 'dp-quiz-q\\b');
+    for (const qi of qItems) {
+      const qm = qi.match(/<p[^>]*class=["'][^"']*dp-quiz-q-text[^"']*["'][^>]*>([\s\S]*?)<\/p>/i);
+      if (!qm) continue;
+      const qText = stripHtml(qm[1]).replace(/^[০-৯\d]+[\.\)\-–:\s]+/, '').trim();
+      if (!qText || qText.length < 10 || seenQ.has(qText)) continue;
+      const opts = [];
+      let answerIdx = -1;
+      const optRe = /<button\b([^>]*)>([\s\S]*?)<\/button>/gi;
+      let om;
+      while ((om = optRe.exec(qi)) !== null) {
+        const attrs = om[1] || '';
+        if (!/dp-quiz-opt\b/i.test(attrs)) continue;
+        const rawOpt = om[2].replace(/<span[^>]*class=["'][^"']*dp-quiz-opt-key[^"']*["'][^>]*>[\s\S]*?<\/span>/gi, '');
+        const optTxt = stripHtml(rawOpt);
+        if (!optTxt) continue;
+        if (/data-correct=["'](?:true|1)["']/i.test(attrs)) answerIdx = opts.length;
+        opts.push(optTxt);
+      }
+      if (opts.length < 2 || answerIdx < 0) continue;
+      const expM = qi.match(/<div[^>]*class=["'][^"']*dp-quiz-explain[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+      const explain = expM ? stripHtml(expM[1]).replace(/^ব্যাখ্যা\s*[:：]\s*/, '').trim() : '';
+      seenQ.add(qText);
+      out.push({
+        q: qText,
+        opts,
+        ans: answerIdx,
+        explain: explain.slice(0, 260),
+        cat: (post.labels && post.labels[0]) || 'ইতিহাস',
+        postTitle: post.title,
+        postUrl: post.url,
+        era: post.era || ''
+      });
+    }
   }
   return out;
 }
@@ -481,8 +580,11 @@ function buildPostRecord(title, url, html, rawLabels, thumb, publishedIso, updat
     }
   }
   const cleanTitle = decodeEntities(String(title || '')).trim();
+  if (eventStart == null) {
+    eventStart = extractFallbackYear(cleanTitle, plain);
+  }
   const sources = extractSourcesFromHtml(html, meta.sources);
-  const keyFacts = extractKeyFactsFromHtml(html, meta.keyFacts);
+  const keyFacts = extractKeyFactsFromHtml(html, meta);
   const hasFaq = /dp-faq|<details/i.test(String(html || ''));
   const hasMeta = /class=["'][^"']*dp-meta/i.test(String(html || ''));
 
@@ -514,7 +616,8 @@ function buildPostRecord(title, url, html, rawLabels, thumb, publishedIso, updat
     hasFaq,
     hasMeta,
     quotes: extractQuotesFromHtml(html, post),
-    glossary: extractGlossaryFromHtml(html, post)
+    glossary: extractGlossaryFromHtml(html, post),
+    quizItems: extractQuizFromHtml(html, post)
   };
 }
 
@@ -625,6 +728,7 @@ function buildAutoIssues(posts) {
       category: sp.cat,
       totalMins: Math.max(10, Math.round(totalWords / 180)),
       coverImg: ordered[0]?.img || '',
+      coverImgs: ordered.slice(0, 3).map(p => p.img).filter(Boolean),
       items: ordered.slice(0, 6).map(p => ({ title: p.title, url: p.url, eventStart: p.eventStart, wordCount: p.wordCount }))
     };
   }).filter(Boolean);
@@ -633,23 +737,36 @@ function buildAutoIssues(posts) {
 function buildAutoComparePairs(posts) {
   const pairs = [];
   const find = (re) => posts.find(p => re.test(p.title));
+  const pack = (p) => ({
+    title: p.title,
+    url: p.url,
+    img: p.img || '',
+    category: (p.labels && p.labels[0]) || '',
+    era: p.era,
+    eventStart: p.eventStart,
+    places: (p.places || []).map(x => x.name),
+    people: p.people || [],
+    sourcesCount: (p.sources || []).length,
+    wordCount: p.wordCount,
+    summary: (p.summary || '').slice(0, 170),
+    keyFacts: (p.keyFacts || []).slice(0, 3)
+  });
   const specs = [
-    { id: 'paharpur-vs-shalban', title: 'সোমপুর মহাবিহার বনাম শালবন বিহার', a: /সোমপুর মহাবিহার/, b: /শালবন বিহার/ },
-    { id: 'nazrul-early-vs-silent', title: 'কাজী নজরুলের জীবনী বনাম নীরব বছর', a: /কাজী নজরুল ইসলামের জীবনী/, b: /নজরুলের নীরব বছর/ },
-    { id: 'kakon-vs-taramon', title: 'কাঁকন বিবি বনাম তারামন বিবি (বীর প্রতীক)', a: /কাঁকন বিবি/, b: /তারামন বিবি/ },
-    { id: 'rosetta-vs-indus', title: 'রোজেটা পাথর বনাম সিন্ধু সভ্যতার লিপি', a: /রোজেটা পাথর/, b: /সিন্ধু সভ্যতার লিপি/ },
-    { id: 'apollo8-vs-jwst', title: 'অ্যাপোলো ৮ বনাম জেমস ওয়েব টেলিস্কোপ', a: /অ্যাপোলো ৮/, b: /জেমস ওয়েব টেলিস্কোপ/ },
-    { id: 'pasteur-vs-salk', title: 'লুই পাস্তুর (জলাতঙ্ক) বনাম জোনাস সল্ক (পোলিও)', a: /লুই পাস্তুর/, b: /জোনাস সল্ক/ }
+    { id: 'bose-vs-edison', title: 'জগদীশচন্দ্র বসু (রেডিও) বনাম বিদ্যুতের যুদ্ধ (এডিসন–টেসলা)', angle: 'আবিষ্কারের কৃতিত্ব ও প্রচারণার রাজনীতি', a: /বসু বনাম মার্কনি/, b: /এডিসন বনাম টেসলা/ },
+    { id: 'vonneumann-vs-turing', title: 'ভন নিউম্যান আর্কিটেকচার বনাম অ্যালান টুরিং ও এনিগমা', angle: 'আধুনিক কম্পিউটারের দুই ভিত্তিপ্রস্তর', a: /ভন নিউম্যান আর্কিটেকচার/, b: /অ্যালান টুরিং এনিগমা/ },
+    { id: 'mahasthan-vs-wari', title: 'মহাস্থানগড় (পুণ্ড্রনগর) বনাম উয়ারী-বটেশ্বর', angle: 'প্রাচীন বাংলার দুই নগর সভ্যতা', a: /মহাস্থানগড়/, b: /উয়ারী-বটেশ্বর/ },
+    { id: 'paharpur-vs-shalban', title: 'সোমপুর মহাবিহার বনাম শালবন বিহার', angle: 'বাংলার বৌদ্ধ স্থাপত্য ও বিদ্যাপীঠ', a: /সোমপুর মহাবিহার/, b: /শালবন বিহার/ },
+    { id: 'franklin-vs-johnson', title: 'রোজালিন্ড ফ্র্যাংকলিন বনাম ক্যাথরিন জনসন', angle: 'বিজ্ঞানে উপেক্ষিত দুই পথিকৃৎ নারী', a: /রোজালিন্ড ফ্র্যাংকলিন/, b: /ক্যাথরিন জনসন/ },
+    { id: 'nazrul-early-vs-silent', title: 'কাজী নজরুলের জীবনী বনাম নীরব বছর', angle: 'বিদ্রোহী কবির জীবন ও বাকশক্তি হারানোর অধ্যায়', a: /কাজী নজরুল ইসলামের জীবনী/, b: /নজরুলের নীরব বছর/ },
+    { id: 'kakon-vs-taramon', title: 'কাঁকন বিবি বনাম তারামন বিবি (বীর প্রতীক)', angle: 'মুক্তিযুদ্ধে বাংলার দুই বীরাঙ্গনা যোদ্ধা', a: /কাঁকন বিবি/, b: /তারামন বিবি/ },
+    { id: 'rosetta-vs-indus', title: 'রোজেটা পাথর বনাম সিন্ধু সভ্যতার লিপি', angle: 'প্রাচীন পাঠোদ্ধার বনাম অমীমাংসিত লিপি', a: /রোজেটা পাথর/, b: /সিন্ধু সভ্যতার লিপি/ },
+    { id: 'apollo8-vs-jwst', title: 'অ্যাপোলো ৮ বনাম জেমস ওয়েব টেলিস্কোপ', angle: 'মহাকাশ জয়ে মানুষের চোখ ও অভিযান', a: /অ্যাপোলো ৮/, b: /জেমস ওয়েব টেলিস্কোপ/ },
+    { id: 'pasteur-vs-salk', title: 'লুই পাস্তুর (জলাতঙ্ক) বনাম জোনাস সল্ক (পোলিও)', angle: 'টিকা আবিষ্কারের দুই মানবিক বিপ্লব', a: /লুই পাস্তুর/, b: /জোনাস সল্ক/ }
   ];
   for (const sp of specs) {
     const pa = find(sp.a), pb = find(sp.b);
     if (pa && pb) {
-      pairs.push({
-        id: sp.id,
-        title: sp.title,
-        left: { title: pa.title, url: pa.url, era: pa.era, eventStart: pa.eventStart, places: (pa.places || []).map(x => x.name), people: pa.people || [], sourcesCount: (pa.sources || []).length, wordCount: pa.wordCount },
-        right: { title: pb.title, url: pb.url, era: pb.era, eventStart: pb.eventStart, places: (pb.places || []).map(x => x.name), people: pb.people || [], sourcesCount: (pb.sources || []).length, wordCount: pb.wordCount }
-      });
+      pairs.push({ id: sp.id, title: sp.title, angle: sp.angle || '', left: pack(pa), right: pack(pb) });
     }
   }
   return pairs;
@@ -909,6 +1026,15 @@ async function main() {
   }
   glossary.sort((a, b) => a.term.localeCompare(b.term, 'bn'));
 
+  const quizSeen = new Set();
+  const autoQuizPool = [];
+  for (const r of records) {
+    for (const qi of (r.quizItems || [])) {
+      const k = qi.q.slice(0, 90);
+      if (!quizSeen.has(k)) { quizSeen.add(k); autoQuizPool.push(qi); }
+    }
+  }
+
   const autoCompare = buildAutoComparePairs(posts);
   const autoIssues = buildAutoIssues(posts);
   const editorialAudit = buildEditorialAudit(records);
@@ -924,7 +1050,7 @@ async function main() {
     paths: buildAutoPaths(posts),
     teacherPacks: [],
     compare: autoCompare,
-    quizPool: [],
+    quizPool: autoQuizPool,
     images: [],
     sourceDocs: [],
     corrections: []
@@ -935,8 +1061,15 @@ async function main() {
   if (fs.existsSync(idxPath)) {
     try {
       const prev = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
-      for (const k of ['collections', 'teacherPacks', 'quizPool', 'images', 'sourceDocs', 'corrections']) {
+      for (const k of ['collections', 'teacherPacks', 'images', 'sourceDocs', 'corrections']) {
         if (Array.isArray(prev[k]) && prev[k].length) centralIndex[k] = prev[k];
+      }
+      if (Array.isArray(prev.quizPool) && prev.quizPool.length > autoQuizPool.length) {
+        const mergedQ = new Map(autoQuizPool.map(x => [x.q.slice(0, 90), x]));
+        for (const q of prev.quizPool) {
+          if (q && q.q && !mergedQ.has(q.q.slice(0, 90))) mergedQ.set(q.q.slice(0, 90), q);
+        }
+        centralIndex.quizPool = [...mergedQ.values()];
       }
       if (Array.isArray(prev.compare) && prev.compare.length > autoCompare.length) {
         centralIndex.compare = prev.compare;
@@ -972,8 +1105,9 @@ async function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'llms.txt'), buildLlmsTxt(posts), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'llms-full.txt'), buildLlmsFullTxt(posts, quotes, centralIndex.glossary), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'ard.json'), JSON.stringify(buildArdManifest(posts), null, 2) + '\n', 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'quiz-pool.json'), JSON.stringify(centralIndex.quizPool), 'utf8');
 
-  console.log(`Wrote pratnalap-index.json (${posts.length} posts, ${quotes.length} quotes, ${centralIndex.glossary.length} glossary, ${centralIndex.paths.length} paths, ${centralIndex.compare.length} compare pairs)`);
+  console.log(`Wrote pratnalap-index.json (${posts.length} posts, ${quotes.length} quotes, ${centralIndex.glossary.length} glossary, ${centralIndex.quizPool.length} quizQs, ${centralIndex.paths.length} paths, ${centralIndex.compare.length} compare pairs)`);
   console.log(`Editorial Audit: missingSources=${editorialAudit.counts.missingSources}, badLabels=${editorialAudit.counts.badLabels}, unmappedPlaces=${editorialAudit.counts.unmappedPlaces}, onThisDayDated=${posts.filter(p => p.eventMonthDay).length}/${posts.length}`);
 
   await sendTelegramAudit(editorialAudit);
