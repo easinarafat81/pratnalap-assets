@@ -2405,9 +2405,18 @@ var pTxt = decEnt((mk.closest("p") && mk.closest("p").textContent || mk.textCont
 if (pTxt.length > 24 && briefFacts.length < 4 && briefFacts.indexOf(pTxt) < 0) briefFacts.push(pTxt);
 });
 }
+function trimClean(s, max){
+var t = String(s || "").replace(/\s+/g, " ").trim();
+if (t.length <= max) return t;
+var cut = t.slice(0, max);
+var pIdx = Math.max(cut.lastIndexOf("।"), cut.lastIndexOf("?"), cut.lastIndexOf("!"));
+if (pIdx > max * 0.45) return cut.slice(0, pIdx + 1).trim();
+var spIdx = cut.lastIndexOf(" ");
+return (spIdx > max * 0.5 ? cut.slice(0, spIdx) : cut).trim() + "…";
+}
 var leadP = Array.prototype.slice.call(pb.querySelectorAll(":scope > p")).filter(function(p){ return (p.textContent || "").trim().length > 60; });
-var closingNote = leadP.length > 2 ? decEnt((leadP[leadP.length - 1].textContent || "").trim()).slice(0, 220) : "";
-if (!briefFacts.length && leadP.length) briefFacts = leadP.slice(0, 3).map(function(p){ return decEnt((p.textContent || "").trim()).slice(0, 180); });
+var closingNote = leadP.length > 2 ? trimClean(decEnt(leadP[leadP.length - 1].textContent), 230) : "";
+if (!briefFacts.length && leadP.length) briefFacts = leadP.slice(0, 3).map(function(p){ return trimClean(decEnt(p.textContent), 185); });
 var briefBtnHtml = briefFacts.length ? "<button type='button' class='dp-brief-toggle-btn' data-dp-brief-btn aria-expanded='false'>১ মিনিটে মূল কথা</button>" : "";
 var briefPanelHtml = briefFacts.length ? ("<section class='dp-brief-panel' id='dp-exec-brief' hidden='hidden' aria-label='১ মিনিটের সারমর্ম'>" +
 "<div class='dp-brief-head'><h3>১ মিনিটে মূল সারমর্ম</h3><button type='button' class='dp-hp-chip' data-dp-brief-close>বন্ধ করুন ✕</button></div>" +

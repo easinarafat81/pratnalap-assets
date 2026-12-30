@@ -1739,7 +1739,7 @@ mount.innerHTML = (pairs.length ? "<div class='dp-hp-chips' role='group' aria-la
 var selA = mount.querySelector("[data-cmp-a]"), selB = mount.querySelector("[data-cmp-b]"), outEl = mount.querySelector("[data-hp-out]");
 if (posts.length > 1) selB.selectedIndex = 1;
 function buildSideCard(p, isRight){
-var imgHtml = p.img ? "<div class='dp-cmp-card-media'><img src='" + esc(optImg(p.img, 600, 340)) + "' alt='" + esc(p.title) + "' width='600' height='340' loading='lazy' decoding='async'/></div>" : "";
+var imgHtml = p.img ? "<div class='dp-cmp-card-media'><img src='" + esc(optImg(p.img, 640, 0)) + "' alt='" + esc(p.title) + "' width='640' height='360' loading='lazy' decoding='async'/></div>" : "";
 var kfs = (p.keyFacts || []).slice(0, 3);
 var cat = (p.labels && p.labels[0]) || "প্রত্নালাপ";
 var yr = fmtBnSpan(p.eventStart, p.eventEnd, p.approx);
@@ -5560,25 +5560,23 @@ return { content: [{ type: "text", text: JSON.stringify({ ok: true, enabled: wan
 function bindReveals(){
 if (!("IntersectionObserver" in window)) return;
 if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-requestAnimationFrame(function(){
-var els = document.querySelectorAll(".custom-posts:not(.dp-reveal), .dp-newsletter-card:not(.dp-reveal), #footer-widget>.widget:not(.dp-reveal), .dp-up-next:not(.dp-reveal), .dp-share-card:not(.dp-reveal), .post-author:not(.dp-reveal), .dp-series-box:not(.dp-reveal), .entry-tag:not(.dp-reveal), .post-card:not(.dp-reveal), .focus-main:not(.dp-reveal), .focus-item:not(.dp-reveal), .newswall-item:not(.dp-reveal), .gh-lead-cover:not(.dp-reveal), .gh-lead-subcard:not(.dp-reveal), .gh-editorial-lead-section:not(.dp-reveal), .dp-related-posts article > div:not(.dp-reveal), .related-posts article > div:not(.dp-reveal)");
+var els = document.querySelectorAll(".custom-posts:not([data-dp-rev]), .dp-newsletter-card:not([data-dp-rev]), #footer-widget>.widget:not([data-dp-rev]), .dp-up-next:not([data-dp-rev]), .dp-share-card:not([data-dp-rev]), .post-author:not([data-dp-rev]), .dp-series-box:not([data-dp-rev]), .entry-tag:not([data-dp-rev]), .post-card:not([data-dp-rev]), .focus-main:not([data-dp-rev]), .focus-item:not([data-dp-rev]), .newswall-item:not([data-dp-rev]), .gh-lead-cover:not([data-dp-rev]), .gh-lead-subcard:not([data-dp-rev]), .gh-editorial-lead-section:not([data-dp-rev]), .dp-related-posts article > div:not([data-dp-rev]), .related-posts article > div:not([data-dp-rev])");
 if (!els.length) return;
 var io = new IntersectionObserver(function(entries){
-entries.forEach(function(en){
-if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-});
+for (var i = 0; i < entries.length; i++) {
+var en = entries[i], el = en.target;
+if (en.isIntersecting) {
+if (el.classList.contains("dp-reveal")) el.classList.add("is-in");
+io.unobserve(el);
+} else if (!el.classList.contains("dp-reveal")) {
+el.classList.add("dp-reveal");
+}
+}
 }, { rootMargin: "160px 0px", threshold: 0 });
-var vhCut = (window.innerHeight || 800) * 1.08;
-var belowFold = [];
 for (var ri = 0; ri < els.length; ri++) {
-if (els[ri].getBoundingClientRect().top >= vhCut) belowFold.push(els[ri]);
+els[ri].setAttribute("data-dp-rev", "1");
+io.observe(els[ri]);
 }
-for (var wi = 0; wi < belowFold.length; wi++) {
-belowFold[wi].classList.add("dp-reveal");
-io.observe(belowFold[wi]);
-}
-setTimeout(function(){ for (var si = 0; si < belowFold.length; si++) belowFold[si].classList.add("is-in"); }, 650);
-});
 }
 DP.bindReveals = bindReveals;
 bindReveals();
