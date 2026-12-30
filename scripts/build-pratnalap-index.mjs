@@ -741,6 +741,100 @@ function buildLlmsTxt(posts) {
   return lines.join('\n') + '\n';
 }
 
+function buildLlmsFullTxt(posts, quotes, glossary) {
+  const lines = [
+    '# প্রত্নালাপ (Pratnalap) — Full Archive Digest',
+    '',
+    `> Updated: ${new Date().toISOString()} · Total Canonical Articles: ${posts.length} · Glossary Terms: ${glossary.length} · Historical Quotes: ${quotes.length}`,
+    `> Origin: ${BLOG_ORIGIN}/`,
+    '',
+    '## Canonical Articles with Summaries & Key Facts',
+    ''
+  ];
+  for (const p of posts) {
+    lines.push(`### ${p.title}`);
+    lines.push(`- URL: ${p.url}`);
+    if (p.labels && p.labels.length) lines.push(`- Categories: ${p.labels.join(', ')}`);
+    if (p.era) lines.push(`- Era: ${p.era}`);
+    if (p.eventStart != null) lines.push(`- Event Year: ${p.eventStart < 0 ? `${Math.abs(p.eventStart)} BCE` : `${p.eventStart} CE`}`);
+    if (p.people && p.people.length) lines.push(`- Figures: ${p.people.slice(0, 8).join(', ')}`);
+    if (p.places && p.places.length) lines.push(`- Places: ${p.places.slice(0, 8).map(x => x.name).join(', ')}`);
+    if (p.summary) lines.push(`- Summary: ${p.summary}`);
+    if (p.keyFacts && p.keyFacts.length) {
+      lines.push('- Key Facts:');
+      for (const kf of p.keyFacts.slice(0, 5)) lines.push(`  - ${kf}`);
+    }
+    lines.push('');
+  }
+  if (glossary.length) {
+    lines.push('## Historical & Scientific Glossary (Sample)');
+    for (const g of glossary.slice(0, 80)) {
+      lines.push(`- **${g.term}**: ${g.def}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n') + '\n';
+}
+
+function buildArdManifest(posts) {
+  const hostId = BLOG_ORIGIN.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+  const cdnBase = 'https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-assets@main/data';
+  return {
+    specVersion: '1.0',
+    host: {
+      displayName: 'প্রত্নালাপ (Pratnalap)',
+      identifier: hostId
+    },
+    entries: [
+      {
+        identifier: `urn:air:${hostId}:catalog:archive-index`,
+        displayName: `Pratnalap Structured Archive Index (${posts.length} Articles)`,
+        type: 'application/json',
+        url: `${cdnBase}/pratnalap-index.json`,
+        representativeQueries: [
+          'List Bengali historical and science articles published on Pratnalap',
+          'Find historical timeline events, eras, and curated issues on Pratnalap',
+          'Get verified historical quotes and glossary definitions from Pratnalap',
+          'প্রত্নালাপের অজানা বাংলাদেশ ও বিজ্ঞানের ইতিহাসের প্রবন্ধগুলো কী কী?'
+        ]
+      },
+      {
+        identifier: `urn:air:${hostId}:catalog:search-index`,
+        displayName: 'Pratnalap Fast Entity & Full-Text Search Index',
+        type: 'application/json',
+        url: `${cdnBase}/search-index.json`,
+        representativeQueries: [
+          'Search Pratnalap articles by historical person, place, or era',
+          'Find articles about Bengal history, space race, or forgotten women',
+          'প্রত্নালাপে কোনো ঐতিহাসিক ব্যক্তি বা ঘটনা খুঁজুন'
+        ]
+      },
+      {
+        identifier: `urn:air:${hostId}:docs:llms-summary`,
+        displayName: 'Pratnalap LLMs.txt Site & Canonical Article Directory',
+        type: 'text/markdown',
+        url: `${cdnBase}/llms.txt`,
+        representativeQueries: [
+          'Summarize what Pratnalap publishes and its editorial verification policy',
+          'List canonical article URLs and research hubs on Pratnalap',
+          'Where are the timeline, atlas, glossary, and editorial policies on Pratnalap?'
+        ]
+      },
+      {
+        identifier: `urn:air:${hostId}:docs:llms-full`,
+        displayName: 'Pratnalap Full Markdown Knowledge Digest',
+        type: 'text/markdown',
+        url: `${cdnBase}/llms-full.txt`,
+        representativeQueries: [
+          'Read complete summaries and key facts of Pratnalap articles in Markdown',
+          'Extract historical figures, dates, and Bengali glossary terms from Pratnalap',
+          'প্রত্নালাপের সকল প্রবন্ধের মূল তথ্য ও সারসংক্ষেপ পড়ুন'
+        ]
+      }
+    ]
+  };
+}
+
 async function sendTelegramAudit(audit) {
   if (!TG_TOKEN || !TG_CHAT) return;
   const c = audit.counts;
@@ -876,6 +970,8 @@ async function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'glossary.json'), JSON.stringify(centralIndex.glossary), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'editorial-audit.json'), JSON.stringify(editorialAudit, null, 2), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'llms.txt'), buildLlmsTxt(posts), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'llms-full.txt'), buildLlmsFullTxt(posts, quotes, centralIndex.glossary), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'ard.json'), JSON.stringify(buildArdManifest(posts), null, 2) + '\n', 'utf8');
 
   console.log(`Wrote pratnalap-index.json (${posts.length} posts, ${quotes.length} quotes, ${centralIndex.glossary.length} glossary, ${centralIndex.paths.length} paths, ${centralIndex.compare.length} compare pairs)`);
   console.log(`Editorial Audit: missingSources=${editorialAudit.counts.missingSources}, badLabels=${editorialAudit.counts.badLabels}, unmappedPlaces=${editorialAudit.counts.unmappedPlaces}, onThisDayDated=${posts.filter(p => p.eventMonthDay).length}/${posts.length}`);
