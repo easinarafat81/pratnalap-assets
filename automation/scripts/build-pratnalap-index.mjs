@@ -54,11 +54,48 @@ function stripHtml(html) {
 }
 
 const ADDA_SPEAKER_RE = /^\s*(?:নিরব|শাহিন|মোহন|ইলিয়াস|ইলিয়াস|জহির|হাসান|জিসান)\s*[:：]\s*/;
+const ADDA_SPEAKER_CAPTURE_RE = /^\s*(নিরব|শাহিন|মোহন|ইলিয়াস|ইলিয়াস|জহির|হাসান|জিসান)\s*[:：]\s*([\s\S]+)$/;
 const CAPTION_LEAK_RE = /(?:ছবি|চিত্র|তথ্যচিত্র|আলোকচিত্র|ফটো|Image|Photo|Credit)\s*[:：]|Wikimedia\s+Commons|Public\s+Domain|পাবলিক\s+ডোমেইন|CC\s+BY(?:-SA)?(?:\s*[0-9.]+)?|CC0|মার্কিন\s+ফেডারেল\s+সরকারের\s+কাজ/i;
+
+function trimClean(str, max) {
+  const t = String(str || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const pIdx = Math.max(cut.lastIndexOf('।'), cut.lastIndexOf('?'), cut.lastIndexOf('!'));
+  if (pIdx > max * 0.45) return cut.slice(0, pIdx + 1).trim();
+  const spIdx = cut.lastIndexOf(' ');
+  return (spIdx > max * 0.5 ? cut.slice(0, spIdx) : cut).trim() + '…';
+}
+
+function extractAddaInfo(html) {
+  const stripped = String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<blockquote[\s\S]*?<\/blockquote>/gi, ' ');
+  const paraMatches = stripped.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
+  const speakers = {};
+  const teaser = [];
+  for (const rawP of paraMatches) {
+    const txt = stripHtml(rawP);
+    if (!txt) continue;
+    const m = txt.match(ADDA_SPEAKER_CAPTURE_RE);
+    if (!m) continue;
+    const spk = m[1] === 'ইলিয়াস' ? 'ইলিয়াস' : m[1];
+    const line = m[2].replace(/\s+/g, ' ').trim();
+    if (!line || line.length < 12) continue;
+    speakers[spk] = (speakers[spk] || 0) + 1;
+    if (teaser.length < 2 && line.length >= 16) {
+      if (!teaser.length || teaser[0].s !== spk) {
+        teaser.push({ s: spk, t: trimClean(line, 108) });
+      }
+    }
+  }
+  return { speakers, teaser };
+}
 
 function buildCleanSummary(html, meta) {
   if (meta && typeof meta.summary === 'string' && meta.summary.trim().length >= 30) {
-    return decodeEntities(meta.summary).replace(/\s+/g, ' ').trim().slice(0, 180);
+    return trimClean(decodeEntities(meta.summary), 185);
   }
   const stripped = String(html || '')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -84,12 +121,12 @@ function buildCleanSummary(html, meta) {
     narrativeCandidate = txt;
     break;
   }
-  if (narrativeCandidate) return narrativeCandidate.slice(0, 180);
+  if (narrativeCandidate) return trimClean(narrativeCandidate, 185);
   if (meta && Array.isArray(meta.keyFacts) && meta.keyFacts.length) {
     const kf = decodeEntities(String(meta.keyFacts[0] || '')).replace(/\s+/g, ' ').trim();
-    if (kf.length >= 30) return kf.slice(0, 180);
+    if (kf.length >= 30) return trimClean(kf, 185);
   }
-  if (dialogueCandidate) return dialogueCandidate.slice(0, 180);
+  if (dialogueCandidate) return trimClean(dialogueCandidate, 185);
 
   // Final sentence-level fallback scrubbing caption credits & Adda speaker prefix
   let fallback = stripHtml(stripped).replace(/^https?:\/\/\S+\s*/g, '');
@@ -99,7 +136,7 @@ function buildCleanSummary(html, meta) {
     if (cleanSents.length) fallback = cleanSents.join('').trim();
   }
   fallback = fallback.replace(ADDA_SPEAKER_RE, '').replace(/\s+/g, ' ').trim();
-  return fallback.slice(0, 180);
+  return trimClean(fallback, 185);
 }
 
 function bnDigitsToEn(s) {
@@ -586,6 +623,13 @@ function buildPostRecord(title, url, html, rawLabels, thumb, publishedIso, updat
   }
   const sources = extractSourcesFromHtml(html, meta.sources);
   const keyFacts = extractKeyFactsFromHtml(html, meta);
+  const addaInfo = extractAddaInfo(html);
+  const cleanClaims = Array.isArray(meta.claims)
+    ? meta.claims.filter(c => c && c.claim && c.verdict).map(c => ({
+        claim: decodeEntities(c.claim).replace(/\s+/g, ' ').trim(),
+        verdict: decodeEntities(c.verdict).replace(/\s+/g, ' ').trim()
+      }))
+    : [];
   const hasFaq = /dp-faq|<details/i.test(String(html || ''));
   const hasMeta = /class=["'][^"']*dp-meta/i.test(String(html || ''));
 
@@ -604,7 +648,9 @@ function buildPostRecord(title, url, html, rawLabels, thumb, publishedIso, updat
     evidenceLevel: meta.evidenceLevel || null,
     keyFacts,
     sources,
-    claims: Array.isArray(meta.claims) ? meta.claims : [],
+    claims: cleanClaims,
+    addaTeaser: addaInfo.teaser,
+    speakers: addaInfo.speakers,
     img: firstImage(html, thumb || ''),
     summary: buildCleanSummary(html, meta),
     wordCount,
