@@ -1,15 +1,18 @@
 {
-  "generatedAt": "2026-12-30T02:18:51.250Z",
-  "totalPosts": 77,
+  "generatedAt": "2026-12-30T11:24:22.356Z",
+  "totalPosts": 80,
   "counts": {
     "missingSources": 0,
     "missingEventStart": 5,
-    "missingMonthDay": 44,
+    "missingMonthDay": 45,
     "missingKeyFacts": 0,
     "badLabels": 0,
-    "unmappedPlaces": 0
+    "unmappedPlaces": 2
   },
   "missingSources": [],
   "badLabels": [],
-  "unmappedPlaces": []
+  "unmappedPlaces": [
+    "মস্কো",
+    "মাউন্ট উইলসন"
+  ]
 }
