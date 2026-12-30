@@ -2769,11 +2769,18 @@ else if (metaObj.evidenceLevel === "secondary") evLevel = "দ্বিতীয
 if (srcCount > 0 && !document.querySelector(".dp-pm-verify, .dp-factcheck-badge")) {
 var inlineSlot = document.getElementById("dp-factcheck-inline-slot");
 var fcBadge = document.createElement(srcBox ? "a" : "span");
-fcBadge.className = inlineSlot ? "dp-pm-verify" : "dp-factcheck-badge";
+fcBadge.className = "dp-pm-verify";
 if (srcBox) { if (!srcBox.id) srcBox.id = "dp-sources-anchor"; fcBadge.href = "#" + srcBox.id; }
 fcBadge.textContent = "✓ " + toBn(srcCount) + "টি প্রামাণ্য সূত্র" + (evLevel ? (" · " + evLevel) : "");
 if (inlineSlot) inlineSlot.appendChild(fcBadge);
-else body.parentNode.insertBefore(fcBadge, body);
+else {
+var firstImgEl = body.querySelector("img");
+var heroBlk = firstImgEl && (firstImgEl.closest("figure, .separator, .tr-caption-container") || firstImgEl.parentElement);
+var wrap = document.createElement("div"); wrap.id = "dp-factcheck-inline-slot"; wrap.style.margin = "0 0 12px";
+wrap.appendChild(fcBadge);
+if (heroBlk && heroBlk.parentElement === body) heroBlk.insertAdjacentElement("afterend", wrap);
+else body.insertBefore(wrap, body.firstChild);
+}
 }
 var firstFig = body.querySelector("figure.dp-figure, .separator, .tr-caption-container");
 var firstHeroImg = firstFig ? firstFig.querySelector("img") : null;
