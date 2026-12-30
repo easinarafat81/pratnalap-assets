@@ -1846,13 +1846,13 @@ function labelHref(fullLabel){
 return "/search/label/" + encodeURIComponent(fullLabel);
 }
 var DP_ADDA_CHARS = [
-{ name: "নিরব", role: "আড্ডার আয়োজক", color: "#17324D", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtRKDF4IbB5zE9GVUHCSKo7TBFkeloUn6nGbsf9Li1BLBLMRFlJisvncDeLjRrvKFyMhEoGTJzo_PIOzySoVIdHB22sIc7s6h_o0NISoZTmBXEF3pAs0gpnv3T869PEaS0cXu83UCn17qF2StNLz_Fi3I2izoIt1WVT1sYAZZWvK4sqJu9ZAAUrcWul4M/w160-rw/portrait-nirob.png" },
-{ name: "শাহিন", role: "সন্দেহপ্রবণ যাচাইকারী", color: "#9E472A", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilXrUvzCuB52AStMzdjPlEAjwAWTyGfYgdvOJkR-gx091r6S1lr-Lsf2lS69XBL7zaQNcN0YcszDlW9Tj7qXk4zNObxECL8tSoDq4Rwkiu4knzYzihjZoRo3lMWozLvwWmb4HEEfJI_L3rkA_XDlgE-hvJDrCZFgIx-QqArNDVUpWB3KeHN8pmog5rhoY/w160-rw/portrait-shahin.png" },
-{ name: "মোহন", role: "গল্পকার", color: "#7C4A15", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpzIbJWpXQTU3Z1rdq6wJaX-Hjpba1d5wL-VoFCXCQ-bMQtd8FTkwIIu8zb9V5Z4tB2UwKDPOEVzkaHGToO0eOSuyRTwCiSJLPhOVC0fIiNopgWzt_8PfMIf8xfa2GMBLg1S_6jSOCLXKNjpALzYhG1KpffUB75_V1JS9plrC__saulIb1K79HygmFyuw/w160-rw/portrait-mohon.png" },
-{ name: "ইলিয়াস", role: "বইপড়ুয়া", color: "#166534", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwqz2UpLKqns2gcPBUrm8J1u0qMk3otaWm6uCpwRpmFsUk7DoO9aZePXgevzwJFkfpvx0cTj9p47RI0dOK4cu8Xo_jI52towsdP91P2LZBpbsjySuwioqd3SFB2Cco_7NryzOf1RVYQbY5r87fd-lRmKMgg9rJo55JbXWAYQOXaQ03LbbBBremtl2Y7eo/w160-rw/portrait-ilias.png" },
-{ name: "জহির", role: "হালকা মেজাজের", color: "#9A5B13", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjq36bvsKh09yleylIhOI0v5aGd9d9EMjzfSnJoiASmR3_8Wa7dGBoFBa4xxRUKIGCtVFzawm66nEezf1qI7ARVx0P0cGE8kO2AgXCBm3YMM68D_pHxGn8OWyW8fmlxax-abIhC688s0cCRfXmfbmcu_4wJr36JOXJTxI4_nyFFnFIeY1RiJ7gLXmB9yWQ/w160-rw/portrait-johir.png" },
-{ name: "হাসান", role: "নীরব চিন্তক", color: "#4A5568", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAo7DsUX7iBW2_C2NaC_yBfDu-f5nZZeMhsfUzP1eJ2t06gAvJY7J-orH4-gHqs4DfVM7R9jVUPoVcTINb7HdrmvcHH0c2PwKW55wluvtYETMusg5WSKdKHpjMWQ30lwFuqaGhOOhFW0Dc6cH2LyiDB-GYY2JSEhpz4UAHd0Lw5PvuY0qGdcrJEFJ-gUk/w160-rw/portrait-hasan.png" },
-{ name: "জিসান", role: "মাঠের মানুষের গল্পকার", color: "#0F766E", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEialYOWsrtcrwGJi6S8RcpsxujpI2XxdJEekDzZBdsRP2pt1M22HxMr-vSU8os0EKBXTjoKm0GULmDA5PvKXuy0grt_1z91fYI5qIepcTDhv2ZHlH2-G5GplDQSfMf1tf-wF32-eYTjug4rSoZI3JfjSYSuJygE1Et8xJ_bc29U2tVLanSwfhMu4g-5s6g/w160-rw/portrait-jisan.png" }
+{ name: "নিরব", role: "আড্ডার আয়োজক", color: "#17324D", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtRKDF4IbB5zE9GVUHCSKo7TBFkeloUn6nGbsf9Li1BLBLMRFlJisvncDeLjRrvKFyMhEoGTJzo_PIOzySoVIdHB22sIc7s6h_o0NISoZTmBXEF3pAs0gpnv3T869PEaS0cXu83UCn17qF2StNLz_Fi3I2izoIt1WVT1sYAZZWvK4sqJu9ZAAUrcWul4M/w96-h96-p-k-no-nu-rw/portrait-nirob.png" },
+{ name: "শাহিন", role: "সন্দেহপ্রবণ যাচাইকারী", color: "#9E472A", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilXrUvzCuB52AStMzdjPlEAjwAWTyGfYgdvOJkR-gx091r6S1lr-Lsf2lS69XBL7zaQNcN0YcszDlW9Tj7qXk4zNObxECL8tSoDq4Rwkiu4knzYzihjZoRo3lMWozLvwWmb4HEEfJI_L3rkA_XDlgE-hvJDrCZFgIx-QqArNDVUpWB3KeHN8pmog5rhoY/w96-h96-p-k-no-nu-rw/portrait-shahin.png" },
+{ name: "মোহন", role: "গল্পকার", color: "#7C4A15", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpzIbJWpXQTU3Z1rdq6wJaX-Hjpba1d5wL-VoFCXCQ-bMQtd8FTkwIIu8zb9V5Z4tB2UwKDPOEVzkaHGToO0eOSuyRTwCiSJLPhOVC0fIiNopgWzt_8PfMIf8xfa2GMBLg1S_6jSOCLXKNjpALzYhG1KpffUB75_V1JS9plrC__saulIb1K79HygmFyuw/w96-h96-p-k-no-nu-rw/portrait-mohon.png" },
+{ name: "ইলিয়াস", role: "বইপড়ুয়া", color: "#166534", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwqz2UpLKqns2gcPBUrm8J1u0qMk3otaWm6uCpwRpmFsUk7DoO9aZePXgevzwJFkfpvx0cTj9p47RI0dOK4cu8Xo_jI52towsdP91P2LZBpbsjySuwioqd3SFB2Cco_7NryzOf1RVYQbY5r87fd-lRmKMgg9rJo55JbXWAYQOXaQ03LbbBBremtl2Y7eo/w96-h96-p-k-no-nu-rw/portrait-ilias.png" },
+{ name: "জহির", role: "হালকা মেজাজের", color: "#9A5B13", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjq36bvsKh09yleylIhOI0v5aGd9d9EMjzfSnJoiASmR3_8Wa7dGBoFBa4xxRUKIGCtVFzawm66nEezf1qI7ARVx0P0cGE8kO2AgXCBm3YMM68D_pHxGn8OWyW8fmlxax-abIhC688s0cCRfXmfbmcu_4wJr36JOXJTxI4_nyFFnFIeY1RiJ7gLXmB9yWQ/w96-h96-p-k-no-nu-rw/portrait-johir.png" },
+{ name: "হাসান", role: "নীরব চিন্তক", color: "#4A5568", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAo7DsUX7iBW2_C2NaC_yBfDu-f5nZZeMhsfUzP1eJ2t06gAvJY7J-orH4-gHqs4DfVM7R9jVUPoVcTINb7HdrmvcHH0c2PwKW55wluvtYETMusg5WSKdKHpjMWQ30lwFuqaGhOOhFW0Dc6cH2LyiDB-GYY2JSEhpz4UAHd0Lw5PvuY0qGdcrJEFJ-gUk/w96-h96-p-k-no-nu-rw/portrait-hasan.png" },
+{ name: "জিসান", role: "মাঠের মানুষের গল্পকার", color: "#0F766E", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEialYOWsrtcrwGJi6S8RcpsxujpI2XxdJEekDzZBdsRP2pt1M22HxMr-vSU8os0EKBXTjoKm0GULmDA5PvKXuy0grt_1z91fYI5qIepcTDhv2ZHlH2-G5GplDQSfMf1tf-wF32-eYTjug4rSoZI3JfjSYSuJygE1Et8xJ_bc29U2tVLanSwfhMu4g-5s6g/w96-h96-p-k-no-nu-rw/portrait-jisan.png" }
 ];
 DP.addaChars = DP_ADDA_CHARS;
 function buildClientIssues(posts){
@@ -2939,7 +2939,7 @@ var bnDate = "";
 try { bnDate = new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long" }).format(now); } catch(e){ bnDate = toBn(d) + "/" + toBn(m); }
 var yrTxt = hit.eventStart ? (" · " + (hit.eventStart < 0 ? "খ্রিস্টপূর্ব " + toBn(-hit.eventStart) : toBn(hit.eventStart))) : "";
 var otdKicker = isExactDay ? ("ইতিহাসের এই দিনে · " + bnDate + yrTxt) : ("এই মাসের ইতিহাসে" + yrTxt);
-mount.innerHTML = "<div><p class='dp-otd-kicker'><svg aria-hidden='true' class='dp-icon'><use href='#i-calendar'/></svg><span>" + esc(otdKicker) + "</span></p><h2 class='dp-otd-title'><a href='" + esc(safeUrl(hit.url)) + "'>" + esc(hit.title) + "</a></h2>" + (hit.summary ? "<p class='dp-otd-meta'>" + esc(cleanSnippet(hit.summary).slice(0, 140)) + "</p>" : "") + "</div><div class='dp-otd-foot'><a class='dp-otd-more' href='/p/on-this-day_0633465850.html'>সব ঐতিহাসিক তারিখ</a><a class='dp-otd-cta' href='" + esc(safeUrl(hit.url)) + "'>গল্পটি পড়ুন &#8594;</a></div>";
+mount.innerHTML = "<div><p class='dp-otd-kicker'><svg aria-hidden='true' class='dp-icon'><use href='#i-calendar'/></svg><span>" + esc(otdKicker) + "</span></p><h2 class='dp-otd-title'><a href='" + esc(safeUrl(hit.url)) + "'>" + esc(hit.title) + "</a></h2>" + (hit.summary ? "<p class='dp-otd-meta'>" + esc(cleanSnippet(hit.summary).slice(0, 140)) + "</p>" : "") + "</div><div class='dp-otd-foot'><a class='dp-otd-more' href='/p/on-this-day_0633465850.html'>সব ঐতিহাসিক তারিখ</a><a class='dp-otd-cta' aria-label='গল্পটি পড়ুন: " + esc(hit.title) + "' href='" + esc(safeUrl(hit.url)) + "'>গল্পটি পড়ুন &#8594;</a></div>";
 mount.hidden = false;
 };
 function initPwaBanner(){
@@ -4311,7 +4311,7 @@ var rawCnt = cntEl ? cntEl.textContent.replace(/[^\d০-৯]/g, "") : "";
 var cntBadge = rawCnt ? ("<span class='dp-cat-card-count'>" + esc(toBn(rawCnt)) + " গল্প</span>") : "";
 var descText = descs[name] || (seoMap[name] && seoMap[name].description) || autoCatDesc(name); var desc = descText ? ("<span class='dp-cat-card-desc'>" + esc(descText) + "</span>") : "";
 var customImg = (seoMap[name] && seoMap[name].image) ? safeUrl(seoMap[name].image) : "";
-var imgHtml = (customImg && customImg !== "#") ? ("<img class='dp-cat-card-img' src='" + esc(optImg(customImg, 480, 300)) + "' alt='" + esc(name) + "' loading='lazy' decoding='async'/>") : "";
+var imgHtml = (customImg && customImg !== "#") ? ("<img class='dp-cat-card-img' src='" + esc(optImg(customImg, 480, 300)) + "' alt='" + esc(name) + "' width='480' height='300' loading='lazy' decoding='async'/>") : "";
 var grad = CAT_GRADS[idx % CAT_GRADS.length];
 cards.push(
 "<a class='dp-cat-card' data-cat-name='" + esc(name) + "' href='/search/label/" + encodeURIComponent(name) + "'>" +
@@ -4360,7 +4360,7 @@ var rawUrl = postImage(chosen);
 var opt = optImg(rawUrl, 640, 400);
 if (opt) {
 var im = document.createElement("img");
-im.className = "dp-cat-card-img"; im.loading = "lazy"; im.decoding = "async";
+im.className = "dp-cat-card-img"; im.width = 480; im.height = 300; im.loading = "lazy"; im.decoding = "async";
 im.alt = cName; im.src = opt; im.onerror = function(){ im.remove(); };
 media.appendChild(im);
 }
@@ -5183,7 +5183,7 @@ try { md.textContent = new Intl.DateTimeFormat("bn-BD", { weekday: "long", day: 
 var addaAv = document.getElementById("dp-cover-adda-avatars");
 if (addaAv && Array.isArray(DP.addaChars)) {
 addaAv.innerHTML = DP.addaChars.map(function(ch){
-return "<img src='" + esc(ch.img) + "' alt='" + esc(ch.name) + "' width='30' height='30' loading='eager' decoding='async'/>";
+return "<img src='" + esc(ch.img) + "' alt='" + esc(ch.name) + "' width='30' height='30' loading='lazy' decoding='async'/>";
 }).join("");
 }
 }
@@ -5301,19 +5301,147 @@ else { deferIdle(bootHomeFeed); window.addEventListener("scroll", bootHomeFeed, 
 deferIdle(function(){ DP.safe('initPagination', function(){ initPagination(targetPostCount); }); });
 DP.safe('initOfflineFeatures', initOfflineFeatures);
 DP.safe('initCompleteFeatures', initCompleteFeatures);
+DP.safe('initWebMcp', initWebMcp);
 DP._coreDone = true; if (typeof DP.initArticleAndTTS === "function") DP.safe('initArticleAndTTS', DP.initArticleAndTTS);
 };
+function initWebMcp(){
+var mc = (typeof document !== "undefined" && document.modelContext && typeof document.modelContext.registerTool === "function")
+? document.modelContext
+: ((typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") ? navigator.modelContext : null);
+if (!mc || DP._webMcpReady) return;
+DP._webMcpReady = true;
+function reg(tool){ try { mc.registerTool(tool); } catch(e){ DP.debug(e); } }
+function loadIdx(){
+if (DP._indexData && Array.isArray(DP._indexData.posts)) return Promise.resolve(DP._indexData);
+var url = (getCfg().index_json_url || "https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-assets@main/data/pratnalap-index.json");
+return fetch(url).then(function(r){ return r.ok ? r.json() : { posts: [] }; }).then(function(d){ DP._indexData = d; return d; }).catch(function(){ return { posts: [] }; });
+}
+reg({
+name: "search_pratnalap_archive",
+title: "Search Pratnalap Archive",
+description: "Search Pratnalap's structured Bengali history, archaeology, science, and Unknown Bangladesh article archive by keyword, category, or era.",
+inputSchema: {
+type: "object",
+properties: {
+query: { type: "string", description: "Search keyword in Bengali or English (title, person, place, or topic)." },
+category: { type: "string", description: "Optional editorial category name to filter by." },
+limit: { type: "integer", description: "Maximum number of results to return (1-20)." }
+},
+required: ["query"],
+additionalProperties: false
+},
+execute: function(input){
+var q = String((input && input.query) || "").trim().toLowerCase();
+var cat = String((input && input.category) || "").trim().toLowerCase();
+var lim = Math.max(1, Math.min(20, parseInt((input && input.limit) || 8, 10) || 8));
+return loadIdx().then(function(idx){
+var hits = (idx.posts || []).filter(function(p){
+var hay = [p.title, p.summary, p.era, (p.labels || []).join(" "), (p.people || []).join(" ")].join(" ").toLowerCase();
+if (q && hay.indexOf(q) === -1) return false;
+if (cat && (p.labels || []).join(" ").toLowerCase().indexOf(cat) === -1) return false;
+return true;
+}).slice(0, lim).map(function(p){
+return { title: p.title, url: p.url, category: (p.labels || [])[0] || "", era: p.era || "", year: p.eventStart, summary: (p.summary || "").slice(0, 220) };
+});
+return { content: [{ type: "text", text: JSON.stringify({ count: hits.length, results: hits }) }] };
+});
+}
+});
+reg({
+name: "list_pratnalap_categories",
+title: "List Pratnalap Categories",
+description: "Return all editorial categories published on Pratnalap with their URLs and article counts.",
+inputSchema: { type: "object", properties: {}, additionalProperties: false },
+execute: function(){
+return loadIdx().then(function(idx){
+var map = {};
+(idx.posts || []).forEach(function(p){ (p.labels || []).forEach(function(l){ map[l] = (map[l] || 0) + 1; }); });
+var cats = Object.keys(map).sort(function(a, b){ return map[b] - map[a]; }).map(function(k){
+return { name: k, count: map[k], url: location.origin + "/search/label/" + encodeURIComponent(k) };
+});
+return { content: [{ type: "text", text: JSON.stringify({ totalPosts: (idx.posts || []).length, categories: cats }) }] };
+});
+}
+});
+reg({
+name: "get_pratnalap_timeline",
+title: "Get Pratnalap Historical Timeline",
+description: "Retrieve chronological historical stories from Pratnalap optionally filtered by startYear and endYear (negative numbers for BCE).",
+inputSchema: {
+type: "object",
+properties: {
+startYear: { type: "integer", description: "Optional inclusive start year (e.g. -2600 for 2600 BCE, 1900 for 1900 CE)." },
+endYear: { type: "integer", description: "Optional inclusive end year (e.g. 2025)." },
+limit: { type: "integer", description: "Maximum number of timeline entries (1-30)." }
+},
+additionalProperties: false
+},
+execute: function(input){
+var sY = (input && input.startYear != null) ? Number(input.startYear) : -99999;
+var eY = (input && input.endYear != null) ? Number(input.endYear) : 99999;
+var lim = Math.max(1, Math.min(30, parseInt((input && input.limit) || 15, 10) || 15));
+return loadIdx().then(function(idx){
+var rows = (idx.posts || []).filter(function(p){ return p.eventStart != null && Number(p.eventStart) >= sY && Number(p.eventStart) <= eY; })
+.sort(function(a, b){ return Number(a.eventStart) - Number(b.eventStart); })
+.slice(0, lim)
+.map(function(p){ return { year: p.eventStart, title: p.title, url: p.url, era: p.era || "", summary: (p.summary || "").slice(0, 180) }; });
+return { content: [{ type: "text", text: JSON.stringify({ count: rows.length, timeline: rows }) }] };
+});
+}
+});
+if (document.body.classList.contains("is-single")) {
+reg({
+name: "get_current_article_context",
+title: "Get Current Article Context",
+description: "Extract structured metadata, chapter headings, key facts, and verified references from the currently open Pratnalap article.",
+inputSchema: { type: "object", properties: {}, additionalProperties: false },
+execute: function(){
+var pb = document.getElementById("post-body");
+var h1 = document.getElementById("dp-post-h1");
+var lead = document.querySelector(".dp-post-lead-box");
+var heads = pb ? Array.prototype.slice.call(pb.querySelectorAll("h2,h3")).map(function(h){ return { level: h.tagName, id: h.id || "", text: h.textContent.trim() }; }) : [];
+var srcs = pb ? Array.prototype.slice.call(pb.querySelectorAll(".dp-sources-v2 li")).map(function(li){ return li.textContent.trim(); }).slice(0, 15) : [];
+var meta = {};
+var mn = pb && pb.querySelector("script.dp-meta");
+if (mn) { try { meta = JSON.parse(mn.textContent || "{}"); } catch(e){} }
+return { content: [{ type: "text", text: JSON.stringify({ title: h1 ? h1.textContent.trim() : document.title, url: location.href, lead: lead ? lead.textContent.trim() : "", chapters: heads, keyFacts: meta.keyFacts || [], evidenceLevel: meta.evidenceLevel || "", sources: srcs }) }] };
+}
+});
+reg({
+name: "toggle_fact_check_lens",
+title: "Toggle Shahin Fact-Check Lens",
+description: "Enable or disable Shahin's Fact-Check Lens on the current article to highlight verified dates, statistics, glossary terms, and source citations.",
+inputSchema: {
+type: "object",
+properties: {
+enabled: { type: "boolean", description: "True to turn Fact-Check Lens on, false to turn it off." }
+},
+required: ["enabled"],
+additionalProperties: false
+},
+execute: function(input){
+var btn = document.getElementById("dp-fact-lens-btn");
+if (!btn) return { content: [{ type: "text", text: JSON.stringify({ ok: false, reason: "Not available on this page" }) }] };
+var want = !!(input && input.enabled);
+var isOn = btn.getAttribute("aria-pressed") === "true";
+if (want !== isOn) btn.click();
+var bar = document.getElementById("dp-fact-lens-bar");
+return { content: [{ type: "text", text: JSON.stringify({ ok: true, enabled: want, summary: bar ? bar.textContent.trim() : "" }) }] };
+}
+});
+}
+}
 function bindReveals(){
 if (!("IntersectionObserver" in window)) return;
 if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-var els = document.querySelectorAll(".custom-posts:not(.dp-reveal), .dp-newsletter-card:not(.dp-reveal), #footer-widget>.widget:not(.dp-reveal), .dp-up-next:not(.dp-reveal), .dp-share-card:not(.dp-reveal), .post-author:not(.dp-reveal), .dp-series-box:not(.dp-reveal), .dp-inline-related-card:not(.dp-reveal), .entry-tag:not(.dp-reveal), .post-card:not(.dp-reveal), .focus-main:not(.dp-reveal), .focus-item:not(.dp-reveal), .newswall-item:not(.dp-reveal), .gh-lead-cover:not(.dp-reveal), .gh-lead-subcard:not(.dp-reveal), .dp-cl-section:not(.dp-reveal), .gh-editorial-lead-section:not(.dp-reveal), .dp-related-posts article > div:not(.dp-reveal), .related-posts article > div:not(.dp-reveal)");
+var els = document.querySelectorAll(".custom-posts:not(.dp-reveal), .dp-newsletter-card:not(.dp-reveal), #footer-widget>.widget:not(.dp-reveal), .dp-up-next:not(.dp-reveal), .dp-share-card:not(.dp-reveal), .post-author:not(.dp-reveal), .dp-series-box:not(.dp-reveal), .entry-tag:not(.dp-reveal), .post-card:not(.dp-reveal), .focus-main:not(.dp-reveal), .focus-item:not(.dp-reveal), .newswall-item:not(.dp-reveal), .gh-lead-cover:not(.dp-reveal), .gh-lead-subcard:not(.dp-reveal), .gh-editorial-lead-section:not(.dp-reveal), .dp-related-posts article > div:not(.dp-reveal), .related-posts article > div:not(.dp-reveal)");
 if (!els.length) return;
 var io = new IntersectionObserver(function(entries){
 entries.forEach(function(en){
 if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
 });
 }, { rootMargin: "160px 0px", threshold: 0 });
-els.forEach(function(el){ if (el.getBoundingClientRect().top < (window.innerHeight || 800) * 1.08) { el.classList.add("dp-reveal", "is-in"); } else { el.classList.add("dp-reveal"); io.observe(el); } }); setTimeout(function(){ els.forEach(function(el){ el.classList.add("is-in"); }); }, 650);
+els.forEach(function(el){ if (el.getBoundingClientRect().top < (window.innerHeight || 800) * 1.08) return; el.classList.add("dp-reveal"); io.observe(el); }); setTimeout(function(){ els.forEach(function(el){ if (el.classList.contains("dp-reveal")) el.classList.add("is-in"); }); }, 650);
 }
 DP.bindReveals = bindReveals;
 bindReveals();

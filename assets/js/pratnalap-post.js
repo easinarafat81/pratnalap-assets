@@ -2,11 +2,49 @@
 "use strict";
 var DP = window.DP = window.DP || {};
 var U = DP.u;
+function normalizeHeadingOrder(root){
+if (!root || root.getAttribute("data-dp-h-norm")) return;
+root.setAttribute("data-dp-h-norm", "1");
+var lastLv = 1;
+Array.prototype.slice.call(root.querySelectorAll("h2,h3,h4,h5,h6")).forEach(function(h){
+var lv = parseInt(h.tagName.slice(1), 10) || 2;
+if (lv > lastLv + 1) {
+var targetLv = lastLv + 1;
+var rep = document.createElement("h" + targetLv);
+Array.prototype.slice.call(h.attributes).forEach(function(a){ rep.setAttribute(a.name, a.value); });
+while (h.firstChild) rep.appendChild(h.firstChild);
+if (h.parentNode) h.parentNode.replaceChild(rep, h);
+lv = targetLv;
+}
+lastLv = lv;
+});
+}
+function placeMountAfterHero(mount){
+if (!mount) return;
+var body = document.getElementById("post-body");
+if (!body) return;
+var firstImg = body.querySelector("img");
+var heroBlock = firstImg && (firstImg.closest("figure, .separator, .tr-caption-container") || firstImg.parentElement);
+if (heroBlock && heroBlock.parentElement === body) {
+var idx = Array.prototype.indexOf.call(body.children, heroBlock);
+if (idx >= 0 && idx <= 2) {
+var anchor = body.querySelector("#dp-post-hero-mounts");
+if (!anchor) {
+anchor = document.createElement("div");
+anchor.id = "dp-post-hero-mounts";
+heroBlock.insertAdjacentElement("afterend", anchor);
+}
+anchor.appendChild(mount);
+}
+}
+}
 function buildToc(){
+var body = document.getElementById("post-body");
+if (body) normalizeHeadingOrder(body);
 if (document.getElementById("toc-post") || String(dpAutoTOC).toLowerCase() === "false") return;
 var cfg = U.getCfg();
 if (U.isOff(cfg, "toc_enable")) return;
-var body = document.getElementById("post-body"); if (!body) return;
+if (!body) return;
 var headings = Array.prototype.slice.call(body.querySelectorAll("h2,h3,h4")).filter(function(h){
 return !h.closest(".dp-inline-related-card,.dp-related-inline,.dp-quiz,.dp-tabs,.dp-keyfacts") && (h.textContent || "").trim().length > 0;
 });
@@ -30,6 +68,7 @@ return "<li class='toc-item toc-depth-" + depth + "'><a class='toc-link' href='#
 }).join("");
 var inlineMount = document.getElementById("dp-inline-toc-mount");
 if (inlineMount && items.length >= 3) {
+placeMountAfterHero(inlineMount);
 inlineMount.innerHTML = "<details class='dp-inline-toc'><summary><span>" + U.esc(tocLabel) + " (" + U.toBn(items.length) + "টি অংশ)</span></summary><ol class='dp-inline-toc-list'>" + listHtml + "</ol></details>";
 }
 var railMount = document.getElementById("dp-toc-rail");
@@ -686,6 +725,7 @@ function initAutoAuthoring(){
 var pb = document.getElementById("post-body") || document.getElementById("page-body");
 if (!pb || pb.getAttribute("data-dp-authored")) return;
 pb.setAttribute("data-dp-authored", "1");
+normalizeHeadingOrder(pb);
 var h1 = document.getElementById("dp-post-h1"), fallbackTitle = (h1 && h1.textContent.trim()) || document.title || "ইতিহাসের ছবি";
 function upgradeBloggerImgUrl(u, width){
 if (!u || !/blogger\.googleusercontent\.com|bp\.blogspot\.com/i.test(u)) return u;
@@ -920,7 +960,7 @@ var inlinePicked = pool.slice(0, ymBlocks.length);
 ymBlocks.forEach(function(block, bi){
 var chosen = inlinePicked[bi]; if (!chosen) return;
 var u = U.esc(U.safeUrl(chosen.url)), lbl = cfg.inpost_related_title || "আরও পড়ুন";
-block.innerHTML = "<aside class='dp-inline-related-card'><div class='dp-inline-related-kicker'><span class='dp-inline-related-dot'></span><span>" + U.esc(lbl) + "</span><span>· " + U.esc(U.postLabel(chosen)) + "</span></div><div class='dp-inline-related-body'><div class='dp-inline-related-thumb'><a href='" + u + "' tabindex='-1' aria-hidden='true'>" + U.imgTag(chosen, "w264-h152-c", false) + "</a></div><div class='dp-inline-related-info'><p class='dp-inline-related-title'><a href='" + u + "'>" + U.esc(chosen.title) + "</a></p><a class='dp-inline-related-cta' href='" + u + "'>পড়ুন →</a></div></div></aside>";
+block.innerHTML = "<aside class='dp-inline-related-card'><div class='dp-inline-related-kicker'><span class='dp-inline-related-dot'></span><span>" + U.esc(lbl) + "</span><span>· " + U.esc(U.postLabel(chosen)) + "</span></div><div class='dp-inline-related-body'><div class='dp-inline-related-thumb'><a href='" + u + "' tabindex='-1' aria-hidden='true'>" + U.imgTag(chosen, "w264-h152-c", false) + "</a></div><div class='dp-inline-related-info'><p class='dp-inline-related-title'><a href='" + u + "'>" + U.esc(chosen.title) + "</a></p><a class='dp-inline-related-cta' aria-label='পড়ুন: " + U.esc(chosen.title) + "' href='" + u + "'>পড়ুন →</a></div></div></aside>";
 block.classList.remove("visually-hidden");
 });
 if (wantOuter && outerRel) {
@@ -1746,7 +1786,7 @@ if (!picked.length) return;
 box.innerHTML = picked.map(function(p){
 var imgUrl = p.img ? U.optImg(p.img, 240, 152) : "";
 var th = imgUrl ? "<div class='dp-embed-card-thumb'><img src='" + U.esc(imgUrl) + "' alt='" + U.esc(p.title) + "' loading='lazy' decoding='async' width='124' height='78'/></div>" : "";
-return "<article class='dp-embed-card'>" + th + "<div class='dp-embed-card-body'><div class='dp-embed-card-kicker'>" + U.esc(U.postLabel(p) || lbl) + "</div><h4 class='dp-embed-card-title'><a href='" + U.esc(U.safeUrl(p.url)) + "'>" + U.esc(p.title) + "</a></h4></div></article>";
+return "<article class='dp-embed-card'>" + th + "<div class='dp-embed-card-body'><div class='dp-embed-card-kicker'>" + U.esc(U.postLabel(p) || lbl) + "</div><h3 class='dp-embed-card-title'><a href='" + U.esc(U.safeUrl(p.url)) + "'>" + U.esc(p.title) + "</a></h3></div></article>";
 }).join("");
 }).catch(function(e){ if (window.DP && DP.debug) DP.debug(e); });
 });
@@ -2442,9 +2482,10 @@ turns.push(turn);
 var castMount = document.getElementById("dp-adda-cast-mount");
 var present = addaChars.filter(function(c){ return castCounts[c.name] > 0; });
 if (castMount && present.length >= 2) {
+placeMountAfterHero(castMount);
 castMount.innerHTML = "<div class='dp-adda-cast'><span class='dp-adda-cast-lbl'>এই গল্পের আড্ডায়:</span><div class='dp-adda-cast-list' role='group' aria-label='আড্ডার বন্ধু নির্বাচন'>" +
 present.map(function(c){
-return "<button type='button' class='dp-adda-chip-btn' data-adda-filter='" + U.esc(c.name) + "' aria-pressed='false' style='--dp-adda-clr:" + U.esc(c.color) + "'><img src='" + U.esc(c.img) + "' alt='' width='24' height='24' loading='eager'/><span>" + U.esc(c.name) + "</span></button>";
+return "<button type='button' class='dp-adda-chip-btn' data-adda-filter='" + U.esc(c.name) + "' aria-pressed='false' style='--dp-adda-clr:" + U.esc(c.color) + "'><img src='" + U.esc(c.img) + "' alt='' width='24' height='24' loading='lazy' decoding='async'/><span>" + U.esc(c.name) + "</span></button>";
 }).join("") + "</div><a class='dp-adda-cast-more' href='/p/addar-bondhura.html'>সাত বন্ধুকে চিনুন &#8594;</a></div>";
 var activeSpeaker = "";
 castMount.addEventListener("click", function(ev){
