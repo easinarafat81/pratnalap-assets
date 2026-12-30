@@ -2091,15 +2091,19 @@ var mp = posts.find(function(x){ return normUrl(x.url) === normUrl(it.url); });
 return mp && mp.img ? mp.img : "";
 }).filter(Boolean).slice(0, 3);
 var colCls = cImgs.length === 1 ? " is-one" : (cImgs.length === 2 ? " is-two" : "");
-var numLbl = "সংখ্যা " + toBn(iss.num < 10 ? "0" + iss.num : iss.num);
+var numBn = toBn(iss.num < 10 ? "0" + iss.num : iss.num);
+var numLbl = "সংখ্যা " + numBn;
+var quillSvg = "<svg class='dp-spread-crest' aria-hidden='true' viewBox='0 0 44 44'><path d='M8 34c7-2 13-8 20-18 4-6 8-9 10-9-1 4-4 10-9 16-5 6-11 10-17 11l-4 3v-3z' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><path d='M12 31L29 14M6 37h28' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/></svg>";
+var mastHtml = "<div class='dp-issue-mast'><div class='dp-issue-folio-box' aria-hidden='true'><span class='dp-issue-folio-lbl'>সংখ্যা</span><span class='dp-issue-folio-num'>" + esc(numBn) + "</span></div><div class='dp-spread-meta-col'><p class='dp-spread-eyebrow'>চলতি প্রত্নালাপ সংখ্যা · মুদ্রিত ডসিয়ার</p><p class='dp-spread-sub'>প্রায় " + toBn(iss.totalMins || 25) + " মিনিট পাঠ · " + toBn((iss.items || []).length) + "টি প্রামাণ্য প্রবন্ধ</p></div>" + quillSvg + "</div>";
 var collageHtml = cImgs.length ? ("<div class='dp-issue-collage" + colCls + "' aria-hidden='true'>" +
-cImgs.map(function(u){ return "<img src='" + esc(optImg(u, 360, 220)) + "' alt='' width='220' height='128' loading='lazy' decoding='async'/>"; }).join("") +
-"<span class='dp-issue-seal'>" + esc(numLbl) + "</span><span class='dp-issue-seal-meta'>প্রায় " + toBn(iss.totalMins || 25) + " মিনিট</span></div>") : "";
-mount.innerHTML = collageHtml + "<div class='dp-issue-card-inner'><div>" + (!collageHtml ? "<p class='dp-issue-kicker'><span class='dp-issue-num'>" + esc(numLbl) + "</span><span>· চলতি প্রত্নালাপ সংখ্যা · প্রায় " + toBn(iss.totalMins || 25) + " মিনিট</span></p>" : "<p class='dp-issue-kicker'>চলতি প্রত্নালাপ সংখ্যা</p>") +
+cImgs.map(function(u){ return "<img src='" + esc(optImg(u, 360, 220)) + "' alt='' width='220' height='152' loading='lazy' decoding='async'/>"; }).join("") +
+"<span class='dp-issue-seal'>" + esc(numLbl) + "</span><span class='dp-issue-seal-meta'>COLLECTOR&#39;S ISSUE</span></div>") : "";
+mount.innerHTML = mastHtml + collageHtml + "<div class='dp-issue-card-inner'><div>" +
 "<h2 class='dp-issue-title'>" + esc(iss.title) + "</h2>" +
 (iss.subtitle ? "<p class='dp-issue-desc'>" + esc(iss.subtitle) + "</p>" : "") +
-"<ul class='dp-issue-list'>" + (iss.items || []).slice(0, 3).map(function(it){ return "<li><a href='" + esc(safeUrl(it.url)) + "'><span>" + esc(it.title) + "</span><span aria-hidden='true'>&#8594;</span></a></li>"; }).join("") + "</ul></div>" +
-"<div class='dp-issue-foot'><span class='dp-hp-meta'>" + toBn((iss.items || []).length) + "টি বাছাইকৃত গল্প</span><a class='dp-otd-cta' href='/p/paths.html'>সব সংখ্যা দেখুন &#8594;</a></div></div>";
+"<div class='dp-spread-list-lbl'>এই সংখ্যার নির্বাচিত সূচী</div>" +
+"<ul class='dp-issue-list'>" + (iss.items || []).slice(0, 3).map(function(it, ii){ return "<li><a href='" + esc(safeUrl(it.url)) + "'><span class='dp-toc-folio-idx'>০" + toBn(ii + 1) + "</span><span class='dp-toc-folio-txt'>" + esc(it.title) + "</span><span aria-hidden='true'>&#8594;</span></a></li>"; }).join("") + "</ul></div>" +
+"<div class='dp-issue-foot'><span class='dp-hp-meta'>" + toBn((iss.items || []).length) + "টি বাছাইকৃত প্রবন্ধ</span><a class='dp-otd-cta' href='/p/paths.html'>সব প্রত্নালাপ সংখ্যা &#8594;</a></div></div>";
 mount.hidden = false;
 }
 function hydrateCover20(index, fallbackPosts){
@@ -3314,19 +3318,22 @@ if (diff < bestDiff) { bestDiff = diff; bestMonthHit = p; }
 if (!hit) hit = bestMonthHit;
 if (!hit) return;
 mount.setAttribute("data-otd-ready", isFull ? "full" : "partial");
-var bnDate = "";
-try { bnDate = new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long" }).format(now); } catch(e){ bnDate = toBn(d) + "/" + toBn(m); }
+var bnDay = toBn(d), bnMonth = "";
+try { bnMonth = new Intl.DateTimeFormat("bn-BD", { month: "long" }).format(now); } catch(e){ bnMonth = toBn(m); }
+var bnDate = bnDay + " " + bnMonth;
 var yrSeal = hit.eventStart != null ? (hit.eventStart < 0 ? "খ্রি.পূ. " + toBn(-hit.eventStart) : toBn(hit.eventStart)) : "আর্কাইভ";
-var agoTxt = (hit.eventStart != null && hit.eventStart > 0 && hit.eventStart < now.getFullYear()) ? (" · " + toBn(now.getFullYear() - hit.eventStart) + " বছর আগে") : "";
-var otdKicker = isExactDay ? ("ইতিহাসের এই দিনে" + agoTxt) : ("এই মাসের ইতিহাসে" + agoTxt);
+var agoTxt = (hit.eventStart != null && hit.eventStart > 0 && hit.eventStart < now.getFullYear()) ? (toBn(now.getFullYear() - hit.eventStart) + " বছর আগে") : "ঐতিহাসিক নথি";
+var otdKicker = isExactDay ? "ইতিহাসের এই দিনে · আর্কাইভ পঞ্জিকা" : "এই মাসের ইতিহাসে · আর্কাইভ পঞ্জিকা";
+var hgSvg = "<svg class='dp-spread-crest' aria-hidden='true' viewBox='0 0 44 44'><path d='M12 7h20M12 37h20M15 7v5c0 4 7 7 7 10s-7 6-7 10v5M29 7v5c0 4-7 7-7 10s7 6 7 10v5' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><path d='M18 33h8l-4-5z' fill='currentColor' opacity='.55'/></svg>";
+var almHead = "<div class='dp-almanac-head'><div class='dp-almanac-stamp' aria-hidden='true'><span class='dp-almanac-stamp-top'>পঞ্জিকা</span><span class='dp-almanac-stamp-day'>" + esc(bnDay) + "</span><span class='dp-almanac-stamp-mon'>" + esc(bnMonth) + "</span></div><div class='dp-spread-meta-col'><p class='dp-spread-eyebrow'>" + esc(otdKicker) + "</p><p class='dp-spread-sub'>" + esc(bnDate) + " · " + esc(agoTxt) + "</p></div>" + hgSvg + "</div>";
 var coverImg = postImage(hit);
-var coverHtml = coverImg ? ("<div class='dp-otd-cover' aria-hidden='true'><img src='" + esc(optImg(coverImg, 640, 260)) + "' alt='' width='640' height='128' loading='lazy' decoding='async'/><span class='dp-issue-seal'>" + esc(yrSeal) + "</span><span class='dp-issue-seal-meta'>" + esc(bnDate) + "</span></div>") : "";
+var coverHtml = coverImg ? ("<div class='dp-otd-cover' aria-hidden='true'><img src='" + esc(optImg(coverImg, 640, 260)) + "' alt='' width='640' height='152' loading='lazy' decoding='async'/><span class='dp-issue-seal'>" + esc(yrSeal) + "</span><span class='dp-issue-seal-meta'>ALMANAC PLATE</span></div>") : "";
 var peers = monthPeers.filter(function(x){ return normUrl(x.url) !== normUrl(hit.url); }).slice(0, 2);
-var peersHtml = peers.length ? ("<ul class='dp-issue-list'>" + peers.map(function(pr){
-var pyr = pr.eventStart != null ? (" (" + toBn(Math.abs(pr.eventStart)) + ")") : "";
-return "<li><a href='" + esc(safeUrl(pr.url)) + "'><span>" + esc(pr.title) + esc(pyr) + "</span><span aria-hidden='true'>&#8594;</span></a></li>";
+var peersHtml = peers.length ? ("<div class='dp-spread-list-lbl'>এই সময়ের আরও নথি</div><ul class='dp-issue-list'>" + peers.map(function(pr){
+var pyr = pr.eventStart != null ? toBn(Math.abs(pr.eventStart)) : "নথি";
+return "<li><a href='" + esc(safeUrl(pr.url)) + "'><span class='dp-toc-folio-idx'>" + esc(pyr) + "</span><span class='dp-toc-folio-txt'>" + esc(pr.title) + "</span><span aria-hidden='true'>&#8594;</span></a></li>";
 }).join("") + "</ul>") : "";
-mount.innerHTML = coverHtml + "<div class='dp-otd-inner'><div><p class='dp-otd-kicker'><svg aria-hidden='true' class='dp-icon'><use href='#i-calendar'/></svg><span>" + esc(otdKicker) + "</span></p><h2 class='dp-otd-title'><a href='" + esc(safeUrl(hit.url)) + "'>" + esc(hit.title) + "</a></h2>" + (hit.summary ? "<p class='dp-otd-meta'>" + esc(trimText(cleanSnippet(hit.summary, 155), 145)) + "</p>" : "") + peersHtml + "</div><div class='dp-otd-foot'><a class='dp-otd-more' href='/p/on-this-day_0633465850.html'>সব ঐতিহাসিক তারিখ</a><a class='dp-otd-cta' aria-label='গল্পটি পড়ুন: " + esc(hit.title) + "' href='" + esc(safeUrl(hit.url)) + "'>গল্পটি পড়ুন &#8594;</a></div></div>";
+mount.innerHTML = almHead + coverHtml + "<div class='dp-otd-inner'><div><h2 class='dp-otd-title'><a href='" + esc(safeUrl(hit.url)) + "'>" + esc(hit.title) + "</a></h2>" + (hit.summary ? "<p class='dp-otd-meta'>" + esc(trimText(cleanSnippet(hit.summary, 155), 145)) + "</p>" : "") + peersHtml + "</div><div class='dp-otd-foot'><a class='dp-otd-more' href='/p/on-this-day_0633465850.html'>পূর্ণ দিনপঞ্জি দেখুন</a><a class='dp-otd-cta' aria-label='গল্পটি পড়ুন: " + esc(hit.title) + "' href='" + esc(safeUrl(hit.url)) + "'>মূল নথিটি পড়ুন &#8594;</a></div></div>";
 mount.hidden = false;
 };
 function initPwaBanner(){
