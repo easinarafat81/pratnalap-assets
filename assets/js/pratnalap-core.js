@@ -5353,8 +5353,9 @@ toast("কুকি পছন্দ সংরক্ষিত হয়েছে"
 });
 });
 DP.safe('scrollFrame', function(){
-var headerEl = document.getElementById("header"), bttWrap = document.getElementById("dp-back-to-top"), bttBtn = document.getElementById("dp-back-to-top-btn"), bttRing = document.getElementById("dp-btt-ring-fg"), progBar = document.getElementById("dp-reading-progress-bar"), dock = document.getElementById("dp-mobile-dock");
+var headerEl = document.getElementById("header"), bttWrap = document.getElementById("dp-back-to-top"), bttBtn = document.getElementById("dp-back-to-top-btn"), ftTopBtn = document.getElementById("dp-ft-top-btn"), bttRing = document.getElementById("dp-btt-ring-fg"), progBar = document.getElementById("dp-reading-progress-bar"), dock = document.getElementById("dp-mobile-dock");
 if (bttBtn) bttBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+if (ftTopBtn) ftTopBtn.addEventListener("click", function(ev){ ev.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 var ticking = false, prevY = 0, docMax = 1, docMeasured = false, lastScrolled = false, lastBttHidden = true;
 if ("IntersectionObserver" in window && !document.body.classList.contains("is-single")) {
 var pageH1 = document.querySelector("h1.dp-page-body-title");
