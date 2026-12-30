@@ -61,11 +61,19 @@ async function sendTelegram(text) {
   });
 }
 
+async function fetchEditorialAudit() {
+  try {
+    const r = await fetch('https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-assets@main/data/editorial-audit.json', { signal: AbortSignal.timeout(7000) });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+
 async function main() {
-  const [mob, desk, broken] = await Promise.all([
+  const [mob, desk, broken, edAudit] = await Promise.all([
     checkPsi(BLOG_ORIGIN, 'mobile'),
     checkPsi(BLOG_ORIGIN, 'desktop'),
-    checkBrokenLinks()
+    checkBrokenLinks(),
+    fetchEditorialAudit()
   ]);
 
   const lines = [
@@ -74,6 +82,10 @@ async function main() {
     desk.error ? `🖥 ডেস্কটপ PSI ত্রুটি: ${desk.error}` : `🖥 ডেস্কটপ: Perf ${desk.perf} | SEO ${desk.seo} | A11y ${desk.a11y} | LCP ${desk.lcp} | CLS ${desk.cls}`,
     `🔗 ভাঙা লিংক: ${broken.length}টি`
   ];
+  if (edAudit && edAudit.counts) {
+    const c = edAudit.counts;
+    lines.push(`🧭 এডিটোরিয়াল লিন্টার (${edAudit.totalPosts} পোস্ট): সূত্র নেই ${c.missingSources} | অনির্দিষ্ট স্থান ${c.unmappedPlaces} | keyFacts নেই ${c.missingKeyFacts} | ভুল লেবেল ${c.badLabels}`);
+  }
   for (const b of broken.slice(0, 10)) lines.push(`  • [${b.status}] ${b.url}`);
 
   const summary = lines.join('\n');

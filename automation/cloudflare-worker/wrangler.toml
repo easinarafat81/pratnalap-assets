@@ -1,15 +1,22 @@
-name = "pratnalap-edge-platform"
+name = "pratnalap-api"
 main = "worker.js"
-compatibility_date = "2026-01-01"
+compatibility_date = "2026-12-30"
 
-# Create KV namespace via: npx wrangler kv namespace create DP_REACTIONS_KV
-# [[kv_namespaces]]
-# binding = "DP_REACTIONS_KV"
-# id = "<YOUR_KV_NAMESPACE_ID>"
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[kv_namespaces]]
+binding = "DP_REACTIONS_KV"
+id = "5576f1bb0cb84d0c8c91430bec60c092"
 
 [vars]
 ALLOWED_ORIGINS = "https://pratnalap.blogspot.com"
 LLMS_TXT_URL = "https://raw.githubusercontent.com/easinarafat81/pratnalap-assets/main/data/llms.txt"
+LLMS_FULL_TXT_URL = "https://raw.githubusercontent.com/easinarafat81/pratnalap-assets/main/data/llms-full.txt"
+ARD_JSON_URL = "https://raw.githubusercontent.com/easinarafat81/pratnalap-assets/main/data/ard.json"
 CONTACT_TO_EMAIL = "editor@yourdomain.com"
 CONTACT_FROM_EMAIL = "Pratnalap <noreply@yourdomain.com>"
 BREVO_LIST_ID = "2"
