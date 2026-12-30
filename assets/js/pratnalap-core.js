@@ -5165,7 +5165,7 @@ toast("কুকি পছন্দ সংরক্ষিত হয়েছে"
 DP.safe('scrollFrame', function(){
 var headerEl = document.getElementById("header"), bttWrap = document.getElementById("dp-back-to-top"), bttBtn = document.getElementById("dp-back-to-top-btn"), bttRing = document.getElementById("dp-btt-ring-fg"), progBar = document.getElementById("dp-reading-progress-bar"), dock = document.getElementById("dp-mobile-dock");
 if (bttBtn) bttBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
-var ticking = false, prevY = 0, docMax = 1, lastScrolled = false, lastBttHidden = true;
+var ticking = false, prevY = 0, docMax = 1, docMeasured = false, lastScrolled = false, lastBttHidden = true;
 if ("IntersectionObserver" in window && !document.body.classList.contains("is-single")) {
 var pageH1 = document.querySelector("h1.dp-page-body-title");
 if (pageH1) {
@@ -5174,9 +5174,10 @@ document.body.classList.toggle("dp-title-pinned", !entries[0].isIntersecting);
 }, { rootMargin: "-64px 0px 0px 0px", threshold: 0 }).observe(pageH1);
 }
 }
-function measure(){ docMax = Math.max(1, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 700)); if (DP._measureArticle) DP._measureArticle(); }
+function measure(){ docMeasured = true; docMax = Math.max(1, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 700)); if (DP._measureArticle) DP._measureArticle(); }
 function onFrame(){
 ticking = false;
+if (!docMeasured) measure();
 var y = window.pageYOffset || 0, pct = Math.max(0, Math.min(100, (y / docMax) * 100));
 if (headerEl) {
 var sc = y > 10;
@@ -5198,9 +5199,8 @@ if (!hide) bttWrap.classList.toggle("dp-btt-near-footer", nearFt);
 if (bttRing && !lastBttHidden) bttRing.style.strokeDashoffset = (125.66 - (125.66 * pct / 100)).toFixed(2);
 if (DP._onArticleScroll) DP._onArticleScroll(y, pct, progBar);
 }
-requestAnimationFrame(function(){ measure(); onFrame(); });
 window.addEventListener("scroll", function(){ if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } }, { passive: true });
-window.addEventListener("resize", function(){ requestAnimationFrame(function(){ measure(); onFrame(); }); }, { passive: true });
+window.addEventListener("resize", function(){ if (docMeasured) requestAnimationFrame(function(){ measure(); onFrame(); }); }, { passive: true });
 });
 DP.safe('announcementBar', function(){
 var sec = document.getElementById("announcement-section");
