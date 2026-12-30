@@ -739,7 +739,7 @@ return u.replace(/=s\d+(?:-[a-z0-9-]+)?$/i, "=w" + width + "-rw");
 return u;
 }
 pb.querySelectorAll("img").forEach(function(img, imgIdx){
-if (img.closest(".dp-hp-app, .dp-tl-thumb, .dp-adda-turn-av, .adda-chip-ring")) return;
+if (img.closest(".dp-hp-app, .dp-tl-thumb, .dp-adda-turn-av, .adda-chip-ring, .dp-adda-stories-sec, .dp-fig-medallion, .dp-debate-av")) return;
 if (!img.getAttribute("alt")) {
 var fig = img.closest("figure"), cap = fig && fig.querySelector("figcaption");
 img.setAttribute("alt", (cap && cap.textContent.trim()) || fallbackTitle);
@@ -1042,9 +1042,9 @@ dpBox.className = "dp-debate-prompt"; dpBox.id = "dp-debate-prompt"; dpBox.setAt
 dpBox.innerHTML = (hostChar.img ? "<img class='dp-debate-av' src='" + U.esc(hostChar.img) + "' alt='" + U.esc(hostChar.name) + "' width='42' height='42' loading='lazy'/>" : "") +
 "<div class='dp-debate-body'><span class='dp-debate-kicker'>আড্ডার শেষ প্রশ্ন ও আপনার রায় · " + U.esc(hostChar.name) + "</span><p class='dp-debate-q'>" + U.esc(qPrompt) + "</p>" +
 "<div class='dp-poll-wrap' id='dp-reader-poll' role='group' aria-label='পাঠকের তাৎক্ষণিক মতামত'>" +
-"<button type='button' class='dp-poll-opt' data-poll-opt='a' aria-pressed='false'><span class='dp-poll-fill' style='width:0%'></span><span class='dp-poll-lbl'>প্রমাণের যুক্তিটা পরিষ্কার</span><span class='dp-poll-pct' data-poll-pct='a'></span></button>" +
-"<button type='button' class='dp-poll-opt' data-poll-opt='b' aria-pressed='false'><span class='dp-poll-fill' style='width:0%'></span><span class='dp-poll-lbl'>আরও দলিল ও সংশয় রয়ে গেল</span><span class='dp-poll-pct' data-poll-pct='b'></span></button>" +
-"<button type='button' class='dp-poll-opt' data-poll-opt='c' aria-pressed='false'><span class='dp-poll-fill' style='width:0%'></span><span class='dp-poll-lbl'>আজ সম্পূর্ণ নতুন কিছু জানলাম</span><span class='dp-poll-pct' data-poll-pct='c'></span></button>" +
+"<button type='button' class='dp-poll-opt' data-poll-opt='a' aria-pressed='false'><span class='dp-poll-fill' style='transform:scaleX(0)'></span><span class='dp-poll-lbl'>প্রমাণের যুক্তিটা পরিষ্কার</span><span class='dp-poll-pct' data-poll-pct='a'></span></button>" +
+"<button type='button' class='dp-poll-opt' data-poll-opt='b' aria-pressed='false'><span class='dp-poll-fill' style='transform:scaleX(0)'></span><span class='dp-poll-lbl'>আরও দলিল ও সংশয় রয়ে গেল</span><span class='dp-poll-pct' data-poll-pct='b'></span></button>" +
+"<button type='button' class='dp-poll-opt' data-poll-opt='c' aria-pressed='false'><span class='dp-poll-fill' style='transform:scaleX(0)'></span><span class='dp-poll-lbl'>আজ সম্পূর্ণ নতুন কিছু জানলাম</span><span class='dp-poll-pct' data-poll-pct='c'></span></button>" +
 "<span class='dp-poll-meta' id='dp-poll-meta'>১ ক্লিকে আপনার মত জানান</span>" +
 "</div>" +
 "<button type='button' class='dp-debate-cta' id='dp-debate-reply-btn'>বিস্তারিত মন্তব্য লিখুন &#8594;</button></div>";
@@ -1071,7 +1071,7 @@ btn.classList.toggle("is-picked", picked);
 btn.setAttribute("aria-pressed", picked ? "true" : "false");
 var pct = (reveal && tot > 0) ? Math.round(((Number(pollData[k]) || 0) / tot) * 100) : 0;
 var fill = btn.querySelector(".dp-poll-fill"), pTxt = btn.querySelector("[data-poll-pct]");
-if (fill) fill.style.width = pct + "%";
+if (fill) fill.style.transform = "scaleX(" + (pct / 100).toFixed(4) + ")";
 if (pTxt) pTxt.textContent = (reveal && tot > 0) ? (U.toBn(pct) + "%") : "";
 });
 if (pollMeta) pollMeta.textContent = (reveal && tot > 0) ? ("মোট " + U.toBn(tot) + " জন পাঠক মতামত দিয়েছেন") : "১ ক্লিকে আপনার মত জানান";

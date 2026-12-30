@@ -405,12 +405,20 @@ return m;
 }
 function trimText(s, max){
 var t = String(s || "").replace(/\s+/g, " ").trim();
-if (!max || t.length <= max) return t;
+if (!t) return "";
+var dangleRe = /\s+(?:ও|এবং|কিন্তু|আর|যে|যখন|কারণ|তবে|তাই|কিংবা|অথবা|হয়ে|করে|নিয়ে|দিয়ে|থেকে|পর্যন্ত|বলে|ছিল|হয়|এর|যেমন)$/u;
+if (!max || t.length <= max) {
+if (/[।.!?…]$/.test(t)) return t;
+var p0 = Math.max(t.lastIndexOf("।"), t.lastIndexOf("?"), t.lastIndexOf("!"));
+if (p0 > t.length * 0.42) return t.slice(0, p0 + 1).trim();
+var cleaned0 = t.replace(dangleRe, "").replace(/[,;:\-–—\s]+$/, "").trim();
+return cleaned0 !== t ? (cleaned0 + "…") : t;
+}
 var cut = t.slice(0, max);
 var pIdx = Math.max(cut.lastIndexOf("।"), cut.lastIndexOf("?"), cut.lastIndexOf("!"));
-if (pIdx > max * 0.45) return cut.slice(0, pIdx + 1).trim();
+if (pIdx > max * 0.42) return cut.slice(0, pIdx + 1).trim();
 var spIdx = cut.lastIndexOf(" ");
-var res = (spIdx > max * 0.45 ? cut.slice(0, spIdx) : cut).replace(/[,;:\-–—\s]+$/, "").trim();
+var res = (spIdx > max * 0.42 ? cut.slice(0, spIdx) : cut).replace(dangleRe, "").replace(/[,;:\-–—\s]+$/, "").trim();
 return res ? (res + "…") : cut;
 }
 DP.u = { esc: esc, nfc: nfc, safeUrl: safeUrl, toBn: toBn, normUrl: normUrl, baseOrigin: baseOrigin, fmtDate: fmtDate, getCfg: getCfg, isOff: isOff, isPostUpdated: isPostUpdated, relTimeBn: relTimeBn, toast: toast, copyText: copyText, optImg: optImg, trapFocus: trapFocus, lockScroll: lockScroll, postImage: postImage, postLabel: postLabel, postTitle: postTitle, imgTag: imgTag, getLabelDescs: getLabelDescs, getLabelSeo: getLabelSeo, trimText: trimText };
@@ -1090,7 +1098,9 @@ var firstPost = g.posts[0] || {};
 var figImg = postImage(firstPost);
 var figInit = (g.name || "?").trim().charAt(0);
 var figEra = firstPost.era ? "<span class='dp-fig-era'>" + esc(firstPost.era) + "</span>" : "";
-var medHtml = "<span class='dp-fig-medallion' aria-hidden='true'>" + esc(figInit) + (figImg ? "<img src='" + esc(optImg(figImg, 120, 120)) + "' alt='' width='44' height='44' loading='lazy' decoding='async' onerror='this.remove()'/>" : "") + "</span>";
+var origFig = figImg ? esc(safeUrl(figImg)) : "";
+var optFig = figImg ? esc(optImg(figImg, 120, 120)) : "";
+var medHtml = "<span class='dp-fig-medallion' aria-hidden='true'>" + esc(figInit) + (figImg ? "<img src='" + optFig + "' data-orig-src='" + origFig + "' alt='' width='46' height='46' loading='" + (gi < 12 ? "eager" : "lazy") + "' decoding='async' onerror=\"if(!this.dataset.fb&&this.dataset.origSrc&&this.src!==this.dataset.origSrc){this.dataset.fb='1';this.src=this.dataset.origSrc;}else{this.remove();}\"/>" : "") + "</span>";
 return "<article class='dp-hp-card' data-fig-idx='" + gi + "'><div class='dp-hp-card-head'><div class='dp-fig-person'>" + medHtml + "<div><h2 class='dp-hp-card-title'>" + esc(g.name) + "</h2>" + figEra + "</div></div><span class='dp-hp-badge'>" + toBn(g.posts.length) + "টি গল্প</span></div><ul class='dp-hp-links'>" +
 g.posts.map(function(p){ return "<li><a href='" + esc(safeUrl(p.url)) + "'>" + esc(p.title) + "</a></li>"; }).join("") + "</ul><div class='dp-fig-foot'><button type='button' class='dp-atlas-focus-btn' data-fig-graph='" + esc(g.name) + "'>সম্পর্ক মানচিত্র দেখুন</button></div><div class='dp-kg-slot d-none' data-kg-slot></div></article>";
 }).join("") : "<p class='dp-hub-empty'>কোনো ব্যক্তিত্ব পাওয়া যায়নি।</p>";
@@ -2097,6 +2107,13 @@ if (!document.body.classList.contains("is-home")) return;
 var posts = (index && Array.isArray(index.posts) && index.posts.length) ? index.posts : (Array.isArray(fallbackPosts) ? fallbackPosts : []);
 var cntEl = document.getElementById("dp-masthead-count");
 if (cntEl && posts.length >= 20) cntEl.textContent = toBn(posts.length) + "+ প্রামাণ্য নথি";
+var pStatEl = document.getElementById("dp-poster-stats");
+if (pStatEl && posts.length >= 20) {
+var uPpl = {};
+posts.forEach(function(po){ (po.people || []).forEach(function(nm){ if (nm) uPpl[nm] = 1; }); });
+var pplN = Object.keys(uPpl).length;
+pStatEl.textContent = toBn(posts.length) + "+ প্রামাণ্য নথি" + (pplN ? " · " + toBn(pplN) + " ব্যক্তিত্ব" : "") + " · ৯ বিভাগ";
+}
 var byNorm = {};
 posts.forEach(function(p){ if (p && p.url) byNorm[normUrl(p.url)] = p; });
 var charMap = {};
@@ -2115,12 +2132,11 @@ var lYr = leadCard.querySelector("[data-cover-year]");
 if (lYr && lPost.eventStart != null) lYr.textContent = fmtBnYear(lPost.eventStart);
 var dlgEl = document.getElementById("dp-cover-dialogue");
 if (dlgEl && Array.isArray(lPost.addaTeaser) && lPost.addaTeaser.length) {
-dlgEl.innerHTML = "<span class='dp-cover-dlg-kicker'>এই গল্পে আড্ডার ঝলক</span>" +
+dlgEl.innerHTML = "<span class='dp-cover-dlg-kicker'>আড্ডার টেবিলে এই গল্পের ঝলক</span>" +
 lPost.addaTeaser.slice(0, 2).map(function(turn){
 var ch = charMap[turn.s] || DP_ADDA_CHARS[0];
-return "<div class='dp-cover-dlg-line'><img src='" + esc(ch.img) + "' alt='' width='24' height='24' loading='lazy' decoding='async'/><div><strong>" + esc(turn.s) + ":</strong> “" + esc(turn.t) + "”</div></div>";
+return "<div class='dp-cover-dlg-line'><img src='" + esc(ch.img) + "' alt='' width='23' height='23' loading='lazy' decoding='async'/><div><strong>" + esc(turn.s) + ":</strong> “" + esc(turn.t) + "”</div></div>";
 }).join("");
-dlgEl.hidden = false;
 }
 }
 }
@@ -2135,8 +2151,10 @@ var claimsPool = [];
 posts.forEach(function(p){
 if (!p || !Array.isArray(p.claims) || !p.claims.length) return;
 p.claims.forEach(function(cl){
-if (cl && cl.claim && cl.verdict) {
-claimsPool.push({ claim: decodeCfgEnt(cl.claim), verdict: decodeCfgEnt(cl.verdict), title: p.title, url: p.url });
+if (!cl || !cl.claim || !cl.verdict) return;
+var dc = decodeCfgEnt(cl.claim).trim(), dv = decodeCfgEnt(cl.verdict).trim();
+if (dc.length >= 28 && dv.length >= 28) {
+claimsPool.push({ claim: dc, verdict: dv, title: p.title, url: p.url });
 }
 });
 });
@@ -2987,7 +3005,7 @@ sec.className = "dp-adda-stories-sec"; sec.id = "dp-adda-stories-sec"; sec.setAt
 var activeCh = DP_ADDA_CHARS[0].name;
 sec.innerHTML = "<h2>কোন বন্ধুর আড্ডায় কোন গল্প?</h2><p class='dp-hp-meta'>যেকোনো বন্ধুর নামে ক্লিক করে দেখুন কোন গল্পগুলোতে তাঁর সংলাপ সবচেয়ে বেশি ছিল:</p><div class='dp-hp-chips' role='group' aria-label='আড্ডার বন্ধু বাছাই'>" +
 DP_ADDA_CHARS.map(function(c, i){
-return "<button type='button' class='dp-mood-btn' data-adda-feed='" + esc(c.name) + "' aria-pressed='" + (i === 0 ? "true" : "false") + "'><img src='" + esc(c.img) + "' alt='' width='26' height='26' loading='lazy'/><span>" + esc(c.name) + "</span></button>";
+return "<button type='button' class='dp-mood-btn' data-adda-feed='" + esc(c.name) + "' aria-pressed='" + (i === 0 ? "true" : "false") + "'><img src='" + esc(c.img) + "' alt='' width='26' height='26' loading='eager' decoding='async'/><span>" + esc(c.name) + "</span></button>";
 }).join("") + "</div><div class='dp-adda-stories-list' data-adda-feed-out></div>";
 pb.appendChild(sec);
 var out = sec.querySelector("[data-adda-feed-out]");
@@ -5468,11 +5486,12 @@ var box = el.closest("[data-cover-url], [data-post-url], [data-slide-url], .item
 var lnk = box && (box.querySelector("[data-post-url]") || box.querySelector("a[rel='bookmark'], h2 a, h3 a"));
 var rawU = box && (box.getAttribute("data-cover-url") || box.getAttribute("data-post-url") || box.getAttribute("data-slide-url") || (lnk && (lnk.getAttribute("data-post-url") || lnk.getAttribute("href"))));
 var nu = rawU ? normUrl(rawU) : "";
+var maxL = el.classList.contains("dp-cover-excerpt") ? 155 : 175;
 if (nu && byNorm[nu] && byNorm[nu].length >= 30) {
-el.textContent = byNorm[nu];
+el.textContent = trimText(byNorm[nu], maxL);
 return;
 }
-var t = cleanSnippet(prev);
+var t = cleanSnippet(prev, maxL);
 if (t !== prev) el.textContent = t;
 if ((!t || t.length < 25 || hadDialogue) && !Array.isArray(postList)) needBackfill = true;
 });
