@@ -890,7 +890,8 @@ var cSiteEl = document.querySelector("meta[property='og:site_name']"); var cSite
 var cIso = (pubTimeEl && pubTimeEl.getAttribute("datetime")) || "";
 var cYear = cIso.slice(0, 4) || String(new Date().getFullYear());
 var cDateFull = U.fmtDate(cIso) || U.toBn(cYear);
-var cUrl = location.href.split("#")[0];
+var canonLink = document.querySelector("link[rel='canonical']");
+var cUrl = (canonLink && canonLink.getAttribute("href")) ? canonLink.getAttribute("href").split("#")[0].split("?")[0] : (location.origin + location.pathname);
 var citeFormats = {
 bn: cAuth + " (" + U.toBn(cYear) + ")। \"" + cTitle + "\"। " + cSite + "। " + cUrl,
 apa: cAuth + ". (" + cYear + "). " + cTitle + ". " + cSite + ". " + cUrl,
@@ -1037,12 +1038,69 @@ else qPrompt = "এই গল্পের কোন অজানা তথ্য
 }
 var hostChar = (Array.isArray(DP.addaChars) && DP.addaChars[0]) || { name: "নিরব", img: "" };
 var dpBox = document.createElement("aside");
-dpBox.className = "dp-debate-prompt"; dpBox.id = "dp-debate-prompt"; dpBox.setAttribute("aria-label", "আড্ডার শেষ প্রশ্ন");
+dpBox.className = "dp-debate-prompt"; dpBox.id = "dp-debate-prompt"; dpBox.setAttribute("aria-label", "আড্ডার শেষ প্রশ্ন ও পাঠক জরিপ");
 dpBox.innerHTML = (hostChar.img ? "<img class='dp-debate-av' src='" + U.esc(hostChar.img) + "' alt='" + U.esc(hostChar.name) + "' width='42' height='42' loading='lazy'/>" : "") +
-"<div class='dp-debate-body'><span class='dp-debate-kicker'>আড্ডার শেষ প্রশ্ন · " + U.esc(hostChar.name) + "</span><p class='dp-debate-q'>" + U.esc(qPrompt) + "</p><button type='button' class='dp-debate-cta' id='dp-debate-reply-btn'>মতামত জানান &#8594;</button></div>";
+"<div class='dp-debate-body'><span class='dp-debate-kicker'>আড্ডার শেষ প্রশ্ন ও আপনার রায় · " + U.esc(hostChar.name) + "</span><p class='dp-debate-q'>" + U.esc(qPrompt) + "</p>" +
+"<div class='dp-poll-wrap' id='dp-reader-poll' role='group' aria-label='পাঠকের তাৎক্ষণিক মতামত'>" +
+"<button type='button' class='dp-poll-opt' data-poll-opt='a' aria-pressed='false'><span class='dp-poll-fill' style='width:0%'></span><span class='dp-poll-lbl'>প্রমাণের যুক্তিটা পরিষ্কার</span><span class='dp-poll-pct' data-poll-pct='a'></span></button>" +
+"<button type='button' class='dp-poll-opt' data-poll-opt='b' aria-pressed='false'><span class='dp-poll-fill' style='width:0%'></span><span class='dp-poll-lbl'>আরও দলিল ও সংশয় রয়ে গেল</span><span class='dp-poll-pct' data-poll-pct='b'></span></button>" +
+"<button type='button' class='dp-poll-opt' data-poll-opt='c' aria-pressed='false'><span class='dp-poll-fill' style='width:0%'></span><span class='dp-poll-lbl'>আজ সম্পূর্ণ নতুন কিছু জানলাম</span><span class='dp-poll-pct' data-poll-pct='c'></span></button>" +
+"<span class='dp-poll-meta' id='dp-poll-meta'>১ ক্লিকে আপনার মত জানান</span>" +
+"</div>" +
+"<button type='button' class='dp-debate-cta' id='dp-debate-reply-btn'>বিস্তারিত মন্তব্য লিখুন &#8594;</button></div>";
 bar.parentNode.insertBefore(dpBox, bar);
 var drBtn = document.getElementById("dp-debate-reply-btn");
 if (drBtn) drBtn.addEventListener("click", function(){ openDrawer({ opener: drBtn, loadForm: true, scrollForm: true }); });
+var pollWrap = document.getElementById("dp-reader-poll"), pollMeta = document.getElementById("dp-poll-meta");
+if (pollWrap) {
+var pCfg = U.getCfg();
+var pollApi = pCfg.poll_endpoint || (pCfg.reactions_endpoint ? pCfg.reactions_endpoint.replace(/\/api\/react\b/, "/api/poll") : "https://pratnalap-api.nsdnirob-93.workers.dev/api/poll");
+var reactBar = document.getElementById("dp-reactions-bar");
+var postKey = (reactBar && reactBar.getAttribute("data-post-id")) || location.pathname.replace(/[^a-zA-Z0-9-]/g, "").slice(-48) || "post";
+var lsPollKey = "dpPollVote_v1_" + postKey;
+var myVote = ""; try { myVote = localStorage.getItem(lsPollKey) || ""; } catch(e){}
+var pollData = { a: 0, b: 0, c: 0, total: 0 };
+var paintPoll = function(d, reveal){
+pollData = d || pollData;
+var tot = Math.max(0, Number(pollData.total) || ((pollData.a || 0) + (pollData.b || 0) + (pollData.c || 0)));
+["a", "b", "c"].forEach(function(k){
+var btn = pollWrap.querySelector("[data-poll-opt='" + k + "']");
+if (!btn) return;
+var picked = myVote === k;
+btn.classList.toggle("is-picked", picked);
+btn.setAttribute("aria-pressed", picked ? "true" : "false");
+var pct = (reveal && tot > 0) ? Math.round(((Number(pollData[k]) || 0) / tot) * 100) : 0;
+var fill = btn.querySelector(".dp-poll-fill"), pTxt = btn.querySelector("[data-poll-pct]");
+if (fill) fill.style.width = pct + "%";
+if (pTxt) pTxt.textContent = (reveal && tot > 0) ? (U.toBn(pct) + "%") : "";
+});
+if (pollMeta) pollMeta.textContent = (reveal && tot > 0) ? ("মোট " + U.toBn(tot) + " জন পাঠক মতামত দিয়েছেন") : "১ ক্লিকে আপনার মত জানান";
+};
+if (typeof fetch === "function" && /^https?:\/\//i.test(pollApi)) {
+fetch(pollApi + "?postId=" + encodeURIComponent(postKey)).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+if (d) paintPoll(d, !!myVote || (d.total > 0));
+}).catch(function(){});
+}
+pollWrap.addEventListener("click", function(ev){
+var optBtn = ev.target.closest("[data-poll-opt]"); if (!optBtn) return;
+var ch = optBtn.getAttribute("data-poll-opt");
+if (!ch || ch === myVote) return;
+var prevVote = myVote;
+myVote = ch;
+try { localStorage.setItem(lsPollKey, ch); } catch(e){}
+if (prevVote && pollData[prevVote] > 0) pollData[prevVote]--;
+pollData[ch] = (Number(pollData[ch]) || 0) + 1;
+pollData.total = (Number(pollData.a) || 0) + (Number(pollData.b) || 0) + (Number(pollData.c) || 0);
+paintPoll(pollData, true);
+U.toast("আপনার মতামত আড্ডায় যুক্ত হয়েছে");
+if (typeof fetch === "function" && /^https?:\/\//i.test(pollApi)) {
+fetch(pollApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ postId: postKey, choice: ch, prev: prevVote }) })
+.then(function(r){ return r.ok ? r.json() : null; })
+.then(function(d){ if (d && d.ok) paintPoll(d, true); })
+.catch(function(){});
+}
+});
+}
 }
 if (backdrop && backdrop.parentNode !== document.body) document.body.appendChild(backdrop);
 if (drawer && drawer.parentNode !== document.body) document.body.appendChild(drawer);
@@ -2142,7 +2200,7 @@ if (isSingle) {
 var h1 = document.getElementById("dp-post-h1"), fImg = postBody && postBody.querySelector("img"), og = document.querySelector("meta[property='og:image']"), fc = document.querySelector(".dp-post-meta-strip .dp-pm-cat");
 meta = { url: location.href.split("#")[0], title: (h1 && h1.textContent.trim()) || document.title, img: (fImg && (fImg.currentSrc || fImg.src)) || (og && og.content) || "", cat: (fc && fc.textContent.trim()) || "গল্প", totalMins: totalMins };
 var prev = DP.store.getHistory().filter(function(h){ return h.norm === U.normUrl(meta.url); })[0];
-if (prev && prev.pct >= 10 && !prev.completed && prev.scrollY > 200) {
+if (prev && prev.pct >= 10 && prev.pct < 88 && !prev.completed && prev.scrollY > 200) {
 if (location.hash === "#dp-resume") setTimeout(function(){ window.scrollTo({ top: prev.scrollY, behavior: "smooth" }); }, 250);
 else {
 var rt = document.createElement("div"); rt.className = "dp-resume-toast"; rt.setAttribute("role", "status");

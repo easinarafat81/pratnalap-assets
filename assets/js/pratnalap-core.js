@@ -403,9 +403,19 @@ m[k] = { title: data[k].title, description: data[k].seoDesc, meta: "", image: da
 window._dpLabelSeo = m;
 return m;
 }
-DP.u = { esc: esc, nfc: nfc, safeUrl: safeUrl, toBn: toBn, normUrl: normUrl, baseOrigin: baseOrigin, fmtDate: fmtDate, getCfg: getCfg, isOff: isOff, isPostUpdated: isPostUpdated, relTimeBn: relTimeBn, toast: toast, copyText: copyText, optImg: optImg, trapFocus: trapFocus, lockScroll: lockScroll, postImage: postImage, postLabel: postLabel, postTitle: postTitle, imgTag: imgTag, getLabelDescs: getLabelDescs, getLabelSeo: getLabelSeo };
+function trimText(s, max){
+var t = String(s || "").replace(/\s+/g, " ").trim();
+if (!max || t.length <= max) return t;
+var cut = t.slice(0, max);
+var pIdx = Math.max(cut.lastIndexOf("।"), cut.lastIndexOf("?"), cut.lastIndexOf("!"));
+if (pIdx > max * 0.45) return cut.slice(0, pIdx + 1).trim();
+var spIdx = cut.lastIndexOf(" ");
+var res = (spIdx > max * 0.45 ? cut.slice(0, spIdx) : cut).replace(/[,;:\-–—\s]+$/, "").trim();
+return res ? (res + "…") : cut;
+}
+DP.u = { esc: esc, nfc: nfc, safeUrl: safeUrl, toBn: toBn, normUrl: normUrl, baseOrigin: baseOrigin, fmtDate: fmtDate, getCfg: getCfg, isOff: isOff, isPostUpdated: isPostUpdated, relTimeBn: relTimeBn, toast: toast, copyText: copyText, optImg: optImg, trapFocus: trapFocus, lockScroll: lockScroll, postImage: postImage, postLabel: postLabel, postTitle: postTitle, imgTag: imgTag, getLabelDescs: getLabelDescs, getLabelSeo: getLabelSeo, trimText: trimText };
 var feedCache = {};
-function cleanSnippet(raw){
+function cleanSnippet(raw, maxLen){
 var htmlStr = String(raw || "");
 if (!htmlStr) return "";
 var cleaned = htmlStr
@@ -432,7 +442,7 @@ cleaned = decodeCfgEnt(cleaned)
 .replace(/^\s*(?:নিরব|শাহিন|মোহন|ইলিয়াস|ইলিয়াস|জহির|হাসান|জিসান)\s*[:：]\s*/g, "")
 .replace(/\s+(?:নিরব|শাহিন|মোহন|ইলিয়াস|ইলিয়াস|জহির|হাসান|জিসান)\s*[:：]\s*/g, " ")
 .replace(/\s+/g, " ").trim();
-return cleaned.slice(0, 175);
+return trimText(cleaned, maxLen || 175);
 }
 function getLabelIcons(){ if (window._dpLabelIcons) return window._dpLabelIcons; var out = {}, data = getCategoryData(); Object.keys(data).forEach(function(k){ var icon = data[k].icon; if (icon && icon.charAt(0) !== "#") icon = "#" + icon; if (/^#i-[a-z0-9-]+$/i.test(icon)) out[k] = icon; }); window._dpLabelIcons = out; return out; } function autoCatIcon(name){ var n = String(name || ""); if (/বাংলাদেশ/.test(n)) return "#i-cat-bd"; if (/নারী|মহিলা/.test(n)) return "#i-cat-women"; if (/মহাকাশ|স্পেস|চাঁদ|গ্রহ/.test(n)) return "#i-cat-space"; if (/যুদ্ধ|সেনা/.test(n)) return "#i-cat-war"; if (/রহস্য|অমীমাংসিত/.test(n)) return "#i-cat-mystery"; if (/বিজ্ঞান|প্রযুক্তি/.test(n)) return "#i-cat-science"; if (/মানুষ|বিখ্যাত|জীবনী/.test(n)) return "#i-cat-person"; if (/দেশ|বিশ্ব|ভ্রমণ|গল্প/.test(n)) return "#i-cat-world"; if (/ইতিহাস|অধ্যায়|প্রত্ন|সভ্যতা/.test(n)) return "#i-scroll"; return "#i-book"; } function autoCatDesc(name){ return name ? "‘" + name + "’ বিভাগের সব গল্প এক জায়গায়।" : ""; } function getCategoryMeta(name){
 var key = nfc(String(name || "")).trim();
@@ -1076,7 +1086,12 @@ if (sortBy === "count") list.sort(function(a, b){ return b.posts.length - a.post
 else list.sort(function(a, b){ return a.name.localeCompare(b.name, "bn"); });
 statEl.textContent = "মোট " + toBn(list.length) + " জন ব্যক্তিত্ব";
 outEl.innerHTML = list.length ? list.map(function(g, gi){
-return "<article class='dp-hp-card' data-fig-idx='" + gi + "'><div class='dp-hp-card-head'><h2 class='dp-hp-card-title'>" + esc(g.name) + "</h2><span class='dp-hp-badge'>" + toBn(g.posts.length) + "টি গল্প</span></div><ul class='dp-hp-links'>" +
+var firstPost = g.posts[0] || {};
+var figImg = postImage(firstPost);
+var figInit = (g.name || "?").trim().charAt(0);
+var figEra = firstPost.era ? "<span class='dp-fig-era'>" + esc(firstPost.era) + "</span>" : "";
+var medHtml = "<span class='dp-fig-medallion' aria-hidden='true'>" + esc(figInit) + (figImg ? "<img src='" + esc(optImg(figImg, 120, 120)) + "' alt='' width='44' height='44' loading='lazy' decoding='async' onerror='this.remove()'/>" : "") + "</span>";
+return "<article class='dp-hp-card' data-fig-idx='" + gi + "'><div class='dp-hp-card-head'><div class='dp-fig-person'>" + medHtml + "<div><h2 class='dp-hp-card-title'>" + esc(g.name) + "</h2>" + figEra + "</div></div><span class='dp-hp-badge'>" + toBn(g.posts.length) + "টি গল্প</span></div><ul class='dp-hp-links'>" +
 g.posts.map(function(p){ return "<li><a href='" + esc(safeUrl(p.url)) + "'>" + esc(p.title) + "</a></li>"; }).join("") + "</ul><div class='dp-fig-foot'><button type='button' class='dp-atlas-focus-btn' data-fig-graph='" + esc(g.name) + "'>সম্পর্ক মানচিত্র দেখুন</button></div><div class='dp-kg-slot d-none' data-kg-slot></div></article>";
 }).join("") : "<p class='dp-hub-empty'>কোনো ব্যক্তিত্ব পাওয়া যায়নি।</p>";
 outEl._groups = list;
@@ -1797,7 +1812,7 @@ var m = document.createElement("div");
 m.id = "dp-qcard-modal"; m.className = "dp-qcard-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "উক্তি কার্ড স্টুডিও");
 m.innerHTML = "<div class='dp-qcard-backdrop' data-qc-close></div><div class='dp-qcard-dialog'><div class='dp-qcard-head'><h3>প্রত্নালাপ পোস্টার ও কোট স্টুডিও</h3><button type='button' class='dp-lib-close' data-qc-close aria-label='বন্ধ করুন'>✕</button></div>" +
 "<div class='dp-qcard-controls'><div class='dp-hp-chips' role='group' aria-label='থিম'><button type='button' class='dp-hp-chip' data-qc-theme='paper' aria-pressed='true'>আর্কাইভাল পেপার</button><button type='button' class='dp-hp-chip' data-qc-theme='obsidian' aria-pressed='false'>অবসিডিয়ান নাইট</button><button type='button' class='dp-hp-chip' data-qc-theme='terracotta' aria-pressed='false'>টেরাকোটা স্পেশাল</button></div>" +
-"<div class='dp-hp-chips' role='group' aria-label='আকার'><button type='button' class='dp-hp-chip' data-qc-fmt='portrait' aria-pressed='true'>৪:৫ (১০৮০×১৩৫০)</button><button type='button' class='dp-hp-chip' data-qc-fmt='wide' aria-pressed='false'>১৬:৯ (১২০০×৬৩০)</button></div></div>" +
+"<div class='dp-hp-chips' role='group' aria-label='আকার'><button type='button' class='dp-hp-chip' data-qc-fmt='portrait' aria-pressed='true'>৪:৫ (১০৮০×১৩৫০)</button><button type='button' class='dp-hp-chip' data-qc-fmt='story' aria-pressed='false'>৯:১৬ স্টোরি (১০৮০×১৯২০)</button><button type='button' class='dp-hp-chip' data-qc-fmt='wide' aria-pressed='false'>১৬:৯ (১২০০×৬৩০)</button></div></div>" +
 "<div class='dp-qcard-preview'><canvas id='dp-qcard-canvas'></canvas></div>" +
 "<div class='dp-qcard-foot'><button type='button' class='dp-hub-btn dp-hub-btn-primary' data-qc-dl>PNG ডাউনলোড করুন</button><button type='button' class='dp-hp-chip' data-qc-share>শেয়ার করুন</button></div></div>";
 document.body.appendChild(m);
@@ -1809,21 +1824,23 @@ terracotta: { bg1: "#3A1910", bg2: "#5A2718", accent: "#F5D0A9", badge: "#F29572
 };
 var canvas = m.querySelector("#dp-qcard-canvas");
 function drawCard(){
-var W = st.fmt === "portrait" ? 1080 : 1200, H = st.fmt === "portrait" ? 1350 : 630;
+var isStory = st.fmt === "story", isPort = st.fmt === "portrait";
+var W = isPort || isStory ? 1080 : 1200, H = isStory ? 1920 : (isPort ? 1350 : 630);
 canvas.width = W; canvas.height = H;
 var ctx = canvas.getContext("2d"), th = themes[st.theme] || themes.paper;
 var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
 ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+var frameY = isStory ? 110 : 42, frameH = isStory ? (H - 220) : (H - 84);
 ctx.strokeStyle = th.rule; ctx.lineWidth = 2;
-ctx.strokeRect(42, 42, W - 84, H - 84);
-ctx.strokeRect(54, 54, W - 108, H - 108);
-ctx.fillStyle = th.accent; ctx.fillRect(42, 42, W - 84, 9);
+ctx.strokeRect(42, frameY, W - 84, frameH);
+ctx.strokeRect(54, frameY + 12, W - 108, frameH - 24);
+ctx.fillStyle = th.accent; ctx.fillRect(42, frameY, W - 84, 9);
 var padX = 104, maxW = W - padX * 2;
-ctx.fillStyle = th.accent; ctx.font = "700 22px Bornomala, sans-serif";
-ctx.fillText("✦ প্রত্নালাপ আর্কাইভাল উদ্ধৃতি", padX, st.fmt === "portrait" ? 124 : 108);
-ctx.fillStyle = th.accent; ctx.font = "700 " + (st.fmt === "portrait" ? 108 : 78) + "px Georgia, serif";
-ctx.fillText("“", padX - 8, st.fmt === "portrait" ? 230 : 168);
-var fs = st.fmt === "portrait" ? (text.length > 220 ? 38 : 46) : (text.length > 180 ? 30 : 36);
+ctx.fillStyle = th.accent; ctx.font = "700 " + (isStory ? 26 : 22) + "px Bornomala, sans-serif";
+ctx.fillText("✦ প্রত্নালাপ আর্কাইভাল উদ্ধৃতি", padX, isStory ? 220 : (isPort ? 124 : 108));
+ctx.fillStyle = th.accent; ctx.font = "700 " + (isStory ? 128 : (isPort ? 108 : 78)) + "px Georgia, serif";
+ctx.fillText("“", padX - 8, isStory ? 390 : (isPort ? 230 : 168));
+var fs = isStory ? (text.length > 220 ? 44 : 52) : (isPort ? (text.length > 220 ? 38 : 46) : (text.length > 180 ? 30 : 36));
 var lh = Math.round(fs * 1.56);
 ctx.fillStyle = th.ink; ctx.font = "700 " + fs + "px Bornomala, 'Noto Sans Bengali', sans-serif";
 var words = text.split(/\s+/), lines = [], cur = "";
@@ -1832,21 +1849,22 @@ var test = cur ? (cur + " " + words[i]) : words[i];
 if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; } else cur = test;
 }
 if (cur) lines.push(cur);
-var maxLines = st.fmt === "portrait" ? 12 : 5;
+var maxLines = isStory ? 14 : (isPort ? 12 : 5);
 if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].slice(0, -3) + "…"; }
-var y = st.fmt === "portrait" ? 305 : 212;
+var y = isStory ? 490 : (isPort ? 305 : 212);
 lines.forEach(function(ln){ ctx.fillText(ln, padX, y); y += lh; });
+var footLineY = isStory ? (H - 255) : (H - 144);
 if (citeText) {
-ctx.fillStyle = th.accent; ctx.font = "700 " + (st.fmt === "portrait" ? 30 : 25) + "px Bornomala, sans-serif";
-ctx.fillText("— " + citeText.slice(0, 72), padX, Math.min(H - 185, y + 34));
+ctx.fillStyle = th.accent; ctx.font = "700 " + (isStory ? 34 : (isPort ? 30 : 25)) + "px Bornomala, sans-serif";
+ctx.fillText("— " + citeText.slice(0, 72), padX, Math.min(footLineY - 46, y + 40));
 }
 ctx.strokeStyle = th.rule; ctx.lineWidth = 2;
-ctx.beginPath(); ctx.moveTo(padX, H - 144); ctx.lineTo(W - padX, H - 144); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(padX, footLineY); ctx.lineTo(W - padX, footLineY); ctx.stroke();
 ctx.fillStyle = th.ink; ctx.font = "800 32px Bornomala, sans-serif";
-ctx.fillText("প্রত্নালাপ", padX, H - 92);
+ctx.fillText("প্রত্নালাপ", padX, footLineY + 52);
 ctx.fillStyle = th.muted; ctx.font = "500 22px Bornomala, sans-serif";
 var footSub = postTitle ? postTitle.slice(0, 56) : "যা লেখা হয়নি, সেই গল্পের আড্ডা · pratnalap.blogspot.com";
-ctx.fillText(footSub, padX + 165, H - 94);
+ctx.fillText(footSub, padX + 165, footLineY + 50);
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCard);
 drawCard();
@@ -2074,21 +2092,120 @@ mount.innerHTML = collageHtml + "<div class='dp-issue-card-inner'><div>" + (!col
 "<div class='dp-issue-foot'><span class='dp-hp-meta'>" + toBn((iss.items || []).length) + "টি বাছাইকৃত গল্প</span><a class='dp-otd-cta' href='/p/paths.html'>সব সংখ্যা দেখুন &#8594;</a></div></div>";
 mount.hidden = false;
 }
+function hydrateCover20(index, fallbackPosts){
+if (!document.body.classList.contains("is-home")) return;
+var posts = (index && Array.isArray(index.posts) && index.posts.length) ? index.posts : (Array.isArray(fallbackPosts) ? fallbackPosts : []);
+var cntEl = document.getElementById("dp-masthead-count");
+if (cntEl && posts.length >= 20) cntEl.textContent = toBn(posts.length) + "+ প্রামাণ্য নথি";
+var byNorm = {};
+posts.forEach(function(p){ if (p && p.url) byNorm[normUrl(p.url)] = p; });
+var charMap = {};
+DP_ADDA_CHARS.forEach(function(c){ charMap[c.name] = c; });
+var leadCard = document.getElementById("dp-cover-lead-card");
+if (leadCard) {
+var lPost = byNorm[normUrl(leadCard.getAttribute("data-cover-url") || "")];
+if (lPost) {
+var stEl = document.getElementById("dp-cover-lead-stats");
+if (stEl) {
+var mins = Math.max(2, Math.ceil((lPost.wordCount || 1500) / 180));
+var sCnt = (lPost.sources || []).length;
+stEl.textContent = "প্রায় " + toBn(mins) + " মিনিট" + (sCnt ? " · " + toBn(sCnt) + "টি সূত্র" : "");
+}
+var lYr = leadCard.querySelector("[data-cover-year]");
+if (lYr && lPost.eventStart != null) lYr.textContent = fmtBnYear(lPost.eventStart);
+var dlgEl = document.getElementById("dp-cover-dialogue");
+if (dlgEl && Array.isArray(lPost.addaTeaser) && lPost.addaTeaser.length) {
+dlgEl.innerHTML = "<span class='dp-cover-dlg-kicker'>এই গল্পে আড্ডার ঝলক</span>" +
+lPost.addaTeaser.slice(0, 2).map(function(turn){
+var ch = charMap[turn.s] || DP_ADDA_CHARS[0];
+return "<div class='dp-cover-dlg-line'><img src='" + esc(ch.img) + "' alt='' width='24' height='24' loading='lazy' decoding='async'/><div><strong>" + esc(turn.s) + ":</strong> “" + esc(turn.t) + "”</div></div>";
+}).join("");
+dlgEl.hidden = false;
+}
+}
+}
+document.querySelectorAll(".dp-cover-side[data-cover-url]").forEach(function(sc){
+var sp = byNorm[normUrl(sc.getAttribute("data-cover-url") || "")];
+var yEl = sc.querySelector("[data-cover-year]");
+if (sp && yEl && sp.eventStart != null) yEl.textContent = fmtBnYear(sp.eventStart);
+});
+var dd = document.getElementById("dp-daily-debate");
+if (dd) {
+var claimsPool = [];
+posts.forEach(function(p){
+if (!p || !Array.isArray(p.claims) || !p.claims.length) return;
+p.claims.forEach(function(cl){
+if (cl && cl.claim && cl.verdict) {
+claimsPool.push({ claim: decodeCfgEnt(cl.claim), verdict: decodeCfgEnt(cl.verdict), title: p.title, url: p.url });
+}
+});
+});
+if (claimsPool.length) {
+dd._claimsPool = claimsPool;
+if (typeof dd._ddIdx !== "number") {
+var dayNum = Math.floor(Date.now() / 86400000);
+dd._ddIdx = dayNum % claimsPool.length;
+}
+var renderDd = function(){
+var cur = dd._claimsPool[dd._ddIdx % dd._claimsPool.length];
+if (!cur) return;
+var cEl = dd.querySelector("[data-dd-claim]"), vEl = dd.querySelector("[data-dd-verdict]"), lEl = dd.querySelector("[data-dd-link]"), fEl = dd.querySelector("[data-dd-flip]");
+if (cEl) cEl.textContent = "“" + trimText(cur.claim, 125) + "”";
+if (vEl) { vEl.innerHTML = "<strong>✓ প্রামাণ্য বাস্তবতা:</strong>" + esc(trimText(cur.verdict, 195)); vEl.hidden = true; }
+if (lEl) { lEl.setAttribute("href", safeUrl(cur.url)); lEl.setAttribute("aria-label", "মূল গল্প পড়ুন: " + cur.title); }
+if (fEl) { fEl.setAttribute("aria-expanded", "false"); fEl.textContent = "শাহিনের প্রমাণ দেখুন ↻"; }
+};
+dd._renderDd = renderDd;
+renderDd();
+}
+if (!dd._ddBound) {
+dd._ddBound = true;
+dd.addEventListener("click", function(ev){
+var fb = ev.target.closest("[data-dd-flip]");
+if (fb) {
+var vEl = dd.querySelector("[data-dd-verdict]");
+if (!vEl) return;
+var open = vEl.hidden;
+vEl.hidden = !open;
+fb.setAttribute("aria-expanded", open ? "true" : "false");
+fb.textContent = open ? "প্রমাণ লুকান" : "শাহিনের প্রমাণ দেখুন ↻";
+return;
+}
+if (ev.target.closest("[data-dd-next]") && dd._claimsPool && dd._claimsPool.length > 1) {
+dd._ddIdx = (dd._ddIdx + 1) % dd._claimsPool.length;
+if (dd._renderDd) dd._renderDd();
+}
+});
+}
+}
+}
 function initMoodStoryPicker(index, fallbackPosts){
 var bar = document.getElementById("dp-mood-picker"), shelf = document.getElementById("dp-mood-shelf");
-if (!bar || !shelf || bar._moodBound) return;
+if (!bar || !shelf) return;
 var pool = (index && Array.isArray(index.posts) && index.posts.length) ? index.posts : (Array.isArray(fallbackPosts) ? fallbackPosts : []);
 if (!pool.length) return;
+bar._pool = pool;
+if (bar._moodBound) return;
 bar._moodBound = true;
-var LABELS = { quick: "৫ মিনিটের চমক", deep: "গভীর দীর্ঘপাঠ (১৫+ মিনিট)", mystery: "অমীমাংসিত রহস্য", bangladesh: "অজানা বাংলাদেশ" };
+var HOSTS = {
+deep: { name: "নিরব", title: "নিরবের টেবিল · গভীর ইতিহাস ও দীর্ঘপাঠ", voice: "“চায়ের কাপটা নিয়ে বসো — ইতিহাসের গভীরে ঢোকার সেরা ৩টি দীর্ঘ প্রবন্ধ।”" },
+fact: { name: "শাহিন", title: "শাহিনের টেবিল · ফ্যাক্ট-চেক ও প্রামাণ্য বিতর্ক", voice: "“প্রচলিত গল্পে বিশ্বাস কোরো না — এই ৩টি নথির প্রমাণ নিজের চোখে দেখো।”" },
+quick: { name: "মোহন", title: "মোহনের টেবিল · ৫ মিনিটের চমকপ্রদ গল্প", voice: "“হাতে সময় কম? এক কাপ চায়ের ফাঁকেই শেষ হবে এমন ৩টি দারুণ গল্প।”" },
+bangladesh: { name: "জিসান", title: "জিসানের টেবিল · অজানা বাংলাদেশের অধ্যায়", voice: "“বাংলার মাটি, স্থাপত্য আর মানুষের চাপা পড়া ৩টি অচেনা ইতিহাস।”" },
+mystery: { name: "হাসান", title: "হাসানের টেবিল · অমীমাংসিত রহস্যের ফাইল", voice: "“যার পুরো উত্তর আজও মেলেনি — ভাবিয়ে তোলার মতো ৩টি রহস্যময় নথি।”" }
+};
+var charMap = {};
+DP_ADDA_CHARS.forEach(function(c){ charMap[c.name] = c; });
 bar.addEventListener("click", function(ev){
+var curPool = bar._pool || [];
+if (!curPool.length) return;
 var btn = ev.target.closest("[data-dp-mood]"); if (!btn) return;
 var mood = btn.getAttribute("data-dp-mood");
 if (mood === "random") {
 var readMap = {};
 store.getHistory().forEach(function(h){ if (h && h.norm) readMap[h.norm] = true; });
-var fresh = pool.filter(function(p){ return p && p.url && !readMap[normUrl(p.url)]; });
-var pickPool = fresh.length ? fresh : pool;
+var fresh = curPool.filter(function(p){ return p && p.url && !readMap[normUrl(p.url)]; });
+var pickPool = fresh.length ? fresh : curPool;
 var chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
 if (chosen && chosen.url) window.location.href = safeUrl(chosen.url);
 return;
@@ -2099,20 +2216,28 @@ if (wasOn) { shelf.hidden = true; return; }
 btn.setAttribute("aria-pressed", "true");
 var list = [];
 if (mood === "quick") {
-list = pool.slice().sort(function(a, b){ return (a.wordCount || 1500) - (b.wordCount || 1500); }).slice(0, 3);
+list = curPool.filter(function(p){ return (p.wordCount || 1500) >= 400; }).sort(function(a, b){ return (a.wordCount || 1500) - (b.wordCount || 1500); }).slice(0, 3);
 } else if (mood === "deep") {
-list = pool.slice().sort(function(a, b){ return (b.wordCount || 0) - (a.wordCount || 0); }).slice(0, 3);
+list = curPool.slice().sort(function(a, b){
+var sa = (a.wordCount || 0) + ((a.speakers && a.speakers["নিরব"]) ? 400 : 0);
+var sb = (b.wordCount || 0) + ((b.speakers && b.speakers["নিরব"]) ? 400 : 0);
+return sb - sa;
+}).slice(0, 3);
+} else if (mood === "fact") {
+list = curPool.filter(function(p){ return Array.isArray(p.claims) && p.claims.length > 0; }).sort(function(a, b){ return ((b.sources || []).length + (b.claims || []).length * 2) - ((a.sources || []).length + (a.claims || []).length * 2); }).slice(0, 3);
 } else if (mood === "mystery") {
-list = pool.filter(function(p){ return (p.labels || []).indexOf("রহস্য ও অমীমাংসিত ঘটনা") > -1; }).slice(0, 3);
+list = curPool.filter(function(p){ return (p.labels || []).indexOf("রহস্য ও অমীমাংসিত ঘটনা") > -1; }).slice(0, 3);
 } else if (mood === "bangladesh") {
-list = pool.filter(function(p){ return (p.labels || []).indexOf("অজানা বাংলাদেশ") > -1; }).slice(0, 3);
+list = curPool.filter(function(p){ return (p.labels || []).indexOf("অজানা বাংলাদেশ") > -1; }).slice(0, 3);
 }
-if (!list.length) list = pool.slice(0, 3);
-shelf.innerHTML = "<div class='dp-mood-shelf-head'><h3 class='dp-mood-shelf-title'>" + esc(LABELS[mood] || "নির্বাচিত গল্প") + "</h3><button type='button' class='dp-hp-chip' data-dp-mood-close>বন্ধ করুন ✕</button></div>" +
+if (!list.length) list = curPool.slice(0, 3);
+var host = HOSTS[mood] || HOSTS.deep;
+var ch = charMap[host.name] || DP_ADDA_CHARS[0];
+shelf.innerHTML = "<div class='dp-mood-shelf-head'><div class='dp-mood-shelf-host'><img src='" + esc(ch.img) + "' alt='' width='34' height='34' loading='lazy'/><div><h3 class='dp-mood-shelf-title'>" + esc(host.title) + "</h3><p class='dp-mood-shelf-voice'>" + esc(host.voice) + "</p></div></div><button type='button' class='dp-hp-chip' data-dp-mood-close>বন্ধ করুন ✕</button></div>" +
 "<div class='dp-mood-grid'>" + list.map(function(p){
 var mins = Math.max(2, Math.ceil((p.wordCount || 1400) / 180));
 var cat = (p.labels && p.labels[0]) || "প্রত্নালাপ";
-return "<a class='dp-mood-card' href='" + esc(safeUrl(p.url)) + "'><span class='dp-mood-card-meta'>" + esc(cat) + " · প্রায় " + toBn(mins) + " মিনিট</span><h4 class='dp-mood-card-title'>" + esc(p.title) + "</h4>" + (p.summary ? "<p class='dp-mood-card-sum'>" + esc(p.summary) + "</p>" : "") + "</a>";
+return "<a class='dp-mood-card' href='" + esc(safeUrl(p.url)) + "'><span class='dp-mood-card-meta'>" + esc(cat) + " · প্রায় " + toBn(mins) + " মিনিট</span><h4 class='dp-mood-card-title'>" + esc(p.title) + "</h4>" + (p.summary ? "<p class='dp-mood-card-sum'>" + esc(trimText(p.summary, 118)) + "</p>" : "") + "</a>";
 }).join("") + "</div>";
 shelf.hidden = false;
 });
@@ -2128,6 +2253,7 @@ if (!document.body.classList.contains("is-home")) return;
 var posts = (index && index.posts) || [];
 if (posts.length && DP.hydrateCatStripImages) DP.hydrateCatStripImages(posts, true);
 if (posts.length && DP.cleanExcerpts) DP.cleanExcerpts(document, posts);
+hydrateCover20(index, posts);
 renderIssueSpotlight(index);
 initMoodStoryPicker(index, posts);
 var minPosts = cfgInt(cfg, "hub_min_posts", 3, 1, 50);
@@ -2850,6 +2976,36 @@ DP.safe("homeOffline", function(){ initHomeOffline(cfg, index); });
 DP.safe("articleOffline", function(){ initArticleOffline(cfg, index); });
 DP.safe("searchOffline", function(){ initSearchOffline(cfg, index); });
 DP.safe("hubPages", function(){ initHubPages(cfg, index); });
+if (document.body.classList.contains("is-page") && window.location.pathname.indexOf("/p/addar-bondhura") > -1 && index && Array.isArray(index.posts)) {
+DP.safe("addaCharFeed", function(){
+var pb = document.getElementById("page-body");
+if (!pb || document.getElementById("dp-adda-stories-sec")) return;
+var withSpk = index.posts.filter(function(p){ return p && p.speakers && Object.keys(p.speakers).length > 0; });
+if (!withSpk.length) return;
+var sec = document.createElement("section");
+sec.className = "dp-adda-stories-sec"; sec.id = "dp-adda-stories-sec"; sec.setAttribute("aria-label", "আড্ডার বন্ধুদের গল্পসমূহ");
+var activeCh = DP_ADDA_CHARS[0].name;
+sec.innerHTML = "<h2>কোন বন্ধুর আড্ডায় কোন গল্প?</h2><p class='dp-hp-meta'>যেকোনো বন্ধুর নামে ক্লিক করে দেখুন কোন গল্পগুলোতে তাঁর সংলাপ সবচেয়ে বেশি ছিল:</p><div class='dp-hp-chips' role='group' aria-label='আড্ডার বন্ধু বাছাই'>" +
+DP_ADDA_CHARS.map(function(c, i){
+return "<button type='button' class='dp-mood-btn' data-adda-feed='" + esc(c.name) + "' aria-pressed='" + (i === 0 ? "true" : "false") + "'><img src='" + esc(c.img) + "' alt='' width='26' height='26' loading='lazy'/><span>" + esc(c.name) + "</span></button>";
+}).join("") + "</div><div class='dp-adda-stories-list' data-adda-feed-out></div>";
+pb.appendChild(sec);
+var out = sec.querySelector("[data-adda-feed-out]");
+function drawAddaFeed(nm){
+var hits = withSpk.filter(function(p){ return (p.speakers[nm] || 0) > 0; }).sort(function(a, b){ return (b.speakers[nm] || 0) - (a.speakers[nm] || 0); }).slice(0, 6);
+out.innerHTML = hits.length ? hits.map(function(p){
+return "<a class='dp-adda-story-card' href='" + esc(safeUrl(p.url)) + "'><span>" + esc(nm) + " · " + toBn(p.speakers[nm]) + "টি সংলাপ</span><strong>" + esc(p.title) + "</strong></a>";
+}).join("") : "<p class='dp-hp-meta'>এই বন্ধুর গল্প এখনো তালিকাভুক্ত হচ্ছে।</p>";
+}
+drawAddaFeed(activeCh);
+sec.addEventListener("click", function(ev){
+var b = ev.target.closest("[data-adda-feed]"); if (!b) return;
+activeCh = b.getAttribute("data-adda-feed") || activeCh;
+sec.querySelectorAll("[data-adda-feed]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+drawAddaFeed(activeCh);
+});
+});
+}
 if (typeof DP.renderOnThisDay === "function") DP.safe("onThisDay", function(){ DP.renderOnThisDay(cfg, index); });
 };
 if (hasCustomIndex) {
@@ -3116,20 +3272,22 @@ DP.safe("siteChrome", function(){ initSiteChrome(cfg); });
 }
 DP.renderOnThisDay = function(cfg, index){
 var mount = document.getElementById("dp-on-this-day-mount");
-if (!mount || isOff(cfg, "on_this_day_enable") || mount.getAttribute("data-otd-ready")) return;
+if (!mount || isOff(cfg, "on_this_day_enable")) return;
+var posts = (index && Array.isArray(index.posts) && index.posts.length) ? index.posts : [];
+var isFull = posts.length >= 40;
+if (mount.getAttribute("data-otd-ready") === "full" || (!isFull && mount.getAttribute("data-otd-ready"))) return;
 var now = new Date(), m = now.getMonth() + 1, d = now.getDate();
 var mmdd = (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
-var posts = (index && Array.isArray(index.posts) && index.posts.length) ? index.posts : [];
-var hit = null;
-var isExactDay = false;
+var hit = null, isExactDay = false;
 var curMonStr = (m < 10 ? "0" : "") + m + "-";
-var bestMonthHit = null, bestDiff = 999;
+var bestMonthHit = null, bestDiff = 999, monthPeers = [];
 for (var i = 0; i < posts.length; i++) {
 var p = posts[i];
 if (!p || !p.url || !p.title) continue;
-if (p.eventMonthDay === mmdd) { hit = p; isExactDay = true; break; }
-if (p.publishedIso && p.publishedIso.slice(5, 10) === mmdd && p.publishedIso.slice(0, 4) !== String(now.getFullYear())) { hit = p; isExactDay = true; break; }
+if (p.eventMonthDay === mmdd && !hit) { hit = p; isExactDay = true; continue; }
+if (!hit && p.publishedIso && p.publishedIso.slice(5, 10) === mmdd && p.publishedIso.slice(0, 4) !== String(now.getFullYear())) { hit = p; isExactDay = true; continue; }
 if (p.eventMonthDay && p.eventMonthDay.indexOf(curMonStr) === 0) {
+monthPeers.push(p);
 var pd = parseInt(p.eventMonthDay.slice(3, 5), 10) || 1;
 var diff = Math.abs(pd - d);
 if (diff < bestDiff) { bestDiff = diff; bestMonthHit = p; }
@@ -3137,12 +3295,20 @@ if (diff < bestDiff) { bestDiff = diff; bestMonthHit = p; }
 }
 if (!hit) hit = bestMonthHit;
 if (!hit) return;
-mount.setAttribute("data-otd-ready", "1");
+mount.setAttribute("data-otd-ready", isFull ? "full" : "partial");
 var bnDate = "";
 try { bnDate = new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long" }).format(now); } catch(e){ bnDate = toBn(d) + "/" + toBn(m); }
-var yrTxt = hit.eventStart ? (" · " + (hit.eventStart < 0 ? "খ্রিস্টপূর্ব " + toBn(-hit.eventStart) : toBn(hit.eventStart))) : "";
-var otdKicker = isExactDay ? ("ইতিহাসের এই দিনে · " + bnDate + yrTxt) : ("এই মাসের ইতিহাসে" + yrTxt);
-mount.innerHTML = "<div><p class='dp-otd-kicker'><svg aria-hidden='true' class='dp-icon'><use href='#i-calendar'/></svg><span>" + esc(otdKicker) + "</span></p><h2 class='dp-otd-title'><a href='" + esc(safeUrl(hit.url)) + "'>" + esc(hit.title) + "</a></h2>" + (hit.summary ? "<p class='dp-otd-meta'>" + esc(cleanSnippet(hit.summary).slice(0, 140)) + "</p>" : "") + "</div><div class='dp-otd-foot'><a class='dp-otd-more' href='/p/on-this-day_0633465850.html'>সব ঐতিহাসিক তারিখ</a><a class='dp-otd-cta' aria-label='গল্পটি পড়ুন: " + esc(hit.title) + "' href='" + esc(safeUrl(hit.url)) + "'>গল্পটি পড়ুন &#8594;</a></div>";
+var yrSeal = hit.eventStart != null ? (hit.eventStart < 0 ? "খ্রি.পূ. " + toBn(-hit.eventStart) : toBn(hit.eventStart)) : "আর্কাইভ";
+var agoTxt = (hit.eventStart != null && hit.eventStart > 0 && hit.eventStart < now.getFullYear()) ? (" · " + toBn(now.getFullYear() - hit.eventStart) + " বছর আগে") : "";
+var otdKicker = isExactDay ? ("ইতিহাসের এই দিনে" + agoTxt) : ("এই মাসের ইতিহাসে" + agoTxt);
+var coverImg = postImage(hit);
+var coverHtml = coverImg ? ("<div class='dp-otd-cover' aria-hidden='true'><img src='" + esc(optImg(coverImg, 640, 260)) + "' alt='' width='640' height='128' loading='lazy' decoding='async'/><span class='dp-issue-seal'>" + esc(yrSeal) + "</span><span class='dp-issue-seal-meta'>" + esc(bnDate) + "</span></div>") : "";
+var peers = monthPeers.filter(function(x){ return normUrl(x.url) !== normUrl(hit.url); }).slice(0, 2);
+var peersHtml = peers.length ? ("<ul class='dp-issue-list'>" + peers.map(function(pr){
+var pyr = pr.eventStart != null ? (" (" + toBn(Math.abs(pr.eventStart)) + ")") : "";
+return "<li><a href='" + esc(safeUrl(pr.url)) + "'><span>" + esc(pr.title) + esc(pyr) + "</span><span aria-hidden='true'>&#8594;</span></a></li>";
+}).join("") + "</ul>") : "";
+mount.innerHTML = coverHtml + "<div class='dp-otd-inner'><div><p class='dp-otd-kicker'><svg aria-hidden='true' class='dp-icon'><use href='#i-calendar'/></svg><span>" + esc(otdKicker) + "</span></p><h2 class='dp-otd-title'><a href='" + esc(safeUrl(hit.url)) + "'>" + esc(hit.title) + "</a></h2>" + (hit.summary ? "<p class='dp-otd-meta'>" + esc(trimText(cleanSnippet(hit.summary, 155), 145)) + "</p>" : "") + peersHtml + "</div><div class='dp-otd-foot'><a class='dp-otd-more' href='/p/on-this-day_0633465850.html'>সব ঐতিহাসিক তারিখ</a><a class='dp-otd-cta' aria-label='গল্পটি পড়ুন: " + esc(hit.title) + "' href='" + esc(safeUrl(hit.url)) + "'>গল্পটি পড়ুন &#8594;</a></div></div>";
 mount.hidden = false;
 };
 function initPwaBanner(){
@@ -3510,12 +3676,11 @@ function clHead(title, moreHref){
 if (!title) return "";
 return "<div class='dp-cl-head'><h2 class='dp-cl-title'><span class='dp-cl-title-bar'></span><span>" + esc(title) + "</span></h2>" + (moreHref ? "<a class='dp-cl-more' aria-label='সব দেখুন: " + esc(title) + "' href='" + esc(moreHref) + "'>সব দেখুন <svg aria-hidden='true' class='dp-icon'><use href='#i-arrow-r'/></svg></a>" : "") + "</div>";
 }
-function clMeta(item, showCat){
+function clMeta(item, showCat, compact){
 var base = baseOrigin(), cat = postLabel(item), parts = [];
-if (item.isUpdated) parts.push("<span class='dp-updated-pill'>হালনাগাদ</span>");
+if (item.isUpdated && !compact) parts.push("<span class='dp-updated-pill'>হালনাগাদ</span>");
 if (item.date) parts.push("<span>" + esc(item.date) + "</span>");
 if (showCat && cat) {
-if (parts.length) parts.push("<span class='dp-cl-meta-sep'>|</span>");
 parts.push("<a class='dp-cl-meta-cat' href='" + esc(base + "/search/label/" + encodeURIComponent(cat)) + "'>" + esc(cat) + "</a>");
 }
 return parts.length ? "<div class='dp-cl-meta'>" + parts.join("") + "</div>" : "";
@@ -3523,7 +3688,7 @@ return parts.length ? "<div class='dp-cl-meta'>" + parts.join("") + "</div>" : "
 function dp_layout_1(e){
 var posts = (e && Array.isArray(e.posts) ? e.posts : []).slice(0, 7); if (!posts.length) return "";
 var lead = posts[0], mid = posts[1], subs = posts.slice(2, 4), rail = posts.slice(4, 7), lu = esc(safeUrl(lead.url));
-return "<section class='dp-cl-section dp-cl1' aria-label='" + esc(e.title || "নির্বাচিত সংগ্রহ") + "'>" + clHead(e.title, e.moreHref) + "<div class='dp-cl1-grid'><div class='dp-cl1-main'><div class='dp-cl1-top'><article class='dp-cl1-lead'><div class='dp-cl1-lead-body'><h3 class='dp-cl-card-title'><a href='" + lu + "'>" + esc(postTitle(lead)) + "</a></h3>" + clMeta(lead, true) + "</div><a class='dp-cl-media dp-cl1-lead-media' href='" + lu + "' rel='bookmark'>" + imgTag(lead, "w800-h514-c", false) + "</a></article>" + (mid ? "<article class='dp-cl1-mid'><a class='dp-cl-media dp-cl1-mid-media' href='" + esc(safeUrl(mid.url)) + "' rel='bookmark'>" + imgTag(mid, "w420-h260-c", false) + "</a><div class='dp-cl1-mid-body'><h3 class='dp-cl-card-title'><a href='" + esc(safeUrl(mid.url)) + "'>" + esc(postTitle(mid)) + "</a></h3>" + clMeta(mid, true) + "</div></article>" : "") + "</div>" + (subs.length ? "<div class='dp-cl1-bottom'>" + subs.map(function(p){ var u = esc(safeUrl(p.url)); return "<article class='dp-cl1-sub'><a class='dp-cl-media dp-cl1-sub-media' href='" + u + "' rel='bookmark'>" + imgTag(p, "w320-h210-c", false) + "</a><div class='dp-cl1-sub-body'><h3 class='dp-cl-card-title'><a href='" + u + "'>" + esc(postTitle(p)) + "</a></h3>" + clMeta(p, false) + "</div></article>"; }).join("") + "</div>" : "") + "</div>" + (rail.length ? "<div class='dp-cl1-rail'>" + rail.map(function(p){ var u = esc(safeUrl(p.url)); return "<article class='dp-cl1-rail-card'><a class='dp-cl-media dp-cl1-rail-media' href='" + u + "' rel='bookmark'>" + imgTag(p, "w220-h146-c", false) + "</a><div class='dp-cl1-rail-body'><h3 class='dp-cl-card-title'><a href='" + u + "'>" + esc(postTitle(p)) + "</a></h3>" + clMeta(p, true) + "</div></article>"; }).join("") + "</div>" : "") + "</div></section>";
+return "<section class='dp-cl-section dp-cl1' aria-label='" + esc(e.title || "নির্বাচিত সংগ্রহ") + "'>" + clHead(e.title, e.moreHref) + "<div class='dp-cl1-grid'><div class='dp-cl1-main'><div class='dp-cl1-top'><article class='dp-cl1-lead'><div class='dp-cl1-lead-body'><h3 class='dp-cl-card-title'><a href='" + lu + "'>" + esc(postTitle(lead)) + "</a></h3>" + clMeta(lead, true, false) + "</div><a class='dp-cl-media dp-cl1-lead-media' href='" + lu + "' rel='bookmark'>" + imgTag(lead, "w800-h514-c", false) + "</a></article>" + (mid ? "<article class='dp-cl1-mid'><a class='dp-cl-media dp-cl1-mid-media' href='" + esc(safeUrl(mid.url)) + "' rel='bookmark'>" + imgTag(mid, "w420-h260-c", false) + "</a><div class='dp-cl1-mid-body'><h3 class='dp-cl-card-title'><a href='" + esc(safeUrl(mid.url)) + "'>" + esc(postTitle(mid)) + "</a></h3>" + clMeta(mid, true, false) + "</div></article>" : "") + "</div>" + (subs.length ? "<div class='dp-cl1-bottom'>" + subs.map(function(p){ var u = esc(safeUrl(p.url)); return "<article class='dp-cl1-sub'><a class='dp-cl-media dp-cl1-sub-media' href='" + u + "' rel='bookmark'>" + imgTag(p, "w320-h210-c", false) + "</a><div class='dp-cl1-sub-body'><h3 class='dp-cl-card-title'><a href='" + u + "'>" + esc(postTitle(p)) + "</a></h3>" + clMeta(p, false, true) + "</div></article>"; }).join("") + "</div>" : "") + "</div>" + (rail.length ? "<div class='dp-cl1-rail'>" + rail.map(function(p){ var u = esc(safeUrl(p.url)); return "<article class='dp-cl1-rail-card'><a class='dp-cl-media dp-cl1-rail-media' href='" + u + "' rel='bookmark'>" + imgTag(p, "w220-h146-c", false) + "</a><div class='dp-cl1-rail-body'><h3 class='dp-cl-card-title'><a href='" + u + "'>" + esc(postTitle(p)) + "</a></h3>" + clMeta(p, true, true) + "</div></article>"; }).join("") + "</div>" : "") + "</div></section>";
 }
 function dp_layout_2(e){
 var posts = (e && Array.isArray(e.posts) ? e.posts : []).slice(0, 8); if (!posts.length) return "";
@@ -5324,15 +5489,31 @@ coverMount.querySelectorAll("[data-cover-url]").forEach(function(el){
 var nu = normUrl(el.getAttribute("data-cover-url"));
 if (nu) DP.shownUrls.add(nu);
 });
-var md = document.getElementById("dp-masthead-date");
-if (md) {
-try { md.textContent = new Intl.DateTimeFormat("bn-BD", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date()); } catch(e){}
-}
 var addaAv = document.getElementById("dp-cover-adda-avatars");
 if (addaAv && Array.isArray(DP.addaChars)) {
 addaAv.innerHTML = DP.addaChars.map(function(ch){
 return "<img src='" + esc(ch.img) + "' alt='" + esc(ch.name) + "' width='30' height='30' loading='lazy' decoding='async'/>";
 }).join("");
+}
+var ddEarly = document.getElementById("dp-daily-debate");
+if (ddEarly && !ddEarly._ddBound) {
+ddEarly._ddBound = true;
+ddEarly.addEventListener("click", function(ev){
+var fb = ev.target.closest("[data-dd-flip]");
+if (fb) {
+var vEl = ddEarly.querySelector("[data-dd-verdict]");
+if (!vEl) return;
+var open = vEl.hidden;
+vEl.hidden = !open;
+fb.setAttribute("aria-expanded", open ? "true" : "false");
+fb.textContent = open ? "প্রমাণ লুকান" : "শাহিনের প্রমাণ দেখুন ↻";
+return;
+}
+if (ev.target.closest("[data-dd-next]") && ddEarly._claimsPool && ddEarly._claimsPool.length > 1) {
+ddEarly._ddIdx = (ddEarly._ddIdx + 1) % ddEarly._claimsPool.length;
+if (ddEarly._renderDd) ddEarly._renderDd();
+}
+});
 }
 }
 var sliderMount = document.getElementById("dp-slider-mount");
