@@ -812,7 +812,7 @@ function buildArdManifest(posts) {
       {
         identifier: `urn:air:${hostId}:docs:llms-summary`,
         displayName: 'Pratnalap LLMs.txt Site & Canonical Article Directory',
-        type: 'text/markdown',
+        type: 'text/markdown; profile="urn:air:agent-skills"',
         url: `${cdnBase}/llms.txt`,
         representativeQueries: [
           'Summarize what Pratnalap publishes and its editorial verification policy',
@@ -823,7 +823,7 @@ function buildArdManifest(posts) {
       {
         identifier: `urn:air:${hostId}:docs:llms-full`,
         displayName: 'Pratnalap Full Markdown Knowledge Digest',
-        type: 'text/markdown',
+        type: 'text/markdown; profile="urn:air:agent-skills"',
         url: `${cdnBase}/llms-full.txt`,
         representativeQueries: [
           'Read complete summaries and key facts of Pratnalap articles in Markdown',

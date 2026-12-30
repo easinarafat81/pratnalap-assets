@@ -31,7 +31,7 @@
                     {
                         "identifier":  "urn:air:pratnalap.blogspot.com:docs:llms-summary",
                         "displayName":  "Pratnalap LLMs.txt Site \u0026 Canonical Article Directory",
-                        "type":  "text/markdown",
+                        "type": "text/markdown; profile=\"urn:air:agent-skills\"",
                         "url":  "https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-assets@main/data/llms.txt",
                         "representativeQueries":  [
                                                       "Summarize what Pratnalap publishes and its editorial verification policy",
@@ -42,7 +42,7 @@
                     {
                         "identifier":  "urn:air:pratnalap.blogspot.com:docs:llms-full",
                         "displayName":  "Pratnalap Full Markdown Knowledge Digest",
-                        "type":  "text/markdown",
+                        "type": "text/markdown; profile=\"urn:air:agent-skills\"",
                         "url":  "https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-assets@main/data/llms-full.txt",
                         "representativeQueries":  [
                                                       "Read complete summaries and key facts of Pratnalap articles in Markdown",

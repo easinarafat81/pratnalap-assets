@@ -1413,14 +1413,11 @@ else root.appendChild(idxBox);
 function initPostComponents(){
 var root = document.getElementById("post-body") || document.getElementById("page-body");
 if (!root) return;
-var subSrc = root.querySelector("[data-post-subtitle], .dp-post-subtitle-data"), subEl = document.getElementById("dp-post-subtitle");
-if (subSrc && subEl) {
-var subTxt = ((subSrc.getAttribute("data-post-subtitle") || "").trim()) || ((subSrc.textContent || "").trim());
-if (subTxt) {
-subEl.textContent = subTxt;
-subEl.classList.remove("d-none");
-if (subSrc.classList.contains("dp-post-subtitle-data") || (subSrc.hasAttribute("data-post-subtitle") && !subSrc.textContent.trim())) subSrc.style.display = "none";
-}
+var subSrc = root.querySelector("[data-post-subtitle]");
+var subEl = document.getElementById("dp-post-subtitle");
+if (subSrc && !subSrc.classList.contains("dp-post-subtitle-data") && subEl) {
+var subTxt = (subSrc.getAttribute("data-post-subtitle") || "").trim();
+if (subTxt) { subEl.textContent = subTxt; subEl.classList.remove("d-none"); }
 }
 if (document.body.classList.contains("is-single")) {
 var cats = Array.prototype.map.call(document.querySelectorAll(".dp-pm-cat, .entry-tag a"), function(el){ return (el.textContent || "").trim(); });

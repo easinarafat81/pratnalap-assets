@@ -1846,13 +1846,13 @@ function labelHref(fullLabel){
 return "/search/label/" + encodeURIComponent(fullLabel);
 }
 var DP_ADDA_CHARS = [
-{ name: "নিরব", role: "আড্ডার আয়োজক", color: "#17324D", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtRKDF4IbB5zE9GVUHCSKo7TBFkeloUn6nGbsf9Li1BLBLMRFlJisvncDeLjRrvKFyMhEoGTJzo_PIOzySoVIdHB22sIc7s6h_o0NISoZTmBXEF3pAs0gpnv3T869PEaS0cXu83UCn17qF2StNLz_Fi3I2izoIt1WVT1sYAZZWvK4sqJu9ZAAUrcWul4M/w96-h96-p-k-no-nu-rw/portrait-nirob.png" },
-{ name: "শাহিন", role: "সন্দেহপ্রবণ যাচাইকারী", color: "#9E472A", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilXrUvzCuB52AStMzdjPlEAjwAWTyGfYgdvOJkR-gx091r6S1lr-Lsf2lS69XBL7zaQNcN0YcszDlW9Tj7qXk4zNObxECL8tSoDq4Rwkiu4knzYzihjZoRo3lMWozLvwWmb4HEEfJI_L3rkA_XDlgE-hvJDrCZFgIx-QqArNDVUpWB3KeHN8pmog5rhoY/w96-h96-p-k-no-nu-rw/portrait-shahin.png" },
-{ name: "মোহন", role: "গল্পকার", color: "#7C4A15", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpzIbJWpXQTU3Z1rdq6wJaX-Hjpba1d5wL-VoFCXCQ-bMQtd8FTkwIIu8zb9V5Z4tB2UwKDPOEVzkaHGToO0eOSuyRTwCiSJLPhOVC0fIiNopgWzt_8PfMIf8xfa2GMBLg1S_6jSOCLXKNjpALzYhG1KpffUB75_V1JS9plrC__saulIb1K79HygmFyuw/w96-h96-p-k-no-nu-rw/portrait-mohon.png" },
-{ name: "ইলিয়াস", role: "বইপড়ুয়া", color: "#166534", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwqz2UpLKqns2gcPBUrm8J1u0qMk3otaWm6uCpwRpmFsUk7DoO9aZePXgevzwJFkfpvx0cTj9p47RI0dOK4cu8Xo_jI52towsdP91P2LZBpbsjySuwioqd3SFB2Cco_7NryzOf1RVYQbY5r87fd-lRmKMgg9rJo55JbXWAYQOXaQ03LbbBBremtl2Y7eo/w96-h96-p-k-no-nu-rw/portrait-ilias.png" },
-{ name: "জহির", role: "হালকা মেজাজের", color: "#9A5B13", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjq36bvsKh09yleylIhOI0v5aGd9d9EMjzfSnJoiASmR3_8Wa7dGBoFBa4xxRUKIGCtVFzawm66nEezf1qI7ARVx0P0cGE8kO2AgXCBm3YMM68D_pHxGn8OWyW8fmlxax-abIhC688s0cCRfXmfbmcu_4wJr36JOXJTxI4_nyFFnFIeY1RiJ7gLXmB9yWQ/w96-h96-p-k-no-nu-rw/portrait-johir.png" },
-{ name: "হাসান", role: "নীরব চিন্তক", color: "#4A5568", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAo7DsUX7iBW2_C2NaC_yBfDu-f5nZZeMhsfUzP1eJ2t06gAvJY7J-orH4-gHqs4DfVM7R9jVUPoVcTINb7HdrmvcHH0c2PwKW55wluvtYETMusg5WSKdKHpjMWQ30lwFuqaGhOOhFW0Dc6cH2LyiDB-GYY2JSEhpz4UAHd0Lw5PvuY0qGdcrJEFJ-gUk/w96-h96-p-k-no-nu-rw/portrait-hasan.png" },
-{ name: "জিসান", role: "মাঠের মানুষের গল্পকার", color: "#0F766E", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEialYOWsrtcrwGJi6S8RcpsxujpI2XxdJEekDzZBdsRP2pt1M22HxMr-vSU8os0EKBXTjoKm0GULmDA5PvKXuy0grt_1z91fYI5qIepcTDhv2ZHlH2-G5GplDQSfMf1tf-wF32-eYTjug4rSoZI3JfjSYSuJygE1Et8xJ_bc29U2tVLanSwfhMu4g-5s6g/w96-h96-p-k-no-nu-rw/portrait-jisan.png" }
+{ name: "নিরব", role: "আড্ডার আয়োজক", color: "#17324D", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtRKDF4IbB5zE9GVUHCSKo7TBFkeloUn6nGbsf9Li1BLBLMRFlJisvncDeLjRrvKFyMhEoGTJzo_PIOzySoVIdHB22sIc7s6h_o0NISoZTmBXEF3pAs0gpnv3T869PEaS0cXu83UCn17qF2StNLz_Fi3I2izoIt1WVT1sYAZZWvK4sqJu9ZAAUrcWul4M/w64-h64-p-k-no-nu-rw/portrait-nirob.png" },
+{ name: "শাহিন", role: "সন্দেহপ্রবণ যাচাইকারী", color: "#9E472A", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilXrUvzCuB52AStMzdjPlEAjwAWTyGfYgdvOJkR-gx091r6S1lr-Lsf2lS69XBL7zaQNcN0YcszDlW9Tj7qXk4zNObxECL8tSoDq4Rwkiu4knzYzihjZoRo3lMWozLvwWmb4HEEfJI_L3rkA_XDlgE-hvJDrCZFgIx-QqArNDVUpWB3KeHN8pmog5rhoY/w64-h64-p-k-no-nu-rw/portrait-shahin.png" },
+{ name: "মোহন", role: "গল্পকার", color: "#7C4A15", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpzIbJWpXQTU3Z1rdq6wJaX-Hjpba1d5wL-VoFCXCQ-bMQtd8FTkwIIu8zb9V5Z4tB2UwKDPOEVzkaHGToO0eOSuyRTwCiSJLPhOVC0fIiNopgWzt_8PfMIf8xfa2GMBLg1S_6jSOCLXKNjpALzYhG1KpffUB75_V1JS9plrC__saulIb1K79HygmFyuw/w64-h64-p-k-no-nu-rw/portrait-mohon.png" },
+{ name: "ইলিয়াস", role: "বইপড়ুয়া", color: "#166534", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwqz2UpLKqns2gcPBUrm8J1u0qMk3otaWm6uCpwRpmFsUk7DoO9aZePXgevzwJFkfpvx0cTj9p47RI0dOK4cu8Xo_jI52towsdP91P2LZBpbsjySuwioqd3SFB2Cco_7NryzOf1RVYQbY5r87fd-lRmKMgg9rJo55JbXWAYQOXaQ03LbbBBremtl2Y7eo/w64-h64-p-k-no-nu-rw/portrait-ilias.png" },
+{ name: "জহির", role: "হালকা মেজাজের", color: "#9A5B13", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjq36bvsKh09yleylIhOI0v5aGd9d9EMjzfSnJoiASmR3_8Wa7dGBoFBa4xxRUKIGCtVFzawm66nEezf1qI7ARVx0P0cGE8kO2AgXCBm3YMM68D_pHxGn8OWyW8fmlxax-abIhC688s0cCRfXmfbmcu_4wJr36JOXJTxI4_nyFFnFIeY1RiJ7gLXmB9yWQ/w64-h64-p-k-no-nu-rw/portrait-johir.png" },
+{ name: "হাসান", role: "নীরব চিন্তক", color: "#4A5568", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAo7DsUX7iBW2_C2NaC_yBfDu-f5nZZeMhsfUzP1eJ2t06gAvJY7J-orH4-gHqs4DfVM7R9jVUPoVcTINb7HdrmvcHH0c2PwKW55wluvtYETMusg5WSKdKHpjMWQ30lwFuqaGhOOhFW0Dc6cH2LyiDB-GYY2JSEhpz4UAHd0Lw5PvuY0qGdcrJEFJ-gUk/w64-h64-p-k-no-nu-rw/portrait-hasan.png" },
+{ name: "জিসান", role: "মাঠের মানুষের গল্পকার", color: "#0F766E", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEialYOWsrtcrwGJi6S8RcpsxujpI2XxdJEekDzZBdsRP2pt1M22HxMr-vSU8os0EKBXTjoKm0GULmDA5PvKXuy0grt_1z91fYI5qIepcTDhv2ZHlH2-G5GplDQSfMf1tf-wF32-eYTjug4rSoZI3JfjSYSuJygE1Et8xJ_bc29U2tVLanSwfhMu4g-5s6g/w64-h64-p-k-no-nu-rw/portrait-jisan.png" }
 ];
 DP.addaChars = DP_ADDA_CHARS;
 function buildClientIssues(posts){
@@ -3289,7 +3289,7 @@ if (DP._libOpener && DP._libOpener.focus) DP._libOpener.focus();
 };
 function clHead(title, moreHref){
 if (!title) return "";
-return "<div class='dp-cl-head'><h2 class='dp-cl-title'><span class='dp-cl-title-bar'></span><span>" + esc(title) + "</span></h2>" + (moreHref ? "<a class='dp-cl-more' href='" + esc(moreHref) + "'>সব দেখুন <svg aria-hidden='true' class='dp-icon'><use href='#i-arrow-r'/></svg></a>" : "") + "</div>";
+return "<div class='dp-cl-head'><h2 class='dp-cl-title'><span class='dp-cl-title-bar'></span><span>" + esc(title) + "</span></h2>" + (moreHref ? "<a class='dp-cl-more' aria-label='সব দেখুন: " + esc(title) + "' href='" + esc(moreHref) + "'>সব দেখুন <svg aria-hidden='true' class='dp-icon'><use href='#i-arrow-r'/></svg></a>" : "") + "</div>";
 }
 function clMeta(item, showCat){
 var base = baseOrigin(), cat = postLabel(item), parts = [];
@@ -5016,10 +5016,10 @@ prevY = y;
 }
 if (bttWrap) {
 var hide = y < 320;
-if (hide !== lastBttHidden) { lastBttHidden = hide; bttWrap.classList.toggle("d-none", hide); }
-var ftNode = document.getElementById("socket") || document.getElementById("footer");
+var ftNode = !hide ? (document.getElementById("socket") || document.getElementById("footer")) : null;
 var nearFt = !!(ftNode && ftNode.getBoundingClientRect().top < ((window.innerHeight || 700) + 12));
-bttWrap.classList.toggle("dp-btt-near-footer", nearFt);
+if (hide !== lastBttHidden) { lastBttHidden = hide; bttWrap.classList.toggle("d-none", hide); }
+if (!hide) bttWrap.classList.toggle("dp-btt-near-footer", nearFt);
 }
 if (bttRing && !lastBttHidden) bttRing.style.strokeDashoffset = (125.66 - (125.66 * pct / 100)).toFixed(2);
 if (DP._onArticleScroll) DP._onArticleScroll(y, pct, progBar);
@@ -5441,12 +5441,24 @@ entries.forEach(function(en){
 if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
 });
 }, { rootMargin: "160px 0px", threshold: 0 });
-els.forEach(function(el){ if (el.getBoundingClientRect().top < (window.innerHeight || 800) * 1.08) return; el.classList.add("dp-reveal"); io.observe(el); }); setTimeout(function(){ els.forEach(function(el){ if (el.classList.contains("dp-reveal")) el.classList.add("is-in"); }); }, 650);
+var vhCut = (window.innerHeight || 800) * 1.08;
+var belowFold = [];
+for (var ri = 0; ri < els.length; ri++) {
+if (els[ri].getBoundingClientRect().top >= vhCut) belowFold.push(els[ri]);
+}
+for (var wi = 0; wi < belowFold.length; wi++) {
+belowFold[wi].classList.add("dp-reveal");
+io.observe(belowFold[wi]);
+}
+setTimeout(function(){ for (var si = 0; si < belowFold.length; si++) belowFold[si].classList.add("is-in"); }, 650);
 }
 DP.bindReveals = bindReveals;
 bindReveals();
 setTimeout(bindReveals, 1500);
-window.addEventListener("load", bindReveals);
+window.addEventListener("load", function(){
+bindReveals();
+requestAnimationFrame(function(){ document.documentElement.classList.add("dp-loaded"); });
+});
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", DP.initCore);
 else DP.initCore();
 })();
