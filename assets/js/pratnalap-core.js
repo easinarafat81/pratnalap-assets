@@ -1883,8 +1883,8 @@ try {
 canvas.textContent = "";
 var map = window.L.map(canvas, { scrollWheelZoom: false }).setView([23.7, 90.4], 6);
 var tiles = cfg.map_tiles_url && safeUrl(cfg.map_tiles_url.replace("{z}", "0")) !== "#"
-? cfg.map_tiles_url : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-window.L.tileLayer(tiles, { attribution: "© OpenStreetMap · CARTO", maxZoom: 18 }).addTo(map);
+? cfg.map_tiles_url : "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+window.L.tileLayer(tiles, { attribution: "© OpenStreetMap contributors", maxZoom: 18 }).addTo(map);
 function makeCompassPin(count, isTrail){
 var fill = isTrail ? "#17324D" : "#9E472A";
 var inner = count > 1
@@ -3826,19 +3826,38 @@ if (trigger) trigger.setAttribute("aria-expanded", "true");
 lockScroll(true, "search");
 populateCats(); renderRecent(); syncClearBtn(); trapFocus(modal);
 setTimeout(function(){ input.focus(); input.select(); }, 40);
+function mapSearchRows(list){
+return (list || []).map(function(x){
+var pls = Array.isArray(x.pl || x.places) ? (x.pl || x.places).map(function(pl){ return typeof pl === "string" ? pl : (pl && pl.name) || ""; }).filter(Boolean) : [];
+return { title: x.t || x.title || "", url: x.u || x.url || "#", norm: normUrl(x.u || x.url || ""), img: x.i || x.img || "", labels: x.c || x.labels || [], rawLabels: x.c || x.labels || [], era: x.e || x.era || "", people: x.p || x.people || [], places: pls, summary: x.s || x.summary || "", date: x.d || x.date || "", effectiveTs: x.ts || (x.published ? Date.parse(x.published) : 0) || 0 };
+});
+}
+if (DP._indexData && Array.isArray(DP._indexData.posts) && DP._indexData.posts.length > cachedAll.length) {
+cachedAll = mapSearchRows(DP._indexData.posts);
+idxLoaded = true;
+}
 if (!idxLoaded && typeof fetch === "function") {
 idxLoaded = true;
 var sCfg = getCfg(), sUrl = safeUrl(sCfg.search_index_url || "https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-assets@main/data/search-index.json");
+var mUrl = safeUrl(sCfg.meta_index_url || "https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-assets@main/data/pratnalap-index.json");
+var fetchIdx = function(u){ return fetch(u, { cache: "no-cache" }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }); };
 if (sUrl && sUrl !== "#" && /^https?:\/\//i.test(sUrl)) {
-fetch(sUrl).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(arr){
+fetchIdx(sUrl).then(function(arr){
 var list = Array.isArray(arr) ? arr : (arr && Array.isArray(arr.posts) ? arr.posts : []);
-if (list.length) {
-cachedAll = list.map(function(x){ return { title: x.t || x.title || "", url: x.u || x.url || "#", norm: normUrl(x.u || x.url || ""), img: x.i || x.img || "", labels: x.c || x.labels || [], rawLabels: x.c || x.labels || [], era: x.e || "", people: x.p || [], places: x.pl || [], summary: x.s || x.summary || "", date: x.d || x.date || "", effectiveTs: x.ts || 0 }; });
+var idxPosts = (DP._indexData && Array.isArray(DP._indexData.posts)) ? DP._indexData.posts : [];
+var best = idxPosts.length > list.length ? idxPosts : list;
+if (best.length) {
+cachedAll = mapSearchRows(best);
 runSearch();
 return;
 }
 throw new Error("empty");
-}).catch(function(){ (DP._homeFeedReq || fetchFeed("", 50)).then(function(r){ cachedAll = r.posts || []; runSearch(); }); });
+}).catch(function(){
+(mUrl && mUrl !== "#" && /^https?:\/\//i.test(mUrl) ? fetchIdx(mUrl).then(function(d){ return (d && Array.isArray(d.posts) && d.posts.length) ? mapSearchRows(d.posts) : []; }).catch(function(){ return []; }) : Promise.resolve([])).then(function(rows){
+if (rows.length) { cachedAll = rows; runSearch(); return; }
+(DP._homeFeedReq || fetchFeed("", 50)).then(function(r){ cachedAll = r.posts || []; runSearch(); });
+});
+});
 } else {
 (DP._homeFeedReq || fetchFeed("", 50)).then(function(r){ cachedAll = r.posts || []; runSearch(); });
 }
@@ -4520,6 +4539,9 @@ var pv = document.getElementById("dp-cat-strip-prev"), nx = document.getElementB
 if (pv) pv.onclick = function(){ list.scrollBy({ left: -list.clientWidth, behavior: "smooth" }); };
 if (nx) nx.onclick = function(){ list.scrollBy({ left: list.clientWidth, behavior: "smooth" }); };
 strip.style.display = "";
+if (DP._indexData && Array.isArray(DP._indexData.posts) && DP._indexData.posts.length) {
+DP.hydrateCatStripImages(DP._indexData.posts, true);
+}
 }
 DP.hydrateCatStripImages = function(posts, isFullIndex){
 var list = document.getElementById("dp-cat-strip-list");
@@ -5143,7 +5165,7 @@ toast("কুকি পছন্দ সংরক্ষিত হয়েছে"
 DP.safe('scrollFrame', function(){
 var headerEl = document.getElementById("header"), bttWrap = document.getElementById("dp-back-to-top"), bttBtn = document.getElementById("dp-back-to-top-btn"), bttRing = document.getElementById("dp-btt-ring-fg"), progBar = document.getElementById("dp-reading-progress-bar"), dock = document.getElementById("dp-mobile-dock");
 if (bttBtn) bttBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
-var ticking = false, prevY = window.pageYOffset || 0, docMax = 1, lastScrolled = false, lastBttHidden = true;
+var ticking = false, prevY = 0, docMax = 1, lastScrolled = false, lastBttHidden = true;
 if ("IntersectionObserver" in window && !document.body.classList.contains("is-single")) {
 var pageH1 = document.querySelector("h1.dp-page-body-title");
 if (pageH1) {
@@ -5417,7 +5439,7 @@ DP._webMcpReady = true;
 function reg(tool){ try { mc.registerTool(tool); } catch(e){ DP.debug(e); } }
 function loadIdx(){
 if (DP._indexData && Array.isArray(DP._indexData.posts)) return Promise.resolve(DP._indexData);
-var url = (getCfg().index_json_url || "https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-assets@main/data/pratnalap-index.json");
+var url = (getCfg().meta_index_url || getCfg().index_json_url || "https://cdn.jsdelivr.net/gh/easinarafat81/pratnalap-assets@main/data/pratnalap-index.json");
 return fetch(url).then(function(r){ return r.ok ? r.json() : { posts: [] }; }).then(function(d){ DP._indexData = d; return d; }).catch(function(){ return { posts: [] }; });
 }
 reg({
@@ -5538,6 +5560,7 @@ return { content: [{ type: "text", text: JSON.stringify({ ok: true, enabled: wan
 function bindReveals(){
 if (!("IntersectionObserver" in window)) return;
 if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+requestAnimationFrame(function(){
 var els = document.querySelectorAll(".custom-posts:not(.dp-reveal), .dp-newsletter-card:not(.dp-reveal), #footer-widget>.widget:not(.dp-reveal), .dp-up-next:not(.dp-reveal), .dp-share-card:not(.dp-reveal), .post-author:not(.dp-reveal), .dp-series-box:not(.dp-reveal), .entry-tag:not(.dp-reveal), .post-card:not(.dp-reveal), .focus-main:not(.dp-reveal), .focus-item:not(.dp-reveal), .newswall-item:not(.dp-reveal), .gh-lead-cover:not(.dp-reveal), .gh-lead-subcard:not(.dp-reveal), .gh-editorial-lead-section:not(.dp-reveal), .dp-related-posts article > div:not(.dp-reveal), .related-posts article > div:not(.dp-reveal)");
 if (!els.length) return;
 var io = new IntersectionObserver(function(entries){
@@ -5555,6 +5578,7 @@ belowFold[wi].classList.add("dp-reveal");
 io.observe(belowFold[wi]);
 }
 setTimeout(function(){ for (var si = 0; si < belowFold.length; si++) belowFold[si].classList.add("is-in"); }, 650);
+});
 }
 DP.bindReveals = bindReveals;
 bindReveals();
