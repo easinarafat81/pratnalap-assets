@@ -3591,7 +3591,7 @@ return "<div class='dp-nb-hl'><span>“" + esc(it.text) + "”</span><button typ
 }).join("") + "</div>";
 }).join("");
 body.innerHTML = "<div class='dp-nb-bar'><button type='button' class='dp-nb-btn is-primary' id='dp-nb-print'><svg aria-hidden='true' class='dp-icon'><use href='#i-print'/></svg><span>স্টাডি শিট / PDF</span></button><button type='button' class='dp-nb-btn' id='dp-nb-md'><svg aria-hidden='true' class='dp-icon'><use href='#i-download'/></svg><span>Markdown (.md)</span></button></div>" +
-(groupsHtml || "<div class='dp-lib-empty'>এখনো কোনো লাইন হাইলাইট করা হয়নি। যেকোনো প্রবন্ধে প্রিয় লাইন সিলেক্ট করে <strong>“নোটবুকে হাইলাইট”</strong> চাপুন — এখানে জমা হয়ে স্টাডি শিট তৈরি হবে।</div>");
+(groupsHtml || "<div class='dp-lib-empty'><span class='dp-lib-empty-crest' aria-hidden='true'><svg viewBox='0 0 36 36' fill='none' stroke='currentColor' stroke-width='1.6'><path d='M7 8h15l7 7v14H7V8z'/><path d='M22 8v7h7M12 18h12M12 23h9'/><path d='M12 13h6'/></svg></span><span>এখনো কোনো লাইন হাইলাইট করা হয়নি। যেকোনো প্রবন্ধে প্রিয় লাইন সিলেক্ট করে <strong>“নোটবুকে হাইলাইট”</strong> চাপুন — এখানে জমা হয়ে স্টাডি শিট তৈরি হবে।</span></div>");
 var prBtn = document.getElementById("dp-nb-print"), mdBtn = document.getElementById("dp-nb-md");
 if (prBtn) prBtn.addEventListener("click", openStudyPrint);
 if (mdBtn) mdBtn.addEventListener("click", function(){
@@ -3661,13 +3661,16 @@ var items = tab === "bookmarks" ? bmsAll : histAll;
 if (countEl) countEl.textContent = (tab === "bookmarks" ? "মোট সংরক্ষিত: " : "পড়ার ইতিহাস: ") + toBn(items.length) + "টি";
 if (clearBtn) clearBtn.style.display = items.length ? "inline-block" : "none";
 if (!items.length) {
-body.innerHTML = "<div class='dp-lib-empty'>" + (tab === "bookmarks" ? "এখনো কোনো গল্প সংরক্ষণ করা হয়নি।" : "এখনো পড়ার কোনো ইতিহাস নেই।") + "</div>";
+var emptySvg = tab === "bookmarks"
+? "<svg viewBox='0 0 36 36' fill='none' stroke='currentColor' stroke-width='1.6'><path d='M9 6h18v24l-9-6-9 6V6z'/><path d='M14 13h8M18 9v8'/></svg>"
+: "<svg viewBox='0 0 36 36' fill='none' stroke='currentColor' stroke-width='1.6'><circle cx='18' cy='18' r='12' stroke-dasharray='2.5 2.5'/><circle cx='18' cy='18' r='8.5'/><path d='M18 13v5l3.5 2.2'/></svg>";
+body.innerHTML = "<div class='dp-lib-empty'><span class='dp-lib-empty-crest' aria-hidden='true'>" + emptySvg + "</span><span>" + (tab === "bookmarks" ? "<strong>সংরক্ষিত তালিকা এখনো ফাঁকা</strong><br/>যেকোনো গল্পের কার্ড বা প্রবন্ধের বুকমার্ক আইকনে চাপলে এখানে ব্যক্তিগত সংগ্রহ তৈরি হবে।" : "<strong>পাঠের কোনো ইতিহাস নেই</strong><br/>প্রত্নালাপের যেকোনো গল্প পড়লেই আপনার অগ্রগতি ও শেষ পঠিত অবস্থান এখানে স্বয়ংক্রিয়ভাবে যুক্ত হবে।") + "</span></div>";
 return;
 }
 body.innerHTML = items.map(function(item){
 var href = esc(safeUrl(item.url) + (tab === "history" && !item.completed && item.pct >= 5 ? "#dp-resume" : ""));
-var th = item.img ? "<img src='" + esc(optImg(item.img, 140, 100)) + "' alt='' width='64' height='50' loading='lazy'/>" : "<span class='thumb-placeholder d-block w-100 h-100'></span>";
-return "<article class='dp-lib-item'><a class='dp-lib-item-thumb' href='" + href + "' tabindex='-1' aria-hidden='true'>" + th + "</a><div class='dp-lib-item-info'><div class='dp-lib-item-meta'><span>" + esc(item.cat || "গল্প") + "</span> · <span>" + esc(relTimeBn(item.savedAt || item.updatedAt)) + "</span>" + (tab === "history" ? (item.completed ? "<span class='dp-lib-done-badge'>✓ সম্পূর্ণ</span>" : "<span>" + toBn(item.pct || 0) + "%</span>") : "") + "</div><h3 class='dp-lib-item-title'><a href='" + href + "'>" + esc(item.title) + "</a></h3>" + (tab === "history" ? "<div class='dp-cr-bar-track' style='margin:4px 0'><div class='dp-cr-bar-fill' style='width:"  + Math.max(0, Math.min(100, Number(item.pct) || 0)) + "%'></div></div>" : "") + "</div><button type='button' class='dp-lib-del' data-lib-del='" + esc(item.norm) + "' aria-label='মুছুন'>✕</button></article>";
+var th = item.img ? "<img src='" + esc(optImg(item.img, 140, 100)) + "' alt='' width='72' height='56' loading='lazy'/>" : "<span class='thumb-placeholder d-block w-100 h-100'></span>";
+return "<article class='dp-lib-item'><a class='dp-lib-item-thumb' href='" + href + "' tabindex='-1' aria-hidden='true'>" + th + "</a><div class='dp-lib-item-info'><div class='dp-lib-item-meta'><span class='dp-lib-item-cat'>" + esc(item.cat || "গল্প") + "</span><span>·</span><span>" + esc(relTimeBn(item.savedAt || item.updatedAt)) + "</span>" + (tab === "history" ? (item.completed ? "<span class='dp-lib-done-badge'>✓ সম্পূর্ণ</span>" : "<span>" + toBn(item.pct || 0) + "%</span>") : "") + "</div><h3 class='dp-lib-item-title'><a href='" + href + "'>" + esc(item.title) + "</a></h3>" + (tab === "history" ? "<div class='dp-cr-bar-track' style='margin:4px 0'><div class='dp-cr-bar-fill' style='width:" + Math.max(0, Math.min(100, Number(item.pct) || 0)) + "%'></div></div>" : "") + "</div><button type='button' class='dp-lib-del' data-lib-del='" + esc(item.norm) + "' aria-label='মুছুন'>✕</button></article>";
 }).join("");
 body.querySelectorAll("[data-lib-del]").forEach(function(btn){
 btn.addEventListener("click", function(){
