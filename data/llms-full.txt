@@ -1,9 +1,21 @@
 # প্রত্নালাপ (Pratnalap) — Full Archive Digest
 
-> Updated: 2026-12-31T08:42:50.140Z · Total Canonical Articles: 85 · Glossary Terms: 136 · Historical Quotes: 45
+> Updated: 2026-12-31T17:18:22.595Z · Total Canonical Articles: 86 · Glossary Terms: 139 · Historical Quotes: 45
 > Origin: https://pratnalap.blogspot.com/
 
 ## Canonical Articles with Summaries & Key Facts
+
+### ১৮৮১ নিকোবর ভূমিকম্প: সিসমোগ্রাফ ছাড়াই মাত্রা মাপা হলো কীভাবে?
+- URL: https://pratnalap.blogspot.com/2026/12/nicobar-earthquake-1881-car-nicobar-tsunami.html
+- Categories: বিজ্ঞানের ইতিহাস
+- Era: ঊনবিংশ শতক
+- Event Year: 1881 CE
+- Places: কার নিকোবর
+- Summary: ১৮৮১ নিকোবর ভূমিকম্প হয়েছিল ১৮৮১ সালের ৩১ ডিসেম্বর সকাল প্রায় ৭টা ৪৯ মিনিটে, কার নিকোবর দ্বীপের নিচে ।
+- Key Facts:
+  - ১৮৮১ সালের কার নিকোবর ভূমিকম্পের মাত্রা Mw ৭.৯ ± ০.১
+  - মৃত্যুর খবর নথিতে নেই
+  - ১৮৮১ নিকোবর ভূমিকম্প হয়েছিল ১৮৮১ সালের ৩১ ডিসেম্বর সকাল প্রায় ৭টা ৪৯ মিনিটে, কার নিকোবর দ্বীপের নিচে ।
 
 ### ইস্ট ইন্ডিয়া কোম্পানির সনদ: ১৬০০ সালের এক কাগজে বাংলার ভাগ্য?
 - URL: https://pratnalap.blogspot.com/2026/12/east-india-company-charter-1600-elizabeth.html
@@ -1184,6 +1196,7 @@
 - **জীবাশ্ম**: undefined
 - **জুলে রিমে ট্রফি**: undefined
 - **ঝুলি**: undefined
+- **টাইড গেজ**: undefined
 - **টেরাকোটা**: undefined
 - **ট্রাউট মেমো**: undefined
 - **ট্রান্স-আর্থ ইনজেকশন**: undefined
@@ -1221,5 +1234,4 @@
 - **ফোটন**: undefined
 - **ফ্যাক্টরি**: undefined
 - **ফ্রেম**: undefined
-- **বঙ্গভঙ্গ**: undefined
 

@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2026-12-31T08:42:50.026Z",
-  "totalPosts": 85,
+  "generatedAt": "2026-12-31T17:18:22.582Z",
+  "totalPosts": 86,
   "counts": {
     "missingSources": 0,
     "missingEventStart": 5,
     "missingMonthDay": 45,
     "missingKeyFacts": 0,
     "badLabels": 0,
-    "unmappedPlaces": 6
+    "unmappedPlaces": 7
   },
   "missingSources": [],
   "badLabels": [],
   "unmappedPlaces": [
+    "কার নিকোবর",
     "কার্জন হল",
     "চাঁদ",
     "বাগদাদ",
