@@ -867,7 +867,7 @@ listen:    { cfg: "listen_enable",      title: "শুনুন",               
 calendar:  { cfg: "calendar_tool_enable", title: "পঞ্জিকা সরঞ্জাম",    slug: "calendar" },
 corrections:{ cfg: "corrections_enable", title: "সংশোধনী ও স্বচ্ছতা",  slug: "corrections" }
 };
-var DP_ERA_ORDER = ["প্রাচীন যুগ","মধ্যযুগ","ষোড়শ–অষ্টাদশ শতক","ঊনবিংশ শতক","বিংশ শতক","একবিংশ শতক"];
+var DP_ERA_ORDER = ["প্রাচীন যুগ","মধ্যযুগ","ষোড়শ শতক","ষোড়শ–অষ্টাদশ শতক","ঊনবিংশ শতক","বিংশ শতক","একবিংশ শতক"];
 var DP_STATIC_LINKS = [
 ["টাইমলাইন","/p/timeline.html"],["যুগসমূহ","/p/eras.html"],["ব্যক্তিত্ব","/p/figures.html"],
 ["মানচিত্র","/p/atlas.html"],["শব্দকোষ","/p/glossary.html"],["তথ্যসূত্র","/p/sources.html"],
@@ -1257,7 +1257,7 @@ function mountGlossary(terms){
 var curQ = "", curCh = "";
 var letterCnt = {};
 terms.forEach(function(t){
-var ch = String(t.term || "").trim().charAt(0);
+var ch = String(t.term || "").trim().charAt(0).toUpperCase();
 if (ch) letterCnt[ch] = (letterCnt[ch] || 0) + 1;
 });
 var letters = Object.keys(letterCnt).sort(function(a, b){ return a.localeCompare(b, "bn"); });
@@ -1271,7 +1271,7 @@ var outEl = mount.querySelector("[data-hp-out]"), statEl = mount.querySelector("
 function drawGloss(){
 var q = normBn(curQ);
 var list = terms.filter(function(t){
-if (curCh && String(t.term || "").trim().charAt(0) !== curCh) return false;
+if (curCh && String(t.term || "").trim().charAt(0).toUpperCase() !== curCh) return false;
 return !q || normBn(t.term + " " + (t.definition || "")).indexOf(q) > -1;
 }).sort(function(a, b){ return String(a.term).localeCompare(String(b.term), "bn"); });
 statEl.textContent = "মোট " + toBn(list.length) + "টি পরিভাষা";
@@ -1302,7 +1302,7 @@ grouped.forEach(function(p){ totalSrc += p.sources.length; });
 mount.innerHTML = "<div class='dp-hp-toolbar'><div class='dp-hp-search-wrap'><input type='search' class='dp-hp-search' data-hp-q placeholder='বই, আর্কাইভ বা নিবন্ধ খুঁজুন...' aria-label='তথ্যসূত্র খুঁজুন'/></div><div class='dp-hp-chips' role='group' aria-label='সূত্রের ধরন'>" +
 [["", "সব"], ["primary", "প্রাথমিক"], ["secondary", "মাধ্যমিক"], ["archive", "আর্কাইভ"]].map(function(x, i){
 return "<button type='button' class='dp-hp-chip' data-hp-type='" + x[0] + "' aria-pressed='" + (i ? "false" : "true") + "'>" + x[1] + "</button>";
-}).join("") + "</div><span class='dp-hp-stats' data-hp-stat>" + toBn(totalSrc) + "টি তথ্যসূত্র</span></div><div class='dp-hp-grid' data-hp-out></div>";
+}).join("") + "</div><span class='dp-hp-stats' data-hp-stat>" + toBn(totalSrc) + "টি তথ্যসূত্র</span></div><div class='dp-hp-grid dp-sources-masonry' data-hp-out></div>";
 var outEl = mount.querySelector("[data-hp-out]"), statEl = mount.querySelector("[data-hp-stat]");
 function drawSrc(){
 var q = normBn(curQ), matchedSrc = 0;
@@ -1423,7 +1423,7 @@ var filtered = list.filter(function(item){ return !q || normBn(item.text + " " +
 statEl.textContent = "মোট " + toBn(filtered.length) + "টি উক্তি";
 outEl.innerHTML = filtered.length ? filtered.map(function(item, i){
 return "<blockquote class='dp-hp-quote'><p class='dp-hp-quote-txt'>“" + esc(item.text) + "”</p><footer class='dp-hp-quote-foot'><div>" +
-(item.cite ? "<cite>— " + esc(item.cite) + "</cite>" : "") +
+(item.cite ? "<cite>— " + esc(String(item.cite).replace(/^[\s—–-]+/, "")) + "</cite>" : "") +
 (item.postUrl ? "<a class='dp-hp-quote-src' href='" + esc(safeUrl(item.postUrl)) + "'>" + esc(item.postTitle || "মূল গল্প") + " →</a>" : "") +
 "</div><button type='button' class='dp-quote-copy' data-q-copy='" + i + "'>কপি</button><button type='button' class='dp-quote-copy' data-q-card='" + i + "'>ছবি কার্ড</button></footer></blockquote>";
 }).join("") : "<p class='dp-hub-empty'>কোনো উক্তি পাওয়া যায়নি।</p>";
@@ -1777,7 +1777,7 @@ mount.innerHTML = (pairs.length ? "<div class='dp-hp-chips' role='group' aria-la
 var selA = mount.querySelector("[data-cmp-a]"), selB = mount.querySelector("[data-cmp-b]"), outEl = mount.querySelector("[data-hp-out]");
 if (posts.length > 1) selB.selectedIndex = 1;
 function buildSideCard(p, isRight){
-var imgHtml = p.img ? "<div class='dp-cmp-card-media'><img src='" + esc(optImg(p.img, 640, 0)) + "' alt='" + esc(p.title) + "' width='640' height='360' loading='lazy' decoding='async'/></div>" : "";
+var imgHtml = p.img ? "<div class='dp-cmp-card-media'><img src='" + esc(optImg(p.img, 640, 360)) + "' data-orig-src='" + esc(safeUrl(p.img)) + "' alt='" + esc(p.title) + "' width='640' height='360' loading='eager' decoding='async' onerror=\"if(!this.dataset.fb&&this.dataset.origSrc&&this.src!==this.dataset.origSrc){this.dataset.fb='1';this.src=this.dataset.origSrc;}else{this.remove();}\"/></div>" : "";
 var kfs = (p.keyFacts || []).slice(0, 3);
 var cat = (p.labels && p.labels[0]) || "প্রত্নালাপ";
 var yr = fmtBnSpan(p.eventStart, p.eventEnd, p.approx);
@@ -2178,8 +2178,20 @@ var dayIdx = Math.floor(Date.now() / 86400000) % index.quotes.length;
 var qObj = index.quotes[dayIdx];
 if (qObj && (qObj.text || qObj.q)) {
 qsTxt.textContent = "“" + trimText(String(qObj.text || qObj.q), 140) + "”";
-if (qsBy) qsBy.textContent = "— " + (qObj.author || qObj.by || "প্রত্নালাপ আর্কাইভ");
+if (qsBy) qsBy.textContent = "— " + String(qObj.author || qObj.cite || qObj.by || "প্রত্নালাপ আর্কাইভ").replace(/^[\s—–-]+/, "");
 }
+}
+var wtEl = document.getElementById("dp-cws-term"), wdEl = document.getElementById("dp-cws-def");
+if (wtEl && index && Array.isArray(index.glossary) && index.glossary.length) {
+var gIdx = Math.floor(Date.now() / 86400000) % index.glossary.length;
+var gObj = index.glossary[gIdx];
+if (gObj && gObj.term) { wtEl.textContent = gObj.term; if (wdEl && gObj.definition) wdEl.textContent = gObj.definition; }
+}
+var lp = document.getElementById("dp-ld-posts"), lg = document.getElementById("dp-ld-gloss"), lq = document.getElementById("dp-ld-quotes");
+if (index) {
+if (lp && Array.isArray(index.posts)) lp.textContent = toBn(index.posts.length);
+if (lg && Array.isArray(index.glossary)) lg.textContent = toBn(index.glossary.length);
+if (lq && Array.isArray(index.quotes)) lq.textContent = toBn(index.quotes.length);
 }
 if (leadCard) {
 var lPost = byNorm[normUrl(leadCard.getAttribute("data-cover-url") || "")];
@@ -4807,9 +4819,53 @@ cards.push(
 if (!cards.length) return;
 list.innerHTML = cards.join("");
 var pv = document.getElementById("dp-cat-strip-prev"), nx = document.getElementById("dp-cat-strip-next");
-if (pv) pv.onclick = function(){ list.scrollBy({ left: -list.clientWidth, behavior: "smooth" }); };
-if (nx) nx.onclick = function(){ list.scrollBy({ left: list.clientWidth, behavior: "smooth" }); };
+var dotsBox = document.getElementById("dp-cat-dots"), progFill = document.getElementById("dp-cat-prog-fill");
+var totalPages = 3;
+function syncCatNav(){
+var maxS = Math.max(1, list.scrollWidth - list.clientWidth);
+var ratio = Math.max(0, Math.min(1, list.scrollLeft / maxS));
+if (progFill) {
+var vwRatio = Math.max(0.18, Math.min(1, list.clientWidth / Math.max(1, list.scrollWidth)));
+progFill.style.width = (vwRatio * 100).toFixed(1) + "%";
+progFill.style.transform = "translateX(" + ((ratio * (1 - vwRatio) / vwRatio) * 100).toFixed(1) + "%)";
+}
+if (dotsBox) {
+var active = Math.round(ratio * (totalPages - 1));
+dotsBox.querySelectorAll(".dp-cat-dot").forEach(function(d, di){ d.classList.toggle("is-active", di === active); });
+}
+if (pv) pv.disabled = list.scrollLeft < 8;
+if (nx) nx.disabled = list.scrollLeft >= maxS - 8;
+}
+if (dotsBox) {
+dotsBox.innerHTML = Array.from({ length: totalPages }, function(_, i){ return "<button type='button' class='dp-cat-dot" + (i === 0 ? " is-active" : "") + "' data-cat-page='" + i + "' aria-label='পর্ব " + toBn(i + 1) + "'></button>"; }).join("");
+dotsBox.onclick = function(ev){
+var db = ev.target.closest("[data-cat-page]"); if (!db) return;
+var pg = Number(db.getAttribute("data-cat-page")) || 0;
+var maxS = Math.max(0, list.scrollWidth - list.clientWidth);
+list.scrollTo({ left: (pg / Math.max(1, totalPages - 1)) * maxS, behavior: "smooth" });
+};
+}
+if (pv) pv.onclick = function(){ list.scrollBy({ left: -Math.max(280, list.clientWidth * 0.85), behavior: "smooth" }); };
+if (nx) nx.onclick = function(){ list.scrollBy({ left: Math.max(280, list.clientWidth * 0.85), behavior: "smooth" }); };
+list.addEventListener("scroll", syncCatNav, { passive: true });
+list.addEventListener("keydown", function(ev){
+if (ev.key === "ArrowRight") list.scrollBy({ left: 320, behavior: "smooth" });
+else if (ev.key === "ArrowLeft") list.scrollBy({ left: -320, behavior: "smooth" });
+});
+var dragOn = false, dragX = 0, dragS = 0, dragged = false;
+list.addEventListener("pointerdown", function(ev){
+if (ev.pointerType !== "mouse" || ev.button !== 0) return;
+dragOn = true; dragged = false; dragX = ev.clientX; dragS = list.scrollLeft;
+});
+window.addEventListener("pointermove", function(ev){
+if (!dragOn) return;
+var dx = ev.clientX - dragX;
+if (Math.abs(dx) > 6) { dragged = true; list.classList.add("is-dragging"); list.scrollLeft = dragS - dx; }
+});
+window.addEventListener("pointerup", function(){ dragOn = false; list.classList.remove("is-dragging"); });
+list.addEventListener("click", function(ev){ if (dragged) { ev.preventDefault(); dragged = false; } }, true);
 strip.style.display = "";
+setTimeout(syncCatNav, 120);
 if (DP._indexData && Array.isArray(DP._indexData.posts) && DP._indexData.posts.length) {
 DP.hydrateCatStripImages(DP._indexData.posts, true);
 }
