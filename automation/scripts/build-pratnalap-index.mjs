@@ -1155,7 +1155,34 @@ async function main() {
     ts: Date.parse(p.updatedIso || p.publishedIso || '') || 0
   }));
 
+  // Lean homepage/cover core index (omits heavy full claim/source/glossary arrays for faster mobile boot)
+  const coreIndex = {
+    v: 1,
+    generatedAt: centralIndex.generatedAt,
+    totalPosts: posts.length,
+    issues: centralIndex.issues || [],
+    quotes: quotes.slice(0, 20),
+    posts: posts.map(p => ({
+      title: p.title,
+      url: p.url,
+      labels: p.labels,
+      era: p.era || '',
+      eventStart: p.eventStart,
+      eventMonthDay: p.eventMonthDay,
+      img: p.img,
+      summary: (p.summary || '').slice(0, 160),
+      wordCount: p.wordCount || 1400,
+      sourcesCount: (p.sources || []).length,
+      hasClaims: Array.isArray(p.claims) && p.claims.length > 0,
+      addaTeaser: Array.isArray(p.addaTeaser) ? p.addaTeaser.slice(0, 2) : [],
+      speakers: p.speakers || {},
+      publishedIso: p.publishedIso,
+      updatedIso: p.updatedIso
+    }))
+  };
+
   fs.writeFileSync(idxPath, JSON.stringify(centralIndex), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'index-core.json'), JSON.stringify(coreIndex), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(searchIndex), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'quotes.json'), JSON.stringify(quotes), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'glossary.json'), JSON.stringify(centralIndex.glossary), 'utf8');

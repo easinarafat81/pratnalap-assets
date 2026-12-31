@@ -1,8 +1,9 @@
 /**
- * Pratnalap Edge Platform Worker (Cloudflare Workers — v4.0.0)
+ * Pratnalap Edge Platform Worker (Cloudflare Workers — v5.0.0)
  * Handles:
  *  - GET /api/health & / (live health & capability discovery)
  *  - GET /api/og?title=...&cat=...&date=...&theme=paper|obsidian|terracotta (Dynamic Editorial Social Share SVG Poster Card)
+ *  - GET/POST /api/poll (Rate-limited Cloudflare KV live reader verdict polls on article debate prompts)
  *  - /llms.txt & /llms-full.txt (Agentic Discovery + Content-Signal headers)
  *  - /.well-known/ard.json & /.well-known/ai-catalog.json (Agentic Resource Discovery v1.0)
  *  - /<INDEXNOW_KEY>.txt (Bing IndexNow domain ownership verification)
@@ -171,12 +172,12 @@ export default {
     if (url.pathname === '/' || url.pathname === '/api/health') {
       return jsonResp({
         ok: true,
-        version: '4.0.0',
+        version: '5.0.0',
         service: 'pratnalap-api',
         kv: !!env.DP_REACTIONS_KV,
         rateLimit: true,
         markdownForAgents: true,
-        endpoints: ['/api/health', '/api/og', '/api/react', '/api/contact', '/api/newsletter', '/llms.txt', '/llms-full.txt', '/.well-known/ard.json', '/.well-known/ai-catalog.json', '/manifest.json', '/sw.js']
+        endpoints: ['/api/health', '/api/og', '/api/poll', '/api/react', '/api/contact', '/api/newsletter', '/llms.txt', '/llms-full.txt', '/.well-known/ard.json', '/.well-known/ai-catalog.json', '/manifest.json', '/sw.js']
       }, 200, cors);
     }
 
@@ -314,6 +315,59 @@ export default {
         await env.DP_REACTIONS_KV.put(`r:${pid}`, JSON.stringify(cur));
         return jsonResp(cur, 200, cors);
       }
+    }
+
+    // 5b. GET & POST /api/poll (Rate-Limited Cloudflare KV Live Reader Verdict Polls)
+    if (url.pathname === '/api/poll') {
+      if (!env.DP_REACTIONS_KV) return jsonResp({ error: 'KV unbound' }, 503, cors);
+      const VALID_OPTS = ['a', 'b', 'c'];
+      const packPoll = (cur) => {
+        const a = Math.max(0, Number(cur?.a) || 0);
+        const b = Math.max(0, Number(cur?.b) || 0);
+        const c = Math.max(0, Number(cur?.c) || 0);
+        return { a, b, c, total: a + b + c };
+      };
+      if (request.method === 'GET') {
+        const pid = (url.searchParams.get('postId') || '').replace(/[^a-zA-Z0-9._:/-]/g, '').slice(0, 120);
+        if (!pid) return jsonResp({ a: 0, b: 0, c: 0, total: 0 }, 400, cors);
+        const cur = (await env.DP_REACTIONS_KV.get(`poll:${pid}`, 'json')) || { a: 0, b: 0, c: 0 };
+        return jsonResp(packPoll(cur), 200, { ...cors, 'Cache-Control': 'public, max-age=10' });
+      }
+      if (request.method === 'POST') {
+        const body = await request.json().catch(() => null);
+        const pid = String(body?.postId || '').replace(/[^a-zA-Z0-9._:/-]/g, '').slice(0, 120);
+        const choice = String(body?.choice || '').toLowerCase();
+        const prev = String(body?.prev || '').toLowerCase();
+        if (!pid || !VALID_OPTS.includes(choice)) return jsonResp({ ok: false }, 400, cors);
+        if (await isRateLimited(env, 'poll', clientIp, 15, 60)) {
+          return jsonResp({ ok: false, error: 'Too many votes' }, 429, cors);
+        }
+        const cur = (await env.DP_REACTIONS_KV.get(`poll:${pid}`, 'json')) || { a: 0, b: 0, c: 0 };
+        if (prev && VALID_OPTS.includes(prev) && prev !== choice) {
+          cur[prev] = Math.max(0, (Number(cur[prev]) || 0) - 1);
+        }
+        cur[choice] = Math.max(0, (Number(cur[choice]) || 0) + 1);
+        await env.DP_REACTIONS_KV.put(`poll:${pid}`, JSON.stringify(cur));
+        return jsonResp({ ok: true, ...packPoll(cur) }, 200, cors);
+      }
+    }
+
+    // 5c. POST /api/postcard (Rate-Limited Reader Postcard / Correction / Story Request)
+    if (url.pathname === '/api/postcard' && request.method === 'POST') {
+      if (await isRateLimited(env, 'postcard', clientIp, 5, 600)) {
+        return jsonResp({ ok: false, error: 'কিছুক্ষণ পর আবার চেষ্টা করুন।' }, 429, cors);
+      }
+      const b = await request.json().catch(() => null);
+      const message = String(b?.message || '').trim().slice(0, 800);
+      const name = String(b?.name || 'পাঠক').trim().slice(0, 80);
+      const kind = ['note', 'correction', 'request'].includes(b?.kind) ? b.kind : 'note';
+      const pageUrl = String(b?.pageUrl || '').trim().slice(0, 240);
+      if (message.length < 5) return jsonResp({ ok: false, error: 'বার্তাটি খুব ছোট।' }, 400, cors);
+      const rec = { id: Date.now().toString(36), name, kind, message, pageUrl, at: new Date().toISOString() };
+      if (env.DP_REACTIONS_KV) {
+        await env.DP_REACTIONS_KV.put(`postcard:${rec.id}`, JSON.stringify(rec), { expirationTtl: 90 * 86400 });
+      }
+      return jsonResp({ ok: true, id: rec.id }, 200, cors);
     }
 
     // 6. POST /api/newsletter (Rate-Limited Brevo API First-Party Subscription)

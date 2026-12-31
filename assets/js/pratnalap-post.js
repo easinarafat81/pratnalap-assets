@@ -2564,6 +2564,76 @@ if (c && DP.openQuoteCardStudio) DP.openQuoteCardStudio(c.claim + " — " + c.ve
 }
 } catch(e){}
 }
+var pcOpen = document.getElementById("dp-postcard-open"), pcModal = document.getElementById("dp-pc-modal"), pcClose = document.getElementById("dp-pc-close"), pcForm = document.getElementById("dp-pc-form"), pcStatus = document.getElementById("dp-pc-status");
+if (pcOpen && pcModal) {
+var closePc = function(){ pcModal.hidden = true; pcModal.setAttribute("aria-hidden", "true"); };
+pcOpen.addEventListener("click", function(){ pcModal.hidden = false; pcModal.setAttribute("aria-hidden", "false"); var m = document.getElementById("dp-pc-msg"); if (m) m.focus(); });
+if (pcClose) pcClose.addEventListener("click", closePc);
+pcModal.addEventListener("click", function(ev){ if (ev.target === pcModal) closePc(); });
+if (pcForm) pcForm.addEventListener("submit", function(ev){
+ev.preventDefault();
+var msg = (document.getElementById("dp-pc-msg").value || "").trim();
+var name = (document.getElementById("dp-pc-name").value || "").trim();
+var kind = (document.getElementById("dp-pc-kind").value || "note");
+if (msg.length < 5) { if (pcStatus) pcStatus.textContent = "অনুগ্রহ করে অন্তত কয়েকটি শব্দ লিখুন।"; return; }
+if (pcStatus) pcStatus.textContent = "পাঠানো হচ্ছে…";
+var apiBase = String(getCfg().worker_api_base || "https://pratnalap-api.nsdnirob-93.workers.dev").replace(/\/+$/, "");
+fetch(apiBase + "/api/postcard", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ name: name, kind: kind, message: msg, pageUrl: location.href })
+}).then(function(r){ return r.ok ? r.json() : Promise.reject(); }).then(function(){
+if (pcStatus) pcStatus.textContent = "✓ আপনার পোস্টকার্ড সম্পাদকের দপ্তরে পৌঁছেছে। ধন্যবাদ!";
+pcForm.reset();
+setTimeout(closePc, 1600);
+}).catch(function(){
+try { var q = JSON.parse(localStorage.getItem("dpPostcardDrafts_v1") || "[]"); q.push({ name: name, kind: kind, msg: msg, at: Date.now() }); localStorage.setItem("dpPostcardDrafts_v1", JSON.stringify(q.slice(-10))); } catch(e){}
+if (pcStatus) pcStatus.textContent = "✓ বার্তাটি স্থানীয়ভাবে সংরক্ষিত হয়েছে — যোগাযোগ পাতা থেকেও পাঠাতে পারবেন।";
+});
+});
+}
+pb.querySelectorAll("img[src=''], img:not([src])").forEach(function(im){ if (!im.getAttribute("data-src")) im.remove(); });
+var firstPara = Array.prototype.slice.call(pb.querySelectorAll(":scope > p")).find(function(p){
+return !p.closest("blockquote,.dp-keyfacts,.dp-adda-turn,.dp-sources-v2,.dp-fact-lens-bar") && (p.textContent || "").trim().length >= 80;
+});
+if (firstPara && !firstPara.querySelector(".dp-dropcap") && firstPara.firstChild && firstPara.firstChild.nodeType === 3) {
+var rawTxt = firstPara.firstChild.nodeValue || "";
+var leadWs = (rawTxt.match(/^\s*/) || [""])[0];
+var bodyTxt = rawTxt.slice(leadWs.length);
+var firstCluster = "";
+if (typeof Intl !== "undefined" && Intl.Segmenter) {
+var segs = new Intl.Segmenter("bn", { granularity: "grapheme" }).segment(bodyTxt);
+var it = segs[Symbol.iterator]().next();
+if (it && it.value && it.value.segment) firstCluster = it.value.segment;
+} else {
+var fm = bodyTxt.match(/^[\u0980-\u09FF][\u09BC\u09CD\u0980-\u09FF]?[\u09BE-\u09CC\u09D7]?|^[^\s]/);
+if (fm) firstCluster = fm[0];
+}
+if (firstCluster && firstCluster.length <= 4 && !/^[“"'(]/.test(firstCluster)) {
+var dc = document.createElement("span");
+dc.className = "dp-dropcap";
+dc.textContent = firstCluster;
+firstPara.firstChild.nodeValue = bodyTxt.slice(firstCluster.length);
+firstPara.insertBefore(dc, firstPara.firstChild);
+}
+}
+var hdrMini = document.querySelector("#header .dp-special-header-title");
+var chHeads = Array.prototype.slice.call(pb.querySelectorAll("h2"));
+if (hdrMini && chHeads.length >= 2 && "IntersectionObserver" in window) {
+var origTitle = hdrMini.textContent;
+var chIo = new IntersectionObserver(function(es){
+es.forEach(function(en){
+if (!en.isIntersecting) return;
+var ci = chHeads.indexOf(en.target);
+if (ci >= 0) {
+var chT = (en.target.textContent || "").trim().slice(0, 48);
+hdrMini.textContent = "অধ্যায় " + U.toBn(ci + 1 < 10 ? "0" + (ci + 1) : ci + 1) + " · " + chT;
+}
+});
+}, { rootMargin: "-72px 0px -65% 0px", threshold: 0 });
+chHeads.forEach(function(h){ chIo.observe(h); });
+window.addEventListener("scroll", function(){ if ((window.pageYOffset || 0) < 220) hdrMini.textContent = origTitle; }, { passive: true });
+}
 var snRail = document.getElementById("dp-sidenote-rail");
 if (snRail) {
 var seenSn = {}, notes = [];
@@ -2581,7 +2651,9 @@ el.appendChild(sup);
 notes.push({ idx: idx, term: term, tip: tip, el: el });
 });
 if (notes.length) {
-snRail.innerHTML = "<div class='dp-sn-head'>পার্শ্ব-টীকা ও শব্দার্থ (" + U.toBn(notes.length) + ")</div><div class='dp-sn-list'>" +
+var chars = Array.isArray(DP.addaChars) ? DP.addaChars : [];
+var addaTip = (chars.length >= 4) ? ("<div class='dp-sn-adda-tip'><img src='" + U.esc(chars[3].img) + "' alt='' width='20' height='20' loading='lazy'/><span>ইলিয়াসের টীকা: পরিভাষায় চাপলে মূল স্থানে যাবে</span></div>") : "";
+snRail.innerHTML = "<div class='dp-sn-head'>পার্শ্ব-টীকা ও শব্দার্থ (" + U.toBn(notes.length) + ")</div>" + addaTip + "<div class='dp-sn-list'>" +
 notes.map(function(n){
 return "<div class='dp-sn-card' data-sn-card='" + n.idx + "'><strong><span class='dp-sn-num'>" + U.toBn(n.idx) + "</span>" + U.esc(n.term) + "</strong><span>" + U.esc(n.tip) + "</span></div>";
 }).join("") + "</div>";
