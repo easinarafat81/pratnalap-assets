@@ -3337,7 +3337,10 @@ rib.innerHTML =
 "<div class='dp-sp-auto-cell'><strong>" + toBn(qN) + "</strong><span>উদ্ধৃতি</span></div>" +
 "<div class='dp-sp-auto-cell'><strong>" + toBn(srcN) + "</strong><span>তথ্যসূত্র</span></div>";
 var firstEl = pb.firstElementChild;
-if (firstEl) pb.insertBefore(rib, firstEl); else pb.appendChild(rib);
+var magPlate = pb.querySelector(".dp-mag-plate");
+if (magPlate && magPlate.parentNode === pb) {
+if (magPlate.nextSibling) pb.insertBefore(rib, magPlate.nextSibling); else pb.appendChild(rib);
+} else if (firstEl) pb.insertBefore(rib, firstEl); else pb.appendChild(rib);
 }
 if (/\/p\/author\.html/i.test(pth) && !pb.querySelector(".dp-author-dossier")) {
 var topCats = Object.keys(catCnt).sort(function(a, b){ return catCnt[b] - catCnt[a]; }).slice(0, 5);
