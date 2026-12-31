@@ -2193,6 +2193,36 @@ if (lp && Array.isArray(index.posts)) lp.textContent = toBn(index.posts.length);
 if (lg && Array.isArray(index.glossary)) lg.textContent = toBn(index.glossary.length);
 if (lq && Array.isArray(index.quotes)) lq.textContent = toBn(index.quotes.length);
 }
+var cfgL = getCfg();
+if (isOff(cfgL, "cover_quote_slip_enable")) { var _qs = document.getElementById("dp-cover-quote-slip"); if (_qs) _qs.hidden = true; }
+if (isOff(cfgL, "cover_word_slip_enable"))  { var _ws = document.getElementById("dp-cover-word-slip"); if (_ws) _ws.hidden = true; }
+if (isOff(cfgL, "cover_ledger_enable"))     { var _lg = document.getElementById("dp-cover-ledger"); if (_lg) _lg.hidden = true; }
+if (isOff(cfgL, "postcard_enable"))         { var _pb = document.getElementById("dp-postcard-open"); if (_pb) _pb.hidden = true; }
+var subWrap = document.getElementById("dp-cover-substrip-wrap"), subStrip = document.getElementById("dp-cover-substrip");
+if (subWrap && isOff(cfgL, "cover_substrip_enable")) { subWrap.hidden = true; }
+else if (subStrip && posts.length) {
+var exist = subStrip.querySelectorAll(".dp-cover-mini").length;
+if (exist < 3) {
+var usedU = {};
+document.querySelectorAll(".dp-cover-spread [data-cover-url]").forEach(function(el){
+var u = normUrl(el.getAttribute("data-cover-url") || ""); if (u) usedU[u] = true;
+});
+var extra = posts.filter(function(p){ return p && p.url && !usedU[normUrl(p.url)]; }).slice(0, 3 - exist);
+extra.forEach(function(ep, ei){
+var nIdx = exist + ei + 4;
+var bnN = "০" + toBn(nIdx);
+var eCat = (ep.labels && ep.labels[0]) || "প্রত্নালাপ";
+var eImg = postImage(ep);
+var a = document.createElement("a");
+a.className = "dp-cover-mini";
+a.setAttribute("data-cover-url", safeUrl(ep.url));
+a.href = safeUrl(ep.url);
+a.innerHTML = "<span class='dp-cover-mini-thumb'><span class='dp-cover-mini-idx'>" + esc(bnN) + "</span>" + (eImg ? "<img src='" + esc(optImg(eImg, 160, 120)) + "' alt='' width='64' height='52' loading='lazy' decoding='async'/>" : "<span class='thumb-placeholder d-block w-100 h-100' aria-hidden='true'></span>") + "</span><span class='dp-cover-mini-body'><span class='dp-cover-mini-cat'>" + esc(eCat) + "</span><span class='dp-cover-mini-title'>" + esc(ep.title) + "</span></span>";
+subStrip.appendChild(a);
+});
+}
+if (subWrap) subWrap.hidden = !subStrip.querySelectorAll(".dp-cover-mini").length;
+}
 if (leadCard) {
 var lPost = byNorm[normUrl(leadCard.getAttribute("data-cover-url") || "")];
 if (lPost) {
