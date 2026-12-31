@@ -5436,6 +5436,35 @@ toast("কুকি পছন্দ সংরক্ষিত হয়েছে"
 DP.safe('scrollFrame', function(){
 var headerEl = document.getElementById("header"), bttWrap = document.getElementById("dp-back-to-top"), bttBtn = document.getElementById("dp-back-to-top-btn"), ftTopBtn = document.getElementById("dp-ft-top-btn"), bttRing = document.getElementById("dp-btt-ring-fg"), progBar = document.getElementById("dp-reading-progress-bar"), dock = document.getElementById("dp-mobile-dock");
 if (bttBtn) bttBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+var pcOpen = document.getElementById("dp-postcard-open"), pcModal = document.getElementById("dp-pc-modal"), pcClose = document.getElementById("dp-pc-close"), pcForm = document.getElementById("dp-pc-form"), pcStatus = document.getElementById("dp-pc-status");
+if (pcOpen && pcModal && !pcOpen._dpBound) {
+pcOpen._dpBound = true;
+var closePc = function(){ pcModal.hidden = true; pcModal.setAttribute("aria-hidden", "true"); };
+pcOpen.addEventListener("click", function(){ pcModal.hidden = false; pcModal.setAttribute("aria-hidden", "false"); var m = document.getElementById("dp-pc-msg"); if (m) m.focus(); });
+if (pcClose) pcClose.addEventListener("click", closePc);
+pcModal.addEventListener("click", function(ev){ if (ev.target === pcModal) closePc(); });
+if (pcForm) pcForm.addEventListener("submit", function(ev){
+ev.preventDefault();
+var msg = (document.getElementById("dp-pc-msg").value || "").trim();
+var name = (document.getElementById("dp-pc-name").value || "").trim();
+var kind = (document.getElementById("dp-pc-kind").value || "note");
+if (msg.length < 5) { if (pcStatus) pcStatus.textContent = "অনুগ্রহ করে অন্তত কয়েকটি শব্দ লিখুন।"; return; }
+if (pcStatus) pcStatus.textContent = "পাঠানো হচ্ছে…";
+var apiBase = String(getCfg().worker_api_base || "https://pratnalap-api.nsdnirob-93.workers.dev").replace(/\/+$/, "");
+fetch(apiBase + "/api/postcard", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ name: name, kind: kind, message: msg, pageUrl: location.href })
+}).then(function(r){ return r.ok ? r.json() : Promise.reject(); }).then(function(){
+if (pcStatus) pcStatus.textContent = "✓ আপনার পোস্টকার্ড সম্পাদকের দপ্তরে পৌঁছেছে। ধন্যবাদ!";
+pcForm.reset();
+setTimeout(closePc, 1600);
+}).catch(function(){
+try { var q = JSON.parse(localStorage.getItem("dpPostcardDrafts_v1") || "[]"); q.push({ name: name, kind: kind, msg: msg, at: Date.now() }); localStorage.setItem("dpPostcardDrafts_v1", JSON.stringify(q.slice(-10))); } catch(e){}
+if (pcStatus) pcStatus.textContent = "✓ বার্তাটি স্থানীয়ভাবে সংরক্ষিত হয়েছে — যোগাযোগ পাতা থেকেও পাঠাতে পারবেন।";
+});
+});
+}
 if (ftTopBtn) ftTopBtn.addEventListener("click", function(ev){ ev.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 var ticking = false, prevY = 0, docMax = 1, docMeasured = false, lastScrolled = false, lastBttHidden = true;
 if ("IntersectionObserver" in window && !document.body.classList.contains("is-single")) {
@@ -5450,16 +5479,15 @@ function measure(){ docMeasured = true; docMax = Math.max(1, (document.documentE
 function onFrame(){
 ticking = false;
 if (!docMeasured) measure();
-var y = window.pageYOffset || 0, pct = Math.max(0, Math.min(100, (y / docMax) * 100));
+var y = window.pageYOffset || 0, dY = y - prevY, pct = Math.max(0, Math.min(100, (y / docMax) * 100));
 if (headerEl) {
 var sc = y > 10;
 if (sc !== lastScrolled) { lastScrolled = sc; headerEl.classList.toggle("is-scrolled", sc); }
 headerEl.classList.remove("header-hidden");
 if (dock) {
-if (y > 160 && y > prevY + 10) dock.classList.add("is-hidden");
-else if (y < prevY - 8 || y <= 160) dock.classList.remove("is-hidden");
+if (y > 160 && dY > 10) dock.classList.add("is-hidden");
+else if (dY < -8 || y <= 160) dock.classList.remove("is-hidden");
 }
-prevY = y;
 }
 if (bttWrap) {
 var hide = y < 320;
@@ -5469,10 +5497,11 @@ if (hide !== lastBttHidden) { lastBttHidden = hide; bttWrap.classList.toggle("d-
 if (!hide) {
 bttWrap.classList.toggle("dp-btt-near-footer", nearFt);
 var isMob = (window.innerWidth || 1024) <= 767;
-if (isMob && y > 400 && y > prevY + 6 && !nearFt) bttWrap.classList.add("is-scroll-down");
-else if (y < prevY - 6 || nearFt || !isMob) bttWrap.classList.remove("is-scroll-down");
+if (isMob && y > 400 && dY > 4 && !nearFt) bttWrap.classList.add("is-scroll-down");
+else if (dY < -4 || nearFt || !isMob) bttWrap.classList.remove("is-scroll-down");
 }
 }
+prevY = y;
 if (bttRing && !lastBttHidden) bttRing.style.strokeDashoffset = (125.66 - (125.66 * pct / 100)).toFixed(2);
 if (DP._onArticleScroll) DP._onArticleScroll(y, pct, progBar);
 }

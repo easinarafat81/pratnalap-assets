@@ -2564,34 +2564,6 @@ if (c && DP.openQuoteCardStudio) DP.openQuoteCardStudio(c.claim + " — " + c.ve
 }
 } catch(e){}
 }
-var pcOpen = document.getElementById("dp-postcard-open"), pcModal = document.getElementById("dp-pc-modal"), pcClose = document.getElementById("dp-pc-close"), pcForm = document.getElementById("dp-pc-form"), pcStatus = document.getElementById("dp-pc-status");
-if (pcOpen && pcModal) {
-var closePc = function(){ pcModal.hidden = true; pcModal.setAttribute("aria-hidden", "true"); };
-pcOpen.addEventListener("click", function(){ pcModal.hidden = false; pcModal.setAttribute("aria-hidden", "false"); var m = document.getElementById("dp-pc-msg"); if (m) m.focus(); });
-if (pcClose) pcClose.addEventListener("click", closePc);
-pcModal.addEventListener("click", function(ev){ if (ev.target === pcModal) closePc(); });
-if (pcForm) pcForm.addEventListener("submit", function(ev){
-ev.preventDefault();
-var msg = (document.getElementById("dp-pc-msg").value || "").trim();
-var name = (document.getElementById("dp-pc-name").value || "").trim();
-var kind = (document.getElementById("dp-pc-kind").value || "note");
-if (msg.length < 5) { if (pcStatus) pcStatus.textContent = "অনুগ্রহ করে অন্তত কয়েকটি শব্দ লিখুন।"; return; }
-if (pcStatus) pcStatus.textContent = "পাঠানো হচ্ছে…";
-var apiBase = String(getCfg().worker_api_base || "https://pratnalap-api.nsdnirob-93.workers.dev").replace(/\/+$/, "");
-fetch(apiBase + "/api/postcard", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ name: name, kind: kind, message: msg, pageUrl: location.href })
-}).then(function(r){ return r.ok ? r.json() : Promise.reject(); }).then(function(){
-if (pcStatus) pcStatus.textContent = "✓ আপনার পোস্টকার্ড সম্পাদকের দপ্তরে পৌঁছেছে। ধন্যবাদ!";
-pcForm.reset();
-setTimeout(closePc, 1600);
-}).catch(function(){
-try { var q = JSON.parse(localStorage.getItem("dpPostcardDrafts_v1") || "[]"); q.push({ name: name, kind: kind, msg: msg, at: Date.now() }); localStorage.setItem("dpPostcardDrafts_v1", JSON.stringify(q.slice(-10))); } catch(e){}
-if (pcStatus) pcStatus.textContent = "✓ বার্তাটি স্থানীয়ভাবে সংরক্ষিত হয়েছে — যোগাযোগ পাতা থেকেও পাঠাতে পারবেন।";
-});
-});
-}
 pb.querySelectorAll("img[src=''], img:not([src])").forEach(function(im){ if (!im.getAttribute("data-src")) im.remove(); });
 var firstPara = Array.prototype.slice.call(pb.querySelectorAll(":scope > p")).find(function(p){
 return !p.closest("blockquote,.dp-keyfacts,.dp-adda-turn,.dp-sources-v2,.dp-fact-lens-bar") && (p.textContent || "").trim().length >= 80;
