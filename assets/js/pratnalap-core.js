@@ -1084,24 +1084,37 @@ return true;
 }
 if (name === "people") {
 var groups = groupByEntity(posts, "people");
-var sortBy = "count", curQ = "";
-mount.innerHTML = "<div class='dp-hp-toolbar'><div class='dp-hp-search-wrap'><input type='search' class='dp-hp-search' data-hp-q placeholder='ঐতিহাসিক ব্যক্তিত্ব খুঁজুন...' aria-label='ব্যক্তিত্ব খুঁজুন'/></div><div class='dp-hp-chips' role='group' aria-label='সাজানোর ক্রম'><button type='button' class='dp-hp-chip' data-hp-sort='count' aria-pressed='true'>বেশি গল্প</button><button type='button' class='dp-hp-chip' data-hp-sort='alpha' aria-pressed='false'>ক–হ ক্রম</button></div><span class='dp-hp-stats' data-hp-stat></span></div><div class='dp-hp-grid' data-hp-out></div>";
+var sortBy = "count", curQ = "", curEra = "";
+var eraMap = {};
+groups.forEach(function(g){
+g.posts.forEach(function(p){ if (p.era) eraMap[p.era] = (eraMap[p.era] || 0) + 1; });
+});
+var eraList = DP_ERA_ORDER.filter(function(e){ return eraMap[e]; });
+Object.keys(eraMap).forEach(function(e){ if (eraList.indexOf(e) < 0) eraList.push(e); });
+mount.innerHTML = "<div class='dp-hp-toolbar'><div class='dp-hp-search-wrap'><input type='search' class='dp-hp-search' data-hp-q placeholder='ঐতিহাসিক ব্যক্তিত্ব খুঁজুন...' aria-label='ব্যক্তিত্ব খুঁজুন'/></div><div class='dp-hp-chips' role='group' aria-label='সাজানোর ক্রম'><button type='button' class='dp-hp-chip' data-hp-sort='count' aria-pressed='true'>বেশি গল্প</button><button type='button' class='dp-hp-chip' data-hp-sort='alpha' aria-pressed='false'>ক–হ ক্রম</button></div><span class='dp-hp-stats' data-hp-stat></span></div>" +
+(eraList.length ? "<div class='dp-hp-chips' role='group' aria-label='যুগ নির্বাচন'>" + ["সব যুগ"].concat(eraList).map(function(e, i){ return "<button type='button' class='dp-hp-chip' data-fig-era='" + esc(i ? e : "") + "' aria-pressed='" + (i ? "false" : "true") + "'>" + esc(e) + "</button>"; }).join("") + "</div>" : "") +
+"<div class='dp-hp-grid' data-hp-out></div>";
 var outEl = mount.querySelector("[data-hp-out]"), statEl = mount.querySelector("[data-hp-stat]");
 function drawPeople(){
 var q = normBn(curQ);
-var list = groups.filter(function(g){ return !q || normBn(g.name + " " + g.posts.map(function(p){ return p.title; }).join(" ")).indexOf(q) > -1; }).slice();
+var list = groups.filter(function(g){
+if (curEra && !g.posts.some(function(p){ return p.era === curEra; })) return false;
+return !q || normBn(g.name + " " + g.posts.map(function(p){ return p.title; }).join(" ")).indexOf(q) > -1;
+}).slice();
 if (sortBy === "count") list.sort(function(a, b){ return b.posts.length - a.posts.length || a.name.localeCompare(b.name, "bn"); });
 else list.sort(function(a, b){ return a.name.localeCompare(b.name, "bn"); });
 statEl.textContent = "মোট " + toBn(list.length) + " জন ব্যক্তিত্ব";
 outEl.innerHTML = list.length ? list.map(function(g, gi){
 var firstPost = g.posts[0] || {};
-var figImg = postImage(firstPost);
+var figImg = "";
+for (var pi = 0; pi < g.posts.length; pi++) { var im = postImage(g.posts[pi]); if (im) { figImg = im; break; } }
 var figInit = (g.name || "?").trim().charAt(0);
 var figEra = firstPost.era ? "<span class='dp-fig-era'>" + esc(firstPost.era) + "</span>" : "";
 var origFig = figImg ? esc(safeUrl(figImg)) : "";
 var optFig = figImg ? esc(optImg(figImg, 120, 120)) : "";
 var medHtml = "<span class='dp-fig-medallion' aria-hidden='true'>" + esc(figInit) + (figImg ? "<img src='" + optFig + "' data-orig-src='" + origFig + "' alt='' width='46' height='46' loading='" + (gi < 12 ? "eager" : "lazy") + "' decoding='async' onerror=\"if(!this.dataset.fb&&this.dataset.origSrc&&this.src!==this.dataset.origSrc){this.dataset.fb='1';this.src=this.dataset.origSrc;}else{this.remove();}\"/>" : "") + "</span>";
-return "<article class='dp-hp-card' data-fig-idx='" + gi + "'><div class='dp-hp-card-head'><div class='dp-fig-person'>" + medHtml + "<div><h2 class='dp-hp-card-title'>" + esc(g.name) + "</h2>" + figEra + "</div></div><span class='dp-hp-badge'>" + toBn(g.posts.length) + "টি গল্প</span></div><ul class='dp-hp-links'>" +
+var serial = "সূচি নং " + toBn((gi + 1) < 10 ? "0" + (gi + 1) : (gi + 1));
+return "<article class='dp-hp-card' data-fig-idx='" + gi + "'><span class='dp-fig-index'>" + serial + "</span><div class='dp-hp-card-head'><div class='dp-fig-person'>" + medHtml + "<div><h2 class='dp-hp-card-title'>" + esc(g.name) + "</h2>" + figEra + "</div></div><span class='dp-hp-badge'>" + toBn(g.posts.length) + "টি গল্প</span></div><ul class='dp-hp-links'>" +
 g.posts.map(function(p){ return "<li><a href='" + esc(safeUrl(p.url)) + "'>" + esc(p.title) + "</a></li>"; }).join("") + "</ul><div class='dp-fig-foot'><button type='button' class='dp-atlas-focus-btn' data-fig-graph='" + esc(g.name) + "'>সম্পর্ক মানচিত্র দেখুন</button></div><div class='dp-kg-slot d-none' data-kg-slot></div></article>";
 }).join("") : "<p class='dp-hub-empty'>কোনো ব্যক্তিত্ব পাওয়া যায়নি।</p>";
 outEl._groups = list;
@@ -1109,6 +1122,8 @@ outEl._groups = list;
 drawPeople();
 mount.querySelector("[data-hp-q]").addEventListener("input", dpDebounce(function(e){ curQ = e.target.value; drawPeople(); }, 110));
 mount.addEventListener("click", function(ev){
+var eb = ev.target.closest("[data-fig-era]");
+if (eb) { curEra = eb.getAttribute("data-fig-era") || ""; mount.querySelectorAll("[data-fig-era]").forEach(function(x){ x.setAttribute("aria-pressed", x === eb ? "true" : "false"); }); drawPeople(); return; }
 var gb = ev.target.closest("[data-fig-graph]");
 if (gb) {
 var card = gb.closest(".dp-hp-card"), slot = card && card.querySelector("[data-kg-slot]");
@@ -1261,7 +1276,7 @@ var ch = String(t.term || "").trim().charAt(0).toUpperCase();
 if (ch) letterCnt[ch] = (letterCnt[ch] || 0) + 1;
 });
 var letters = Object.keys(letterCnt).sort(function(a, b){ return a.localeCompare(b, "bn"); });
-mount.innerHTML = "<div class='dp-hp-toolbar'><div class='dp-hp-search-wrap'><input type='search' class='dp-hp-search' data-hp-q placeholder='ঐতিহাসিক বা বৈজ্ঞানিক পরিভাষা খুঁজুন...' aria-label='শব্দ খুঁজুন'/></div><span class='dp-hp-stats' data-hp-stat></span></div>" +
+mount.innerHTML = "<div class='dp-hp-toolbar'><div class='dp-hp-search-wrap'><input type='search' class='dp-hp-search' data-hp-q placeholder='ঐতিহাসিক বা বৈজ্ঞানিক পরিভাষা খুঁজুন...' aria-label='শব্দ খুঁজুন'/></div><button type='button' class='dp-hp-chip' data-gloss-rand>✦ র‍্যান্ডম শব্দ</button><span class='dp-hp-stats' data-hp-stat></span></div>" +
 (letters.length ? "<div class='dp-hp-chips dp-gloss-alpha' role='group' aria-label='বর্ণমালা ছাঁকনি'>" +
 ["সব"].concat(letters).map(function(ch, i){
 return "<button type='button' class='dp-hp-chip dp-alpha-btn' data-hp-ch='" + esc(i ? ch : "") + "' aria-pressed='" + (i ? "false" : "true") + "'>" + esc(ch) + (i ? " <span class='dp-hp-chip-cnt'>(" + toBn(letterCnt[ch]) + ")</span>" : "") + "</button>";
@@ -1274,7 +1289,7 @@ var list = terms.filter(function(t){
 if (curCh && String(t.term || "").trim().charAt(0).toUpperCase() !== curCh) return false;
 return !q || normBn(t.term + " " + (t.definition || "")).indexOf(q) > -1;
 }).sort(function(a, b){ return String(a.term).localeCompare(String(b.term), "bn"); });
-statEl.textContent = "মোট " + toBn(list.length) + "টি পরিভাষা";
+statEl.textContent = "মোট " + toBn(list.length) + "টি পরিভাষা · " + toBn(letters.length) + "টি বর্ণ";
 outEl.innerHTML = list.length ? list.map(function(t){
 var link = (t.url && safeUrl(t.url) !== "#") ? "<a class='dp-gloss-src' href='" + esc(safeUrl(t.url)) + "'>মূল গল্প: " + esc(t.postTitle || "পড়ুন") + " →</a>" : "";
 return "<div class='dp-gloss-item'><dt>" + esc(t.term) + "</dt><dd>" + esc(t.definition || "") + (link ? "<br/>" + link : "") + "</dd></div>";
@@ -1283,6 +1298,11 @@ return "<div class='dp-gloss-item'><dt>" + esc(t.term) + "</dt><dd>" + esc(t.def
 drawGloss();
 mount.querySelector("[data-hp-q]").addEventListener("input", dpDebounce(function(e){ curQ = e.target.value; drawGloss(); }, 110));
 mount.addEventListener("click", function(ev){
+if (ev.target.closest("[data-gloss-rand]")) {
+var pick = terms[Math.floor(Math.random() * terms.length)];
+if (pick) { curCh = ""; curQ = pick.term; mount.querySelector("[data-hp-q]").value = pick.term; mount.querySelectorAll("[data-hp-ch]").forEach(function(x, xi){ x.setAttribute("aria-pressed", xi === 0 ? "true" : "false"); }); drawGloss(); }
+return;
+}
 var b = ev.target.closest("[data-hp-ch]"); if (!b) return;
 curCh = b.getAttribute("data-hp-ch") || "";
 mount.querySelectorAll("[data-hp-ch]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
@@ -1297,9 +1317,19 @@ return true;
 if (name === "sources") {
 var grouped = posts.filter(function(p){ return Array.isArray(p.sources) && p.sources.length; });
 var curType = "", curQ = "";
-var totalSrc = 0;
-grouped.forEach(function(p){ totalSrc += p.sources.length; });
-mount.innerHTML = "<div class='dp-hp-toolbar'><div class='dp-hp-search-wrap'><input type='search' class='dp-hp-search' data-hp-q placeholder='বই, আর্কাইভ বা নিবন্ধ খুঁজুন...' aria-label='তথ্যসূত্র খুঁজুন'/></div><div class='dp-hp-chips' role='group' aria-label='সূত্রের ধরন'>" +
+var totalSrc = 0, cntP = 0, cntA = 0, cntS = 0;
+grouped.forEach(function(p){
+p.sources.forEach(function(s){
+if (!s) return; totalSrc++;
+var tp = (typeof s === "object" && s.type) ? s.type : "secondary";
+if (tp === "primary") cntP++; else if (tp === "archive") cntA++; else cntS++;
+});
+});
+var pctP = totalSrc ? Math.round((cntP / totalSrc) * 100) : 0;
+var pctA = totalSrc ? Math.round((cntA / totalSrc) * 100) : 0;
+var pctS = Math.max(0, 100 - pctP - pctA);
+var breakdownHtml = totalSrc ? ("<div class='dp-src-breakdown' aria-label='তথ্যসূত্রের শ্রেণিবিভাগ'><div class='dp-src-bar'><span class='dp-src-bar-seg is-primary' style='width:" + pctP + "%'></span><span class='dp-src-bar-seg is-archive' style='width:" + pctA + "%'></span><span class='dp-src-bar-seg is-secondary' style='width:" + pctS + "%'></span></div><div class='dp-src-legend'><span><i style='background:#17324D'></i>প্রাথমিক: " + toBn(cntP) + "টি</span><span><i style='background:#9E472A'></i>আর্কাইভ: " + toBn(cntA) + "টি</span><span><i style='background:#C48B3B'></i>মাধ্যমিক: " + toBn(cntS) + "টি</span></div></div>") : "";
+mount.innerHTML = breakdownHtml + "<div class='dp-hp-toolbar'><div class='dp-hp-search-wrap'><input type='search' class='dp-hp-search' data-hp-q placeholder='বই, আর্কাইভ বা নিবন্ধ খুঁজুন...' aria-label='তথ্যসূত্র খুঁজুন'/></div><div class='dp-hp-chips' role='group' aria-label='সূত্রের ধরন'>" +
 [["", "সব"], ["primary", "প্রাথমিক"], ["secondary", "মাধ্যমিক"], ["archive", "আর্কাইভ"]].map(function(x, i){
 return "<button type='button' class='dp-hp-chip' data-hp-type='" + x[0] + "' aria-pressed='" + (i ? "false" : "true") + "'>" + x[1] + "</button>";
 }).join("") + "</div><span class='dp-hp-stats' data-hp-stat>" + toBn(totalSrc) + "টি তথ্যসূত্র</span></div><div class='dp-hp-grid dp-sources-masonry' data-hp-out></div>";
@@ -1321,7 +1351,9 @@ cards.push("<article class='dp-hp-card'><div class='dp-hp-card-head'><h2 class='
 srcs.slice(0, 10).map(function(s){
 var title = typeof s === "string" ? s : (s.title || s.name || "");
 var u = (typeof s === "object" && s.url && safeUrl(s.url) !== "#") ? safeUrl(s.url) : "";
-return "<li>" + (u ? "<a href='" + esc(u) + "' rel='noopener noreferrer' target='_blank'>" + esc(title) + " ↗</a>" : "<span>" + esc(title) + "</span>") + "</li>";
+var dom = "";
+if (u) { try { dom = new URL(u).hostname.replace(/^www\./, ""); } catch(e){} }
+return "<li>" + (u ? "<a href='" + esc(u) + "' rel='noopener noreferrer' target='_blank'>" + esc(title) + " ↗</a>" + (dom ? "<span class='dp-src-dom'>" + esc(dom) + "</span>" : "") : "<span>" + esc(title) + "</span>") + "</li>";
 }).join("") + "</ul></article>");
 });
 statEl.textContent = toBn(matchedSrc) + "টি তথ্যসূত্র · " + toBn(cards.length) + "টি নিবন্ধ";
@@ -1414,23 +1446,39 @@ return true;
 }
 if (name === "quotes") {
 function mountQuotes(list){
-var curQ = "";
-mount.innerHTML = "<div class='dp-hp-toolbar'><div class='dp-hp-search-wrap'><input type='search' class='dp-hp-search' data-hp-q placeholder='উক্তি, বক্তা বা গল্পের শিরোনাম খুঁজুন...' aria-label='উক্তি খুঁজুন'/></div><span class='dp-hp-stats' data-hp-stat></span></div><div class='dp-quote-grid' data-hp-out></div>";
+var curQ = "", curCite = "";
+var citeCnt = {};
+list.forEach(function(it){
+var c = String(it.cite || "").replace(/^[\s—–-]+/, "").trim();
+if (c) citeCnt[c] = (citeCnt[c] || 0) + 1;
+});
+var topCites = Object.keys(citeCnt).sort(function(a, b){ return citeCnt[b] - citeCnt[a]; }).slice(0, 6);
+mount.innerHTML = "<div class='dp-hp-toolbar'><div class='dp-hp-search-wrap'><input type='search' class='dp-hp-search' data-hp-q placeholder='উক্তি, বক্তা বা গল্পের শিরোনাম খুঁজুন...' aria-label='উক্তি খুঁজুন'/></div><span class='dp-hp-stats' data-hp-stat></span></div>" +
+(topCites.length > 1 ? "<div class='dp-hp-chips' role='group' aria-label='বক্তা ছাঁকনি'>" + ["সব বক্তা"].concat(topCites).map(function(c, i){ return "<button type='button' class='dp-hp-chip' data-q-cite='" + esc(i ? c : "") + "' aria-pressed='" + (i ? "false" : "true") + "'>" + esc(c) + "</button>"; }).join("") + "</div>" : "") +
+"<div class='dp-quote-grid' data-hp-out></div>";
 var outEl = mount.querySelector("[data-hp-out]"), statEl = mount.querySelector("[data-hp-stat]");
 function drawQuotes(){
 var q = normBn(curQ);
-var filtered = list.filter(function(item){ return !q || normBn(item.text + " " + (item.cite || "") + " " + (item.postTitle || "")).indexOf(q) > -1; });
-statEl.textContent = "মোট " + toBn(filtered.length) + "টি উক্তি";
+var filtered = list.filter(function(item){
+var cClean = String(item.cite || "").replace(/^[\s—–-]+/, "").trim();
+if (curCite && cClean !== curCite) return false;
+return !q || normBn(item.text + " " + cClean + " " + (item.postTitle || "")).indexOf(q) > -1;
+});
+statEl.textContent = "মোট " + toBn(filtered.length) + "টি উক্তি · ৮টি পোস্টার ডিজাইন";
 outEl.innerHTML = filtered.length ? filtered.map(function(item, i){
 return "<blockquote class='dp-hp-quote'><p class='dp-hp-quote-txt'>“" + esc(item.text) + "”</p><footer class='dp-hp-quote-foot'><div>" +
 (item.cite ? "<cite>— " + esc(String(item.cite).replace(/^[\s—–-]+/, "")) + "</cite>" : "") +
 (item.postUrl ? "<a class='dp-hp-quote-src' href='" + esc(safeUrl(item.postUrl)) + "'>" + esc(item.postTitle || "মূল গল্প") + " →</a>" : "") +
-"</div><button type='button' class='dp-quote-copy' data-q-copy='" + i + "'>কপি</button><button type='button' class='dp-quote-copy' data-q-card='" + i + "'>ছবি কার্ড</button></footer></blockquote>";
+"</div><button type='button' class='dp-quote-copy' data-q-copy='" + i + "'>কপি</button><button type='button' class='dp-quote-copy' style='background:var(--dp-accent);border-color:var(--dp-accent);color:#fff' data-q-card='" + i + "'>পোস্টার বানান</button></footer></blockquote>";
 }).join("") : "<p class='dp-hub-empty'>কোনো উক্তি পাওয়া যায়নি।</p>";
 outEl._items = filtered;
 }
 drawQuotes();
 mount.querySelector("[data-hp-q]").addEventListener("input", dpDebounce(function(e){ curQ = e.target.value; drawQuotes(); }, 110));
+mount.addEventListener("click", function(ev){
+var cbCite = ev.target.closest("[data-q-cite]");
+if (cbCite) { curCite = cbCite.getAttribute("data-q-cite") || ""; mount.querySelectorAll("[data-q-cite]").forEach(function(x){ x.setAttribute("aria-pressed", x === cbCite ? "true" : "false"); }); drawQuotes(); return; }
+});
 outEl.addEventListener("click", function(ev){
 var cb = ev.target.closest("[data-q-card]");
 if (cb) {
@@ -1834,60 +1882,28 @@ if (existing) existing.remove();
 var m = document.createElement("div");
 m.id = "dp-qcard-modal"; m.className = "dp-qcard-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "উক্তি কার্ড স্টুডিও");
 m.innerHTML = "<div class='dp-qcard-backdrop' data-qc-close></div><div class='dp-qcard-dialog'><div class='dp-qcard-head'><h3>প্রত্নালাপ পোস্টার ও কোট স্টুডিও</h3><button type='button' class='dp-lib-close' data-qc-close aria-label='বন্ধ করুন'>✕</button></div>" +
-"<div class='dp-qcard-controls'><div class='dp-hp-chips' role='group' aria-label='থিম'><button type='button' class='dp-hp-chip' data-qc-theme='paper' aria-pressed='true'>আর্কাইভাল পেপার</button><button type='button' class='dp-hp-chip' data-qc-theme='obsidian' aria-pressed='false'>অবসিডিয়ান নাইট</button><button type='button' class='dp-hp-chip' data-qc-theme='terracotta' aria-pressed='false'>টেরাকোটা স্পেশাল</button></div>" +
-"<div class='dp-hp-chips' role='group' aria-label='আকার'><button type='button' class='dp-hp-chip' data-qc-fmt='portrait' aria-pressed='true'>৪:৫ (১০৮০×১৩৫০)</button><button type='button' class='dp-hp-chip' data-qc-fmt='story' aria-pressed='false'>৯:১৬ স্টোরি (১০৮০×১৯২০)</button><button type='button' class='dp-hp-chip' data-qc-fmt='wide' aria-pressed='false'>১৬:৯ (১২০০×৬৩০)</button></div></div>" +
+"<div class='dp-qcard-controls'>" +
+"<div class='dp-hp-chips' role='group' aria-label='ম্যাগাজিন কার্ড টেমপ্লেট'><span class='dp-qcard-sec-lbl'>কার্ড ডিজাইন:</span>" +
+"<button type='button' class='dp-qs-pill' data-qc-theme='broadsheet' aria-pressed='true'><i class='dp-qc-sw' style='background:#F7F2E7'></i>পত্রিকা প্রথম পাতা</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-theme='exlibris' aria-pressed='false'><i class='dp-qc-sw' style='background:#EDE3CE'></i>এক্স-লিব্রিস</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-theme='dossier' aria-pressed='false'><i class='dp-qc-sw' style='background:#F3ECD8'></i>আর্কাইভ ডসিয়ার</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-theme='nocturne' aria-pressed='false'><i class='dp-qc-sw' style='background:#12243B'></i>অ্যাস্ট্রোলেব নাইট</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-theme='adda' aria-pressed='false'><i class='dp-qc-sw' style='background:#FFF9F0'></i>আড্ডার টেবিল</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-theme='paper' aria-pressed='false'><i class='dp-qc-sw' style='background:#FAF7F2'></i>পেপার</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-theme='obsidian' aria-pressed='false'><i class='dp-qc-sw' style='background:#11141B'></i>অবসিডিয়ান</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-theme='terracotta' aria-pressed='false'><i class='dp-qc-sw' style='background:#4A2014'></i>টেরাকোটা</button></div>" +
+"<div class='dp-hp-chips' role='group' aria-label='আকার'><span class='dp-qcard-sec-lbl'>আকার:</span>" +
+"<button type='button' class='dp-qs-pill' data-qc-fmt='portrait' aria-pressed='true'>৪:৫ পোস্টার</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-fmt='story' aria-pressed='false'>৯:১৬ স্টোরি</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-fmt='square' aria-pressed='false'>১:১ বর্গ</button>" +
+"<button type='button' class='dp-qs-pill' data-qc-fmt='wide' aria-pressed='false'>১৬:৯ ব্যানার</button></div></div>" +
 "<div class='dp-qcard-preview'><canvas id='dp-qcard-canvas'></canvas></div>" +
 "<div class='dp-qcard-foot'><button type='button' class='dp-hub-btn dp-hub-btn-primary' data-qc-dl>PNG ডাউনলোড করুন</button><button type='button' class='dp-hp-chip' data-qc-share>শেয়ার করুন</button></div></div>";
 document.body.appendChild(m);
-var st = { theme: "paper", fmt: "portrait" };
-var themes = {
-paper:      { bg1: "#FAF7F2", bg2: "#F1EAE0", accent: "#9E472A", badge: "#17324D", ink: "#141A21", muted: "#555D66", rule: "rgba(23,50,77,.24)" },
-obsidian:   { bg1: "#11141B", bg2: "#1B212E", accent: "#E3B341", badge: "#93C5FD", ink: "#F8FAFC", muted: "#94A3B8", rule: "rgba(227,179,65,.30)" },
-terracotta: { bg1: "#3A1910", bg2: "#5A2718", accent: "#F5D0A9", badge: "#F29572", ink: "#FDF8F3", muted: "#E6C7B3", rule: "rgba(245,208,169,.32)" }
-};
+var st = { theme: "broadsheet", fmt: "portrait" };
 var canvas = m.querySelector("#dp-qcard-canvas");
 function drawCard(){
-var isStory = st.fmt === "story", isPort = st.fmt === "portrait";
-var W = isPort || isStory ? 1080 : 1200, H = isStory ? 1920 : (isPort ? 1350 : 630);
-canvas.width = W; canvas.height = H;
-var ctx = canvas.getContext("2d"), th = themes[st.theme] || themes.paper;
-var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
-ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-var frameY = isStory ? 110 : 42, frameH = isStory ? (H - 220) : (H - 84);
-ctx.strokeStyle = th.rule; ctx.lineWidth = 2;
-ctx.strokeRect(42, frameY, W - 84, frameH);
-ctx.strokeRect(54, frameY + 12, W - 108, frameH - 24);
-ctx.fillStyle = th.accent; ctx.fillRect(42, frameY, W - 84, 9);
-var padX = 104, maxW = W - padX * 2;
-ctx.fillStyle = th.accent; ctx.font = "700 " + (isStory ? 26 : 22) + "px Bornomala, sans-serif";
-ctx.fillText("✦ প্রত্নালাপ আর্কাইভাল উদ্ধৃতি", padX, isStory ? 220 : (isPort ? 124 : 108));
-ctx.fillStyle = th.accent; ctx.font = "700 " + (isStory ? 128 : (isPort ? 108 : 78)) + "px Georgia, serif";
-ctx.fillText("“", padX - 8, isStory ? 390 : (isPort ? 230 : 168));
-var fs = isStory ? (text.length > 220 ? 44 : 52) : (isPort ? (text.length > 220 ? 38 : 46) : (text.length > 180 ? 30 : 36));
-var lh = Math.round(fs * 1.56);
-ctx.fillStyle = th.ink; ctx.font = "700 " + fs + "px Bornomala, 'Noto Sans Bengali', sans-serif";
-var words = text.split(/\s+/), lines = [], cur = "";
-for (var i = 0; i < words.length; i++) {
-var test = cur ? (cur + " " + words[i]) : words[i];
-if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; } else cur = test;
-}
-if (cur) lines.push(cur);
-var maxLines = isStory ? 14 : (isPort ? 12 : 5);
-if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].slice(0, -3) + "…"; }
-var y = isStory ? 490 : (isPort ? 305 : 212);
-lines.forEach(function(ln){ ctx.fillText(ln, padX, y); y += lh; });
-var footLineY = isStory ? (H - 255) : (H - 144);
-if (citeText) {
-ctx.fillStyle = th.accent; ctx.font = "700 " + (isStory ? 34 : (isPort ? 30 : 25)) + "px Bornomala, sans-serif";
-ctx.fillText("— " + citeText.slice(0, 72), padX, Math.min(footLineY - 46, y + 40));
-}
-ctx.strokeStyle = th.rule; ctx.lineWidth = 2;
-ctx.beginPath(); ctx.moveTo(padX, footLineY); ctx.lineTo(W - padX, footLineY); ctx.stroke();
-ctx.fillStyle = th.ink; ctx.font = "800 32px Bornomala, sans-serif";
-ctx.fillText("প্রত্নালাপ", padX, footLineY + 52);
-ctx.fillStyle = th.muted; ctx.font = "500 22px Bornomala, sans-serif";
-var footSub = postTitle ? postTitle.slice(0, 56) : "যা লেখা হয়নি, সেই গল্পের আড্ডা · pratnalap.blogspot.com";
-ctx.fillText(footSub, padX + 165, footLineY + 50);
+DP.drawMagazineCard(canvas, { text: text, cite: citeText || "", postTitle: postTitle || "", theme: st.theme, fmt: st.fmt, sizeMult: 1 });
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCard);
 drawCard();
@@ -1898,20 +1914,209 @@ if (tb) { st.theme = tb.getAttribute("data-qc-theme"); m.querySelectorAll("[data
 var fb = ev.target.closest("[data-qc-fmt]");
 if (fb) { st.fmt = fb.getAttribute("data-qc-fmt"); m.querySelectorAll("[data-qc-fmt]").forEach(function(x){ x.setAttribute("aria-pressed", x === fb ? "true" : "false"); }); drawCard(); return; }
 if (ev.target.closest("[data-qc-dl]")) {
-var a = document.createElement("a"); a.download = "pratnalap-quote-card.png"; a.href = canvas.toDataURL("image/png"); a.click();
-toast("কোট-কার্ড PNG ডাউনলোড হয়েছে"); return;
+var a = document.createElement("a"); a.download = "pratnalap-" + st.theme + "-card.png"; a.href = canvas.toDataURL("image/png"); a.click();
+toast("ম্যাগাজিন পোস্টার PNG ডাউনলোড হয়েছে"); return;
 }
 if (ev.target.closest("[data-qc-share]")) {
 canvas.toBlob(function(blob){
 try {
-var f = new File([blob], "pratnalap-quote-card.png", { type: "image/png" });
-if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: "প্রত্নালাপ উক্তি কার্ড", text: text.slice(0, 140) }); return; }
+var f = new File([blob], "pratnalap-" + st.theme + "-card.png", { type: "image/png" });
+if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: "প্রত্নালাপ ম্যাগাজিন কার্ড", text: text.slice(0, 140) }); return; }
 } catch(e){}
-var a = document.createElement("a"); a.download = "pratnalap-quote-card.png"; a.href = canvas.toDataURL("image/png"); a.click();
+var a = document.createElement("a"); a.download = "pratnalap-" + st.theme + "-card.png"; a.href = canvas.toDataURL("image/png"); a.click();
 toast("শেয়ার সমর্থিত না হওয়ায় PNG ডাউনলোড হয়েছে");
 }, "image/png");
 }
 });
+};
+DP.drawMagazineCard = function(canvas, opts){
+if (!canvas || !opts) return;
+var text = String(opts.text || "").replace(/\s+/g, " ").trim();
+if (!text) return;
+var citeText = String(opts.cite || "").replace(/^[\s—–-]+/, "").trim();
+var postTitle = String(opts.postTitle || "").trim();
+var theme = opts.theme || "broadsheet";
+var fmt = opts.fmt || "portrait";
+var sizeMult = Number(opts.sizeMult) || 1;
+var isStory = fmt === "story" || fmt === "9:16";
+var isWide = fmt === "wide" || fmt === "16:9";
+var isSq = fmt === "square" || fmt === "1:1";
+var W = isWide ? 1200 : 1080;
+var H = isStory ? 1920 : (isWide ? 630 : (isSq ? 1080 : 1350));
+canvas.width = W; canvas.height = H;
+var ctx = canvas.getContext("2d");
+var pals = {
+broadsheet: { bg1: "#F8F3E8", bg2: "#EFE6D4", accent: "#9A3422", badge: "#12243B", ink: "#161B22", muted: "#585046", rule: "rgba(22,27,34,.28)" },
+exlibris:   { bg1: "#F1E8D6", bg2: "#E5D8BD", accent: "#7C2D12", badge: "#1E3A5F", ink: "#1F1A14", muted: "#5A4D3E", rule: "rgba(124,45,18,.34)" },
+dossier:    { bg1: "#F6EFE0", bg2: "#ECE1C8", accent: "#8F2D1E", badge: "#1D3557", ink: "#1A1E24", muted: "#5C5346", rule: "rgba(29,53,87,.24)" },
+nocturne:   { bg1: "#0F1D30", bg2: "#1B3252", accent: "#E8BC52", badge: "#93C5FD", ink: "#FAF6EC", muted: "#B7C4D6", rule: "rgba(232,188,82,.34)" },
+adda:       { bg1: "#FFFBF4", bg2: "#F6ECE0", accent: "#B24024", badge: "#243B53", ink: "#181C22", muted: "#62564B", rule: "rgba(178,64,36,.28)" },
+paper:      { bg1: "#FAF7F2", bg2: "#F1EAE0", accent: "#9E472A", badge: "#17324D", ink: "#141A21", muted: "#555D66", rule: "rgba(23,50,77,.24)" },
+obsidian:   { bg1: "#11141B", bg2: "#1B212E", accent: "#E3B341", badge: "#93C5FD", ink: "#F8FAFC", muted: "#94A3B8", rule: "rgba(227,179,65,.30)" },
+terracotta: { bg1: "#3A1910", bg2: "#5A2718", accent: "#F5D0A9", badge: "#F29572", ink: "#FDF8F3", muted: "#E6C7B3", rule: "rgba(245,208,169,.32)" }
+};
+var th = pals[theme] || pals.broadsheet;
+var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
+ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+ctx.save();
+for (var gn = 0; gn < 420; gn++) {
+var gx = (gn * 733 + 97) % W, gy = (gn * 419 + 53) % H;
+ctx.fillStyle = (theme === "nocturne" || theme === "obsidian" || theme === "terracotta") ? "rgba(255,255,255,0.025)" : "rgba(24,20,16,0.026)";
+ctx.fillRect(gx, gy, (gn % 3) + 1, (gn % 2) + 1);
+}
+ctx.restore();
+function drawCropMarks(mx, my, len){
+ctx.save(); ctx.strokeStyle = th.accent; ctx.globalAlpha = 0.55; ctx.lineWidth = 2;
+[[mx, my, 1, 1], [W - mx, my, -1, 1], [mx, H - my, 1, -1], [W - mx, H - my, -1, -1]].forEach(function(c){
+ctx.beginPath(); ctx.moveTo(c[0], c[1] + c[3] * len); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0] + c[2] * len, c[1]); ctx.stroke();
+});
+ctx.restore();
+}
+function drawDiamondRule(yPos, x1, x2){
+var mid = (x1 + x2) / 2;
+ctx.save(); ctx.strokeStyle = th.rule; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(x1, yPos); ctx.lineTo(mid - 26, yPos); ctx.moveTo(mid + 26, yPos); ctx.lineTo(x2, yPos); ctx.stroke();
+ctx.fillStyle = th.accent;
+ctx.beginPath(); ctx.moveTo(mid, yPos - 7); ctx.lineTo(mid + 7, yPos); ctx.lineTo(mid, yPos + 7); ctx.lineTo(mid - 7, yPos); ctx.closePath(); ctx.fill();
+ctx.restore();
+}
+var padX = isWide ? 84 : 96;
+var topSafe = isStory ? 120 : (isWide ? 36 : 44);
+var botSafe = isStory ? 120 : (isWide ? 36 : 44);
+var frameH = H - topSafe - botSafe;
+if (theme === "dossier") {
+ctx.save(); ctx.strokeStyle = "rgba(29,53,87,.09)"; ctx.lineWidth = 1;
+for (var ly = topSafe + 120; ly < H - botSafe - 110; ly += 42) {
+ctx.beginPath(); ctx.moveTo(52, ly); ctx.lineTo(W - 52, ly); ctx.stroke();
+}
+ctx.strokeStyle = "rgba(143,45,30,.24)"; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(78, topSafe + 42); ctx.lineTo(78, H - botSafe - 24); ctx.stroke();
+ctx.restore();
+ctx.fillStyle = th.badge; ctx.fillRect(42, topSafe, 260, 44);
+ctx.fillStyle = "#FAF6EC"; ctx.font = "800 20px 'Bornomala',sans-serif";
+ctx.fillText("নথি নং · আর্কাইভাল ফাইল", 62, topSafe + 29);
+ctx.strokeStyle = th.badge; ctx.lineWidth = 2.5;
+ctx.strokeRect(42, topSafe + 42, W - 84, frameH - 42);
+ctx.save(); ctx.translate(W - 180, topSafe + 98); ctx.rotate(-0.14);
+ctx.strokeStyle = th.accent; ctx.globalAlpha = 0.72; ctx.lineWidth = 3;
+ctx.strokeRect(-86, -24, 172, 46);
+ctx.fillStyle = th.accent; ctx.font = "800 20px 'Bornomala',sans-serif"; ctx.textAlign = "center";
+ctx.fillText("প্রামাণ্য সূত্র", 0, 7);
+ctx.restore();
+} else if (theme === "nocturne") {
+ctx.save();
+var ax = isWide ? W - 210 : W / 2, ay = isWide ? H / 2 : (isStory ? H * 0.44 : H * 0.46), ar = isWide ? 240 : 310;
+ctx.strokeStyle = th.accent; ctx.globalAlpha = 0.14; ctx.lineWidth = 2;
+[ar, ar * 0.84, ar * 0.62, ar * 0.36].forEach(function(r, idx){
+ctx.beginPath(); if (idx === 1) ctx.setLineDash([8, 10]); else ctx.setLineDash([]);
+ctx.arc(ax, ay, r, 0, Math.PI * 2); ctx.stroke();
+});
+ctx.setLineDash([]);
+for (var ag = 0; ag < 12; ag++) {
+var ang = ag * Math.PI / 6;
+ctx.beginPath(); ctx.moveTo(ax + Math.cos(ang) * ar * 0.25, ay + Math.sin(ang) * ar * 0.25); ctx.lineTo(ax + Math.cos(ang) * ar, ay + Math.sin(ang) * ar); ctx.stroke();
+}
+ctx.restore();
+ctx.strokeStyle = th.rule; ctx.lineWidth = 2;
+ctx.strokeRect(42, topSafe, W - 84, frameH);
+ctx.strokeRect(56, topSafe + 14, W - 112, frameH - 28);
+drawCropMarks(26, Math.max(20, topSafe - 16), 24);
+} else if (theme === "exlibris") {
+ctx.strokeStyle = th.accent; ctx.lineWidth = 4; ctx.strokeRect(40, topSafe, W - 80, frameH);
+ctx.strokeStyle = th.rule; ctx.lineWidth = 1.8; ctx.strokeRect(56, topSafe + 16, W - 112, frameH - 32);
+ctx.fillStyle = th.accent;
+[[40, topSafe], [W - 40, topSafe], [40, topSafe + frameH], [W - 40, topSafe + frameH]].forEach(function(pt){
+ctx.beginPath(); ctx.moveTo(pt[0], pt[1] - 12); ctx.lineTo(pt[0] + 12, pt[1]); ctx.lineTo(pt[0], pt[1] + 12); ctx.lineTo(pt[0] - 12, pt[1]); ctx.closePath(); ctx.fill();
+});
+ctx.save(); ctx.translate(W / 2, topSafe + (isWide ? 72 : 108));
+ctx.strokeStyle = th.accent; ctx.lineWidth = 2.2;
+ctx.beginPath(); ctx.arc(0, 0, isWide ? 24 : 32, 0, Math.PI * 2); ctx.stroke();
+ctx.beginPath(); ctx.arc(0, 0, isWide ? 18 : 24, 0, Math.PI * 2); ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+ctx.fillStyle = th.accent;
+ctx.beginPath(); ctx.moveTo(0, isWide ? -16 : -21); ctx.lineTo(6, -5); ctx.lineTo(isWide ? 16 : 21, 0); ctx.lineTo(6, 5); ctx.lineTo(0, isWide ? 16 : 21); ctx.lineTo(-6, 5); ctx.lineTo(isWide ? -16 : -21, 0); ctx.lineTo(-6, -5); ctx.closePath(); ctx.fill();
+ctx.restore();
+} else if (theme === "adda") {
+ctx.save(); ctx.fillStyle = th.accent; ctx.globalAlpha = 0.08;
+for (var hx = 0; hx < 10; hx++) for (var hy = 0; hy < 7; hy++) {
+ctx.beginPath(); ctx.arc(W - 58 - hx * 18, topSafe + 38 + hy * 18, 2.4, 0, Math.PI * 2); ctx.fill();
+}
+ctx.restore();
+ctx.strokeStyle = th.rule; ctx.lineWidth = 2; ctx.strokeRect(42, topSafe, W - 84, frameH);
+ctx.fillStyle = th.accent; ctx.fillRect(padX - 28, topSafe + (isWide ? 128 : 200), 10, isWide ? 280 : (isStory ? 960 : 580));
+} else if (theme === "broadsheet") {
+ctx.strokeStyle = th.ink; ctx.lineWidth = 3; ctx.strokeRect(40, topSafe, W - 80, frameH);
+ctx.strokeStyle = th.rule; ctx.lineWidth = 1.5; ctx.strokeRect(50, topSafe + 10, W - 100, frameH - 20);
+ctx.fillStyle = th.badge; ctx.fillRect(50, topSafe + 10, W - 100, isWide ? 56 : 70);
+ctx.fillStyle = "#F8F3E8"; ctx.font = "800 " + (isWide ? 24 : 28) + "px 'Noto Serif Bengali','Bornomala',serif";
+ctx.fillText("প্রত্নালাপ", padX, topSafe + (isWide ? 47 : 54));
+ctx.fillStyle = "#E8BC52"; ctx.font = "700 " + (isWide ? 18 : 21) + "px 'Bornomala',sans-serif";
+ctx.textAlign = "right";
+ctx.fillText("বিশেষ আর্কাইভাল সংগ্রহ · যাচাইকৃত নথি", W - padX, topSafe + (isWide ? 45 : 53));
+ctx.textAlign = "left";
+drawCropMarks(24, Math.max(18, topSafe - 16), 22);
+} else {
+ctx.strokeStyle = th.rule; ctx.lineWidth = 2; ctx.strokeRect(42, topSafe, W - 84, frameH);
+ctx.strokeRect(54, topSafe + 12, W - 108, frameH - 24);
+ctx.fillStyle = th.accent; ctx.fillRect(42, topSafe, W - 84, 9);
+}
+ctx.save();
+ctx.fillStyle = th.accent;
+ctx.font = "800 " + (isStory ? 26 : 22) + "px 'Bornomala',sans-serif";
+if (theme === "exlibris") {
+ctx.textAlign = "center";
+ctx.fillText("এক্স-লিব্রিস · প্রত্নালাপ সংগ্রহশালা", W / 2, topSafe + (isWide ? 124 : 182));
+ctx.textAlign = "left";
+} else if (theme === "adda") {
+ctx.fillText("◆ আড্ডার টেবিল থেকে · প্রত্নালাপ", padX, topSafe + (isWide ? 96 : 126));
+} else if (theme === "broadsheet") {
+ctx.fillText("◆ সম্পাদকীয় উদ্ধৃতি · সংকলন", padX, topSafe + (isWide ? 106 : 138));
+} else if (theme === "dossier") {
+ctx.fillText("বিষয়: আর্কাইভাল উদ্ধৃতি ও প্রামাণ্য সূত্র", padX, topSafe + (isWide ? 108 : 134));
+} else {
+ctx.fillText("✦ প্রত্নালাপ আর্কাইভাল উদ্ধৃতি", padX, topSafe + (isWide ? 72 : 98));
+}
+ctx.restore();
+ctx.fillStyle = th.accent; ctx.globalAlpha = 0.85;
+ctx.font = "700 " + (isStory ? 132 : (isWide ? 78 : 108)) + "px Georgia, serif";
+var qMarkY = topSafe + (isWide ? 156 : (theme === "exlibris" ? 268 : 222));
+if (theme === "exlibris") { ctx.textAlign = "center"; ctx.fillText("“", W / 2, qMarkY); ctx.textAlign = "left"; }
+else ctx.fillText("“", padX - (theme === "adda" ? 6 : 10), qMarkY);
+ctx.globalAlpha = 1;
+var maxW = W - padX * 2 - (theme === "adda" ? 12 : 0);
+var baseFs = isStory ? (text.length > 220 ? 44 : 52) : (isWide ? (text.length > 180 ? 29 : 35) : (isSq ? (text.length > 180 ? 34 : 42) : (text.length > 220 ? 38 : 46)));
+var fs = Math.round(baseFs * sizeMult), lh = Math.round(fs * 1.56);
+ctx.fillStyle = th.ink; ctx.font = "700 " + fs + "px 'Noto Serif Bengali','Bornomala','Noto Sans Bengali',serif";
+var words = text.split(/\s+/), lines = [], cur = "";
+for (var i = 0; i < words.length; i++) {
+var test = cur ? (cur + " " + words[i]) : words[i];
+if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; } else cur = test;
+}
+if (cur) lines.push(cur);
+var maxLines = isStory ? 14 : (isWide ? 5 : (isSq ? 8 : 11));
+if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].slice(0, -3) + "…"; }
+var bodyTop = topSafe + (isWide ? 182 : (theme === "exlibris" ? 314 : 268));
+var footY = H - botSafe - (isWide ? 96 : 138);
+var blockH = lines.length * lh;
+var y = Math.max(bodyTop, Math.round((bodyTop + footY - 40 - blockH) / 2)) + Math.round(fs * 0.4);
+if (theme === "exlibris") {
+ctx.textAlign = "center";
+lines.forEach(function(ln){ ctx.fillText(ln, W / 2, y); y += lh; });
+ctx.textAlign = "left";
+} else {
+lines.forEach(function(ln){ ctx.fillText(ln, padX + (theme === "adda" ? 8 : 0), y); y += lh; });
+}
+if (citeText) {
+ctx.fillStyle = th.accent; ctx.font = "700 " + (isStory ? 34 : (isWide ? 24 : 29)) + "px 'Bornomala',sans-serif";
+var citeY = Math.min(footY - 34, y + 26);
+if (theme === "exlibris") { ctx.textAlign = "center"; ctx.fillText("— " + citeText.slice(0, 68), W / 2, citeY); ctx.textAlign = "left"; }
+else ctx.fillText("— " + citeText.slice(0, 68), padX + (theme === "adda" ? 8 : 0), citeY);
+}
+drawDiamondRule(footY, padX, W - padX);
+ctx.fillStyle = th.ink; ctx.font = "800 " + (isWide ? 26 : 30) + "px 'Noto Serif Bengali','Bornomala',serif";
+ctx.fillText("প্রত্নালাপ", padX, footY + (isWide ? 44 : 52));
+ctx.fillStyle = th.muted; ctx.font = "600 " + (isWide ? 19 : 21) + "px 'Bornomala',sans-serif";
+var footSub = postTitle ? postTitle.slice(0, 48) : "যা লেখা হয়নি, সেই গল্পের আড্ডা · pratnalap.blogspot.com";
+ctx.fillText(footSub, padX + (isWide ? 132 : 148), footY + (isWide ? 43 : 51));
 };
 function loadLeafletLazy(cfg, canvas, pins, mapCtrl){
 if (!canvas) return;
@@ -3104,6 +3309,68 @@ DP.safe("homeOffline", function(){ initHomeOffline(cfg, index); });
 DP.safe("articleOffline", function(){ initArticleOffline(cfg, index); });
 DP.safe("searchOffline", function(){ initSearchOffline(cfg, index); });
 DP.safe("hubPages", function(){ initHubPages(cfg, index); });
+if (document.body.classList.contains("is-page") && index && Array.isArray(index.posts) && index.posts.length) {
+DP.safe("staticAutoData", function(){
+var pb = document.getElementById("page-body");
+if (!pb) return;
+var pth = window.location.pathname || "";
+var postsN = index.posts.length;
+var pplSet = {}, catCnt = {}, srcN = 0;
+index.posts.forEach(function(p){
+(p.people || []).forEach(function(x){ if (x) pplSet[x] = 1; });
+(p.labels || []).forEach(function(c){ if (c) catCnt[c] = (catCnt[c] || 0) + 1; });
+if (Array.isArray(p.sources)) srcN += p.sources.length;
+});
+var pplN = Object.keys(pplSet).length;
+var glossN = Array.isArray(index.glossary) ? index.glossary.length : 0;
+var qN = Array.isArray(index.quotes) ? index.quotes.length : 0;
+var catN = Object.keys(catCnt).length;
+if (!pb.querySelector(".dp-sp-auto-ribbon") && !/\/p\/(quiz|privacy|terms|disclaimer)\.html/i.test(pth)) {
+var rib = document.createElement("div");
+rib.className = "dp-sp-auto-ribbon";
+rib.setAttribute("aria-label", "লাইভ আর্কাইভ পরিসংখ্যান");
+rib.innerHTML =
+"<div class='dp-sp-auto-cell'><strong>" + toBn(postsN) + "</strong><span>প্রামাণ্য নথি</span></div>" +
+"<div class='dp-sp-auto-cell'><strong>" + toBn(catN) + "</strong><span>বিভাগ</span></div>" +
+"<div class='dp-sp-auto-cell'><strong>" + toBn(pplN) + "</strong><span>ব্যক্তিত্ব</span></div>" +
+"<div class='dp-sp-auto-cell'><strong>" + toBn(glossN) + "</strong><span>শব্দার্থ</span></div>" +
+"<div class='dp-sp-auto-cell'><strong>" + toBn(qN) + "</strong><span>উদ্ধৃতি</span></div>" +
+"<div class='dp-sp-auto-cell'><strong>" + toBn(srcN) + "</strong><span>তথ্যসূত্র</span></div>";
+var firstEl = pb.firstElementChild;
+if (firstEl) pb.insertBefore(rib, firstEl); else pb.appendChild(rib);
+}
+if (/\/p\/author\.html/i.test(pth) && !pb.querySelector(".dp-author-dossier")) {
+var topCats = Object.keys(catCnt).sort(function(a, b){ return catCnt[b] - catCnt[a]; }).slice(0, 5);
+var maxC = topCats.length ? catCnt[topCats[0]] : 1;
+var recent = index.posts.slice().sort(function(a, b){ return String(b.publishedIso || "").localeCompare(String(a.publishedIso || "")); }).slice(0, 4);
+var ds = document.createElement("section");
+ds.className = "dp-author-dossier";
+ds.innerHTML = "<h2><span>লাইভ সম্পাদনা ও বিভাগীয় খতিয়ান</span><span class='dp-hp-badge'>" + toBn(postsN) + "টি প্রকাশিত</span></h2>" +
+"<div class='dp-author-bars'>" + topCats.map(function(c){
+var pct = Math.max(8, Math.round((catCnt[c] / maxC) * 100));
+return "<div class='dp-author-bar-row'><span>" + esc(c) + "</span><div class='dp-author-bar-track'><div class='dp-author-bar-fill' style='width:" + pct + "%'></div></div><span>" + toBn(catCnt[c]) + "টি</span></div>";
+}).join("") + "</div>" +
+"<div class='dp-author-recent'>" + recent.map(function(p){
+var cl = (p.labels && p.labels[0]) || "প্রত্নালাপ";
+return "<a class='dp-author-rc' href='" + esc(safeUrl(p.url)) + "'><small>" + esc(cl) + "</small><strong>" + esc(p.title) + "</strong></a>";
+}).join("") + "</div>";
+pb.appendChild(ds);
+}
+if (/\/p\/contact\.html/i.test(pth) && !pb.querySelector(".dp-contact-pc-cta")) {
+var pcCta = document.createElement("div");
+pcCta.className = "dp-contact-pc-cta";
+pcCta.innerHTML = "<div><strong>পাঠকের পোস্টকার্ড পাঠান</strong><p>কোনো অজানা ইতিহাস, তথ্য সংশোধন বা মতামত সরাসরি সম্পাদকের টেবিলে পাঠান।</p></div><button type='button' id='dp-contact-open-pc'>পোস্টকার্ড লিখুন →</button>";
+pb.appendChild(pcCta);
+var pcBtn = pcCta.querySelector("#dp-contact-open-pc");
+if (pcBtn) pcBtn.addEventListener("click", function(){
+var orig = document.getElementById("dp-pc-open") || document.querySelector("[data-pc-open]");
+if (orig) { orig.click(); return; }
+var modal = document.getElementById("dp-pc-modal");
+if (modal) { modal.hidden = false; modal.classList.add("is-open"); }
+});
+}
+});
+}
 if (document.body.classList.contains("is-page") && window.location.pathname.indexOf("/p/addar-bondhura") > -1 && index && Array.isArray(index.posts)) {
 DP.safe("addaCharFeed", function(){
 var pb = document.getElementById("page-body");

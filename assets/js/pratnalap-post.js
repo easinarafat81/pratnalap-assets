@@ -601,44 +601,12 @@ var printBtn = document.getElementById("dp-print-btn"); if (printBtn) printBtn.a
 function openQuoteStudio(quoteText, postTitleText){
 var modal = document.getElementById("dp-quote-studio"), cvs = document.getElementById("dp-qs-canvas"), clsBtn = document.getElementById("dp-qs-close"), dlBtn = document.getElementById("dp-qs-dl"), cpBtn = document.getElementById("dp-qs-copy");
 if (!modal || !cvs) return;
-var state = { ratio: "4:5", theme: "paper", size: "md" };
-var palettes = {
-paper:      { bg1: "#FAF7F2", bg2: "#F1EAE0", border: "rgba(23,50,77,0.26)", accent: "#9E472A", text: "#141A21", meta: "#555D66" },
-obsidian:   { bg1: "#11141B", bg2: "#1B212E", border: "rgba(227,179,65,0.34)", accent: "#E3B341", text: "#F8FAFC", meta: "#94A3B8" },
-terracotta: { bg1: "#3A1910", bg2: "#5A2718", border: "rgba(245,208,169,0.36)", accent: "#F5D0A9", text: "#FDF8F3", meta: "#E6C7B3" }
-};
+var state = { ratio: "4:5", theme: "broadsheet", size: "md" };
 var sizeMults = { sm: 0.86, md: 1, lg: 1.16 };
 function paint(){
-var W = state.ratio === "16:9" ? 1200 : 1080;
-var H = state.ratio === "16:9" ? 630 : (state.ratio === "4:5" ? 1350 : 1080);
-cvs.width = W; cvs.height = H;
-var ctx = cvs.getContext("2d"), p = palettes[state.theme] || palettes.paper;
-var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, p.bg1); g.addColorStop(1, p.bg2);
-ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-ctx.strokeStyle = p.border; ctx.lineWidth = 2; ctx.strokeRect(42, 42, W - 84, H - 84);
-ctx.strokeRect(54, 54, W - 108, H - 108);
-ctx.fillStyle = p.accent; ctx.fillRect(42, 42, W - 84, 9);
-ctx.font = "700 22px 'Bornomala','Noto Sans Bengali',sans-serif";
-ctx.fillText("✦ প্রত্নালাপ আর্কাইভাল উদ্ধৃতি", 96, state.ratio === "16:9" ? 108 : 124);
-ctx.font = "bold " + (state.ratio === "16:9" ? 78 : 96) + "px Georgia, serif"; ctx.fillText("\u201C", 92, state.ratio === "16:9" ? 170 : 226);
-var words = String(quoteText || "").trim().slice(0, 420).split(/\s+/);
-var baseSz = state.ratio === "16:9" ? (words.length > 26 ? 30 : 36) : (words.length > 42 ? 36 : (words.length > 26 ? 42 : 48));
-var fSz = Math.round(baseSz * (sizeMults[state.size] || 1)), lineH = Math.round(fSz * 1.54);
-ctx.font = "700 " + fSz + "px 'Bornomala','Noto Sans Bengali',sans-serif"; ctx.fillStyle = p.text;
-var lines = [], line = "", maxW = W - 192, maxL = state.ratio === "16:9" ? 5 : 11;
-for (var i = 0; i < words.length; i++) {
-var test = line ? (line + " " + words[i]) : words[i];
-if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; if (lines.length >= maxL) break; }
-else line = test;
+if (DP.drawMagazineCard) {
+DP.drawMagazineCard(cvs, { text: String(quoteText || "").trim().slice(0, 420), cite: "", postTitle: String(postTitleText || "").trim(), theme: state.theme, fmt: state.ratio, sizeMult: sizeMults[state.size] || 1 });
 }
-if (line && lines.length <= maxL) lines.push(line);
-var startY = state.ratio === "16:9" ? 216 : Math.max(290, Math.round((H - 180) / 2 - (lines.length * lineH) / 2));
-for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], 96, startY + j * lineH);
-ctx.fillStyle = p.border; ctx.fillRect(96, H - 180, W - 192, 2);
-ctx.font = "700 24px 'Bornomala','Noto Sans Bengali',sans-serif"; ctx.fillStyle = p.meta;
-ctx.fillText(String(postTitleText || "").trim().slice(0, 62), 96, H - 134);
-ctx.font = "800 28px 'Bornomala','Noto Sans Bengali',sans-serif"; ctx.fillStyle = p.accent;
-ctx.fillText("প্রত্নালাপ · যা লেখা হয়নি, সেই গল্পের আড্ডা", 96, H - 90);
 }
 function closeStudio(){ modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true"); modal.inert = true; if (DP.lockScroll) DP.lockScroll(false, "qs"); }
 if (!modal._bound) {
