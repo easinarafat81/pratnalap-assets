@@ -1,19 +1,22 @@
 {
-  "generatedAt": "2026-12-31T00:43:12.283Z",
-  "totalPosts": 82,
+  "generatedAt": "2026-12-31T08:42:50.026Z",
+  "totalPosts": 85,
   "counts": {
     "missingSources": 0,
     "missingEventStart": 5,
     "missingMonthDay": 45,
     "missingKeyFacts": 0,
     "badLabels": 0,
-    "unmappedPlaces": 3
+    "unmappedPlaces": 6
   },
   "missingSources": [],
   "badLabels": [],
   "unmappedPlaces": [
+    "কার্জন হল",
+    "চাঁদ",
     "বাগদাদ",
     "মস্কো",
-    "মাউন্ট উইলসন"
+    "মাউন্ট উইলসন",
+    "লন্ডন"
   ]
 }
