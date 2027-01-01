@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-31T22:54:29.166Z",
-  "totalPosts": 86,
+  "generatedAt": "2027-01-01T04:21:25.802Z",
+  "totalPosts": 89,
   "counts": {
     "missingSources": 0,
     "missingEventStart": 5,
     "missingMonthDay": 45,
     "missingKeyFacts": 0,
     "badLabels": 0,
-    "unmappedPlaces": 7
+    "unmappedPlaces": 9
   },
   "missingSources": [],
   "badLabels": [],
@@ -15,6 +15,8 @@
     "কার নিকোবর",
     "কার্জন হল",
     "চাঁদ",
+    "পানামা খাল",
+    "পুরানা পল্টন",
     "বাগদাদ",
     "মস্কো",
     "মাউন্ট উইলসন",
