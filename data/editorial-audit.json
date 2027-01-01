@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2027-01-01T14:03:34.744Z",
-  "totalPosts": 89,
+  "generatedAt": "2027-01-01T21:52:42.812Z",
+  "totalPosts": 92,
   "counts": {
     "missingSources": 0,
     "missingEventStart": 5,
     "missingMonthDay": 45,
     "missingKeyFacts": 0,
     "badLabels": 0,
-    "unmappedPlaces": 9
+    "unmappedPlaces": 10
   },
   "missingSources": [],
   "badLabels": [],
   "unmappedPlaces": [
+    "ওয়াশিংটন",
     "কার নিকোবর",
     "কার্জন হল",
     "চাঁদ",
